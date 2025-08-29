@@ -1,0 +1,708 @@
+\documentclass{article}
+
+\newcommand{\myname}{Nirav Rajendra Bhattad}
+\newcommand{\myrollnumber}{23B3307}
+\newcommand{\topicname}{SI 507: Assignment 1}
+
+\title{SI 507: Assignment 1}
+\author{Nirav Rajendra Bhattad (23B3307)}
+\date{\today}
+
+\usepackage{nirav-cs409}
+
+\begin{document}
+
+\renewcommand{\theequation}{\arabic{equation}} % Reset equation numbering
+\setcounter{equation}{0} % Start equation numbering from 1
+
+\thispagestyle{empty}
+
+\maketitle
+% \tableofcontents
+
+\begin{question*}[1]
+	Let $\{p_n\}$ be the sequence defined by
+    \[
+        p_n = \sum_{k=1}^n \frac{1}{k}.
+    \]
+    Show that $\{p_n\}$ diverges even though
+    \[
+        \lim_{n \to \infty} (p_n - p_{n-1}) = 0.
+    \]
+\end{question*}
+
+\begin{proof}
+	First we show that
+	\[
+	\lim_{n\to\infty}(p_n-p_{n-1})=0
+	\]
+	By definition,
+	\[
+	p_n-p_{n-1}=\sum_{k=1}^n\frac{1}{k}-\sum_{k=1}^{n-1}\frac{1}{k}=\frac{1}{n},
+	\]
+	and $\lim_{n\to\infty}\frac{1}{n}=0$ (already proved in MA105, MA403). Hence $\lim_{n\to\infty}(p_n-p_{n-1})=0$. \\
+
+	Now we prove that the sequence $\{p_n\}$ is unbounded (indeed $p_n\to+\infty$). Fix an integer \(m\ge1\) and consider the term \(p_{2^m}\). Split the sum into blocks whose lengths double:
+	\[
+	p_{2^m}
+	= 1
+	+ \sum_{k=2}^{2} \frac{1}{k}
+	+ \sum_{k=3}^{4} \frac{1}{k}
+	+ \sum_{k=5}^{8} \frac{1}{k}
+	+ \cdots
+	+ \sum_{k=2^{m-1}+1}^{2^{m}} \frac{1}{k}
+	\]
+	For \(j=1,2,\dots,m\) let the \(j\)-th block be the integers
+	\[
+	\{2^{\,j-1}+1,\;2^{\,j-1}+2,\;\dots,\;2^{j}\}
+	\]
+	The \(j\)-th block contains exactly \(2^{j}-2^{j-1}=2^{j-1}\) terms. Every integer \(k\) in this block satisfies \(k\le 2^{j}\), so
+	\[
+	\frac{1}{k}\ge\frac{1}{2^{j}}
+	\]
+	Therefore the sum of the reciprocals in the \(j\)-th block is at least
+	\[
+	2^{j-1}\cdot\frac{1}{2^{j}}=\frac{1}{2}
+	\]
+	Putting these lower bounds together we obtain
+	\[
+	p_{2^m}\;=\;1+\sum_{j=1}^{m}\sum_{k=2^{j-1}+1}^{2^{j}}\frac{1}{k}
+	\;\ge\;1+\sum_{j=1}^{m}\frac{1}{2}
+	\;=\;1+\frac{m}{2}
+	\]
+	Thus for every \(m\ge1\),
+	\[
+	p_{2^m}\ge 1+\frac{m}{2}
+	\]
+	In particular \(p_{2^m}\to+\infty\) as \(m\to\infty\), so the subsequence \(\{p_{2^m}\}\) is unbounded and tends to \(+\infty\). Hence the whole sequence \(\{p_n\}\) is unbounded and cannot converge. \\
+
+	To make the relationship with an arbitrary \(n\) explicit, let \(k\) be the largest integer such that \(2^k < n\). Then \(2^k< n\le 2^{k+1}\), so
+	\begin{align*}
+		p_n &= p_{2^k} + \sum_{j=2^k+1}^{n}\frac{1}{j} \\
+		&> p_{2^k}
+	\end{align*}
+	Using the bound above with \(m=k\) we get
+	\[
+	p_n > p_{2^k}\ge 1+\frac{k}{2}
+	\]
+	Since \(2^k<n\) implies \(k\to\infty\) as \(n\to\infty\), the right-hand side \(1+\tfrac{k}{2}\) can be made arbitrarily large by choosing \(n\) large enough. Therefore \(p_n\to+\infty\) and the harmonic sequence diverges, even though its successive differences \(p_n-p_{n-1}=\frac{1}{n}\) tend to \(0\).
+\end{proof}
+
+\begin{question*}[2]
+	The function defined by
+    \[
+        f(x) = \sin(\pi x)
+    \]
+    has zeros at every integer. Show that when $-1 < a < 0$ and $2 < b < 3$, the Bisection method converges to:
+    \begin{enumerate}[label=(\alph*)]
+        \item $0$, if $a+b < 2$,
+        \item $2$, if $a+b > 2$,
+        \item $1$, if $a+b = 2$.
+    \end{enumerate}
+\end{question*}
+
+\begin{proof}[Solution]
+	We first establish that the Bisection method can be applied to the function $f(x) = \sin(\pi x)$ on the interval $[a, b]$ where $-1 < a < 0$ and $2 < b < 3$. We need to verify that $f(a)$ and $f(b)$ have opposite signs:
+	\begin{itemize}[topsep=5pt,itemsep=2pt]
+	    \item For $a \in (-1, 0)$, the argument of the sine function is $\pi a \in (-\pi, 0)$. In this interval, $\sin(\theta) < 0$. Thus, $f(a) = \sin(\pi a) < 0$.
+	    \item For $b \in (2, 3)$, the argument is $\pi b \in (2\pi, 3\pi)$. In this interval, $\sin(\theta) > 0$. Thus, $f(b) = \sin(\pi b) > 0$.
+	\end{itemize}
+	Since $f(a)f(b) < 0$, the Bisection method is guaranteed to converge to a root within $[a, b]$. Let $c_1 = \frac{a+b}{2}$ be the first midpoint.
+
+	\subsubsection*{Case (a): $a+b < 2$}
+
+	If $a+b < 2$, then $c_1 = \frac{a+b}{2} < 1$.
+	Given the initial bounds on $a$ and $b$, we can also bound $c_1$: \\
+	\[
+	    \frac{-1+2}{2} < \frac{a+b}{2} < \frac{0+3}{2} \implies \frac{1}{2} < c_1 < \frac{3}{2}
+	\]
+	Combining these conditions, we have $c_1 \in (\frac{1}{2}, 1)$. For any value in this interval, the argument $\pi c_1 \in (\frac{\pi}{2}, \pi)$, where the sine function is positive. So, $f(c_1) = \sin(\pi c_1) > 0$. To determine the next interval, we check the sign of the products:
+	\begin{itemize}[topsep=5pt,itemsep=2pt]
+		\item $f(a) f(c_1) < 0$ (since $f(a) < 0$ and $f(c_1) > 0$).
+		\item $f(c_1) f(b) > 0$ (since both are positive).
+	\end{itemize}
+	The new interval is $[a_1, b_1] = [a, c_1]$. This interval is a subset of $(-1, 1)$, and the only integer root of $f(x)$ within this interval is $x=0$. All subsequent intervals generated by the method will be nested within $(-1, 1)$ and must contain this root. Therefore, the sequence of midpoints converges to $0$. \\
+
+	\subsubsection*{Case (b): $a+b > 2$}
+
+	If $a+b > 2$, then $c_1 = \frac{a+b}{2} > 1$.
+	Using the bounds from before, we know $c_1 \in (1, \frac{3}{2})$. For any value in this interval, the argument $\pi c_1 \in (\pi, \frac{3\pi}{2})$, where the sine function is negative. So, $f(c_1) = \sin(\pi c_1) < 0$. \\
+
+	To determine the next interval, we check the sign of the products:
+	\begin{itemize}[topsep=5pt,itemsep=2pt]
+	    \item $f(a) f(c_1) > 0$ (since both are negative).
+	    \item $f(c_1) f(b) < 0$ (since $f(c_1) < 0$ and $f(b) > 0$).
+	\end{itemize}
+	The new interval is $[a_1, b_1] = [c_1, b]$. This interval is a subset of $(1, 3)$, and the only integer root of $f(x)$ within this interval is $x=2$. All subsequent intervals will remain within $(1, 3)$ and must contain this root, and the sequence of midpoints converges to $2$. \\
+
+	\subsubsection*{Case (c): $a+b = 2$}
+
+	If $a+b = 2$, then the first midpoint is $c_1 = \frac{2}{2} = 1$.
+	We evaluate the function at this midpoint: \\
+	\[
+	    f(c_1) = f(1) = \sin(\pi \cdot 1) = 0
+	\]
+	The algorithm finds the root $x=1$ in the first iteration and terminates. Therefore, the method converges to $1$.
+\end{proof}
+
+
+\begin{question*}[3]
+	Use the Bisection method to find $p_3$ for
+    \[
+        f(x) = \sqrt{x} - \cos x
+    \]
+    on the interval $[0,1]$.
+\end{question*}
+
+\begin{proof}[Solution]
+	We first check the function values at the endpoints to ensure a root exists in the interval.
+	\begin{align*}
+	    f(a_1) &= f(0) = \sqrt{0} - \cos(0) = 0 - 1 = -1 < 0\\
+	    f(b_1) &= f(1) = \sqrt{1} - \cos(1) \approx 1 - 0.5403 = 0.4597 > 0
+	\end{align*}
+	Since $f(a_1) < 0$ and $f(b_1) > 0$, the Intermediate Value Theorem guarantees that there is at least one root in the interval $[0, 1]$. We now proceed with the iterations of the Bisection method.
+
+	\subsubsection*{Iteration 1:}
+	The starting interval is $[a_1, b_1] = [0, 1]$. The first approximation is the midpoint $p_1 = \frac{a_1 + b_1}{2} = \frac{0 + 1}{2} = 0.5$. Evaluating the function at $p_1$, we get:
+    \[
+        f(p_1) = f(0.5) = \sqrt{0.5} - \cos(0.5) \approx 0.7071 - 0.8776 = -0.1705.
+    \]
+    Since $f(p_1) < 0$ and $f(b_1) > 0$, the root must lie in the right half of the interval. The new interval is $[a_2, b_2] = [p_1, b_1] = [0.5, 1]$.
+
+	\subsubsection*{Iteration 2:}
+	The interval is $[a_2, b_2] = [0.5, 1]$. The second approximation is the midpoint $p_2 = \frac{a_2 + b_2}{2} = \frac{0.5 + 1}{2} = 0.75$. Evaluating the function at $p_2$, we get:
+    \[
+        f(p_2) = f(0.75) = \sqrt{0.75} - \cos(0.75) \approx 0.8660 - 0.7317 = 0.1343.
+    \]
+    Since $f(a_2) < 0$ and $f(p_2) > 0$, the root must lie in the left half of the interval. The new interval is $[a_3, b_3] = [a_2, p_2] = [0.5, 0.75]$.
+
+	\subsubsection*{Iteration 3:}
+	The interval is $[a_3, b_3] = [0.5, 0.75]$. The third approximation is the midpoint $p_3 = \frac{a_3 + b_3}{2} = \frac{0.5 + 0.75}{2} = \frac{1.25}{2} = 0.625$. Hence, the third approximation for the root, $p_3$, is $\boxed{0.625}$. \\
+
+	We can verify this result using Python code to implement the Bisection method:
+
+	\begin{lstlisting}[language=Python,caption={Python code to perform the Bisection method for the given function.}, label={lst:bisection_method}]
+import math
+
+def f(x):
+    return math.sqrt(x) - math.cos(x)
+
+def bisection(a, b, iterations, tol=1e-10):
+    p = 0
+    for i in range(1, iterations + 1):
+        p = (a + b) / 2
+        if abs(f(p)) < tol:  # root found within tolerance
+            return p
+        if f(a) * f(p) < 0:
+            b = p
+        else:
+            a = p
+    return p
+
+ITERATIONS = 3
+a = 0.0
+b = 1.0
+root = bisection(a, b, ITERATIONS)
+print(f"p_{ITERATIONS} for f(x) on [{a}, {b}] is {root:.6f}")
+\end{lstlisting}
+
+	Running the above code will yield the following output:
+	\begin{verbatim}p_3 for f(x) on [0.0, 1.0] is 0.625000\end{verbatim}
+	 which matches with our manual calculation.
+\end{proof}
+
+\begin{question*}[4]
+	Show that the sequence defined by
+    \[
+        x_n = \frac{1}{2}\left(x_{n-1} + \frac{2}{x_{n-1}} \right), \quad n \geq 1,
+    \]
+    converges to $\sqrt{2}$ whenever $x_0 > \sqrt{2}$.
+\end{question*}
+
+\begin{proof}[Solution]
+	We will prove this in three steps. First, we show the sequence is bounded below. Second, we show it is monotonically decreasing. Third, we find the limit. \\
+
+	We want to show that $x_n > \sqrt{2}$ for all $n \geq 1$ by induction. So we start by checking for the base case, which is $n = 1$. We are given $x_0 > \sqrt{2}$. The first term is $x_1 = \frac{1}{2}\left( x_0 + \frac{2}{x_0} \right)$.
+	Since $x_0$ is positive, we can apply the AM-GM inequality:
+	\[
+	    x_1 = \frac{1}{2}\left( x_0 + \frac{2}{x_0} \right) \geq \sqrt{x_0 \cdot \frac{2}{x_0}} = \sqrt{2}
+	\]
+	Equality holds if and only if $x_0 = \frac{2}{x_0}$, which implies $x_0 = \sqrt{2}$, however, since we are given $x_0 > \sqrt{2}$, equality does not hold. Therefore, $x_1 > \sqrt{2}$. The base case is established. Now for the inductive step, assume for some integer $k \geq 1$ that $x_{k-1} > \sqrt{2}$ (this is our inductive hypothesis). \\
+
+	We want to show that $x_k > \sqrt{2}$. By definition, $x_k = \frac{1}{2}\left( x_{k-1} + \frac{2}{x_{k-1}} \right)$. By our inductive hypothesis, $x_{k-1}$ is positive, so we can apply the AM-GM inequality:
+	\[
+	    x_k = \frac{1}{2}\left( x_{k-1} + \frac{2}{x_{k-1}} \right) \geq \sqrt{x_{k-1} \cdot \frac{2}{x_{k-1}}} = \sqrt{2}
+	\]
+	Again, equality would hold only if $x_{k-1} = \sqrt{2}$, but our hypothesis is $x_{k-1} > \sqrt{2}$. Thus, $x_k > \sqrt{2}$. Hence by the principle of mathematical induction we prove that $x_n > \sqrt{2}$ for all $n \geq 1$. Therefore, the sequence is bounded below by $\sqrt{2}$. \\
+
+	Now we claim that the sequence is monotonically decreasing. Consider the difference between consecutive terms for $n \geq 1$:
+	\begin{align*}
+	    x_n - x_{n-1} &= \frac{1}{2}\left( x_{n-1} + \frac{2}{x_{n-1}} \right) - x_{n-1} \\
+	    &= \frac{1}{2}\left( \frac{2}{x_{n-1}} - x_{n-1} \right) \\
+	    &= \frac{2 - x_{n-1}^2}{2x_{n-1}}
+	\end{align*}
+	From step 1, we know that $x_{n-1} > \sqrt{2}$ for $n \geq 1$. This implies that $x_{n-1}^2 > 2$, so the numerator $2 - x_{n-1}^2 < 0$.
+	Since $x_{n-1}$ is positive, the denominator $2x_{n-1}$ is also positive.
+	Thus, $x_n - x_{n-1} < 0$, which means $x_n < x_{n-1}$ for all $n \geq 1$.
+	The sequence $\{x_n\}$ is monotonically decreasing. \\
+
+	Now to complete, we prove that the sequence converges to $\sqrt{2}$. Since the sequence $\{x_n\}$ is monotonically decreasing and bounded below by $\sqrt{2}$, by the Monotone Convergence Theorem, it must converge to a limit. Let this limit be $L$.
+	\[
+	    L = \lim_{n \to \infty} x_n
+	\]
+	Because $x_n > \sqrt{2}$ for all $n$, the limit must satisfy $L \geq \sqrt{2}$.
+	Taking the limit of both sides of the recurrence relation, we get:
+	\begin{align*}
+	    \lim_{n \to \infty} x_n &= \lim_{n \to \infty} \frac{1}{2}\left( x_{n-1} + \frac{2}{x_{n-1}} \right) \\
+	    L &= \frac{1}{2}\left( L + \frac{2}{L} \right) \\
+	    2L &= L + \frac{2}{L} \\
+	    L &= \frac{2}{L} \\
+	    L^2 &= 2 \\
+	    L &= \pm \sqrt{2}
+	\end{align*}
+	Since we know that $L \geq \sqrt{2}$, we must have $L = \sqrt{2}$.
+	Thus, the sequence converges to $\sqrt{2}$.
+\end{proof}
+
+\clearpage
+
+\begin{question*}[5]
+	Use algebraic manipulation to show that each of the following functions has a fixed point at $p$ precisely when $f(p) = 0$, where
+    \[
+        f(x) = x^4 + 2x^2 - x - 3.
+    \]
+    \begin{enumerate}[label=(\alph*)]
+        \item $g_1(x) = \left(3 + x - 2x^2 \right)^{\frac{1}{4}}$
+        \item $g_2(x) = \left(\dfrac{x+3 - x^4}{2} \right)^{\frac{1}{2}}$
+    \end{enumerate}
+\end{question*}
+
+\begin{proof}[Solution]
+	A point $p$ is a fixed point of a function $g(x)$ if $g(p) = p$. We want to show that $g(p) = p$ equivalent to $f(p) = 0$.
+
+	% \clearpage
+
+	\begin{enumerate}[label=(\alph*)]
+	    \item Consider $g_1(x) = \left(3 + x - 2x^2 \right)^{\frac{1}{4}}$. The fixed-point equation is $g_1(p) = p$, which is equivalent to
+	    \begin{align*}
+	    	&\iff p = \left(3 + p - 2p^2 \right)^{\frac{1}{4}} \\
+	    	&\iff p^4 = 3 + p - 2p^2 \\
+	    	&\iff p^4 + 2p^2 - p - 3 = 0 \\
+	    	&\iff f(p) = 0
+	    \end{align*}
+	    Since all the algebraic steps are reversible, we have shown that $g_1(p) = p$ if and only if $f(p) = 0$.
+	    
+	    \item Consider $g_2(x) = \left(\dfrac{x+3 - x^4}{2} \right)^{\frac{1}{2}}$. The fixed-point equation is $g_2(p) = p$.
+
+	    \begin{align*}
+	    	&\iff p = \left( \frac{p+3 - p^4}{2} \right)^{\frac{1}{2}} \\
+	    	&\iff p^2 = \frac{p+3 - p^4}{2} \\
+	    	&\iff 2p^2 = p+3 - p^4 \\
+	    	&\iff p^4 + 2p^2 - p - 3 = 0 \\
+	    	&\iff f(p) = 0
+	    \end{align*}
+		
+		As these steps are also reversible, we have shown that $g_2(p) = p$ if and only if $f(p) = 0$.
+	\end{enumerate}
+\end{proof}
+
+\begin{remark*}
+	The equivalence $p = \sqrt{A} \iff p^2 = A$ strictly requires $p \ge 0$, since $\sqrt{A}$ denotes the principal (non-negative) root. The problem's use of "precisely when" implies an "if and only if" relationship that must be handled carefully.
+	\begin{itemize}[topsep=5pt,itemsep=2pt]
+	    \item The step $g(p)=p \implies f(p)=0$ is always valid. Since $g(p)$ is defined with a principal root (which is non-negative), any fixed point $p$ must be non-negative. Therefore, squaring or raising to the fourth power preserves the equality.
+	    \item The reverse step $f(p)=0 \implies g(p)=p$ involves rearranging $f(p)=0$ and taking a principal root. For the resulting equation to be $p = g(p)$, $p$ must be equal to that principal root, and therefore must also be non-negative.
+	\end{itemize}
+	Thus, the algebraic manipulation correctly shows that a point $p$ is a fixed point of these $g(x)$ functions if and only if $p$ is a non-negative root of $f(x)=0$.
+\end{remark*}
+
+\clearpage
+
+\begin{question*}[6]
+	Suppose $p$ is a zero of multiplicity $m$ of $f$, where $f^{(m)}$ is continuous on an open interval containing $p$. Show that the following fixed-point method has $g'(p) = 0$:
+    \[
+        g(x) = x - \frac{m f(x)}{f'(x)}.
+    \]
+\end{question*}
+
+\begin{proof}[Solution]
+Since $p$ is a zero of multiplicity $m$ of the function $f(x)$, by definition, this means that $f(x)$ can be written in the form
+\[
+    f(x) = (x - p)^m h(x),
+\]
+where $h(p) \neq 0$ and $h$ is continuous in a neighborhood of $p$. To find $g'(p)$, we first compute the derivative of $g(x)$:
+\begin{align*}
+    g'(x) &= 1 - m \left(\frac{f'(x)f'(x) - f(x)f''(x)}{[f'(x)]^2}\right) \\
+    &= 1 - m \left( 1 - \frac{f(x)f''(x)}{[f'(x)]^2} \right) \\
+    &= 1 - m + \frac{m f(x)f''(x)}{[f'(x)]^2}.
+\end{align*}
+Now, we need to evaluate this expression at $x=p$. The final term is an indeterminate form, so we evaluate its limit as $x \to p$. First, we find the derivatives of $f(x) = (x - p)^m h(x)$:
+\[
+    f'(x) = m(x - p)^{m-1}h(x) + (x - p)^m h'(x) = (x - p)^{m-1}[m h(x) + (x-p)h'(x)].
+\]
+\[
+    f''(x) = m(m-1)(x - p)^{m-2}h(x) + 2m(x - p)^{m-1}h'(x) + (x - p)^m h''(x).
+\]
+Now we construct the fraction $\frac{f(x)f''(x)}{[f'(x)]^2}$: The numerator is:
+\begin{align*}
+	f(x)f''(x) &= (x - p)^m h(x) \left[ m(m-1)(x - p)^{m-2}h(x) + 2m(x - p)^{m-1}h'(x) + (x - p)^m h''(x) \right] \\
+	&= m(m-1)(x-p)^{2m-2}h(x)^2 + m(x-p)^{2m-1}2h(x)h'(x) + (x-p)^{2m}h(x)h''(x)
+\end{align*}
+The denominator is:
+\[
+    [f'(x)]^2 = \left( (x - p)^{m-1}[m h(x) + (x-p)h'(x)] \right)^2 = (x-p)^{2m-2}[m h(x) + (x-p)h'(x)]^2.
+\]
+Taking the ratio and the limit as $x \to p$:
+\begin{align*}
+    \lim_{x \to p} \frac{f(x)f''(x)}{[f'(x)]^2} &= \lim_{x \to p} \frac{(x-p)^{2m-2} [m(m-1)h(x)^2 + m(x-p)2h(x)h'(x) + (x-p)^2 h(x)h''(x)]}{(x-p)^{2m-2}[m h(x) + (x-p)h'(x)]^2} \\
+    &= \lim_{x \to p} \frac{m(m-1)h(x)^2 + m(x-p)2h(x)h'(x) + (x-p)^2 h(x)h''(x)}{[m h(x) + (x-p)h'(x)]^2} \\
+    &= \frac{m(m-1)h(p)^2}{(m h(p))^2} \\
+    &= \frac{m(m-1)}{m^2} \\
+    &= \frac{m-1}{m}
+\end{align*}
+Finally, we substitute this limit back into the expression for $g'(p)$:
+\[
+    g'(p) = 1 - m + m \left( \frac{m-1}{m} \right) = 1 - m + (m-1) = 0.
+\]
+Thus, we have shown that $g'(p) = 0$.
+\end{proof}
+
+\clearpage
+
+\begin{question*}[7]
+	Suppose that $f$ has $m$ continuous derivatives. Show that $f$ has a zero of multiplicity $m$ at $p$ if and only if
+    \[
+        0 = f(p) = f'(p) = \cdots = f^{(m-1)}(p), \; \text{but } f^{(m)}(p) \neq 0
+    \]
+\end{question*}
+
+\begin{proof}[Solution]
+($\Longrightarrow$) Assume $f(x)$ has a zero of multiplicity $m$ at $p$.
+By definition, we can write $f(x) = (x-p)^m h(x)$ for some function $h(x)$ where $h(p) \neq 0$ and $h$ is continuous in a neighborhood of $p$. We  differentiate $f(x)$ repeatedly. By applying the product rule, it is clear that for any integer $k < m$, the $k$-th derivative $f^{(k)}(x)$ will be a sum of terms, each containing a factor of $(x-p)$ to power $m - k$. Thus, evaluating at $x=p$ gives:
+\[
+    f(p) = f'(p) = \cdots = f^{(m-1)}(p) = 0.
+\]
+Now, we compute the $m$-th derivative. Using Leibniz's rule for the $m^{\text{th}}$ derivative of a product:
+\[
+    f^{(m)}(x) = \sum_{k=0}^{m} \binom{m}{k} \frac{d^k}{dx^k}\left((x-p)^m\right) \frac{d^{m-k}}{dx^{m-k}}\left(h(x)\right).
+\]
+When we evaluate this at $x=p$, any term where the factor $(x-p)^m$ is differentiated fewer than $m$ times will be zero, because a factor of $(x-p)$ will remain. The only non-zero term is when $k=m$:
+\begin{align*}
+    f^{(m)}(p) &= \binom{m}{m} \left[ \frac{d^m}{dx^m}\left((x-p)^m\right) \right]_{x=p} \cdot h(p) \\
+    &= 1 \cdot (m!) \cdot h(p).
+\end{align*}
+Since $m \ge 1$, $m! \neq 0$, and by our initial assumption, $h(p) \neq 0$. Therefore, $f^{(m)}(p) \neq 0$. This completes the first part of the proof. \\
+
+($\Longleftarrow$) Assume that $f(p) = f'(p) = \cdots = f^{(m-1)}(p) = 0$ and $f^{(m)}(p) \neq 0$.
+By Taylor's theorem, we can expand $f(x)$ about the point $p$:
+\[
+    f(x) = f(p) + f'(p)(x-p) + \cdots + \frac{f^{(m-1)}(p)}{(m-1)!}(x-p)^{m-1} + \frac{f^{(m)}(c)}{m!}(x-p)^m
+\]
+for some $c$ between $x$ and $p$. Using our assumption, the first $m$ terms of the expansion are zero, so the expression simplifies to:
+\[
+    f(x) = \frac{f^{(m)}(c)}{m!}(x-p)^m.
+\]
+From the result above, for any $x \neq p$, we can rearrange the equation to get:
+\[
+    \frac{f(x)}{(x-p)^m} = \frac{f^{(m)}(c)}{m!}.
+\]
+This expression defines our function $h(x)$ for all $x$ except at the point $p$ itself. To "plug the hole" at $x=p$, we define $h(p)$ to be the value we expect the function to approach as $x \to p$. This leads to the piecewise definition:
+\[
+    h(x) = 
+    \begin{cases}
+        \frac{f(x)}{(x-p)^m}, & x \neq p \\
+        \frac{f^{(m)}(p)}{m!}, & x = p
+    \end{cases}
+\]
+
+By our assumption, $f^{(m)}(p) \neq 0$, which implies $h(p) \neq 0$. To show that $f(x)$ has a zero of multiplicity $m$, we only need to show that $h(x)$ is continuous at $x=p$. This requires showing that $\lim_{x \to p} h(x) = h(p)$.
+\begin{align*}
+    \lim_{x \to p} h(x) &= \lim_{x \to p} \frac{f(x)}{(x-p)^m}  \tag*{(This is a $\frac{0}{0}$ form)} \\
+    &= \lim_{x \to p} \frac{f^{(m-1)}(x)}{m!(x-p)}  \tag*{(After $m-1$ applications of L'H\^{o}pital's Rule)} \\
+	    &= \frac{1}{m!} \lim_{x \to p} \frac{f^{(m-1)}(x) - f^{(m-1)}(p)}{x-p}  \tag*{(Since $f^{(m-1)}(p)=0$)} \\
+    &= \frac{1}{m!} f^{(m)}(p) \tag*{(by the definition of the derivative)} \\
+    &= h(p)
+\end{align*}
+This limit is equal to $h(p)$. Thus, $h(x)$ is continuous at $p$ and $h(p) \neq 0$, which proves that $f(x)$ has a zero of multiplicity $m$ at $p$, as we can write $f(x) = (x-p)^m h(x)$.
+\end{proof}
+
+\begin{question*}[8]
+	Show that the iterative method to solve $f(x) = 0$, given by the fixed-point method $g(x) = x$, where
+    \[
+        p_n = p_{n-1} - \frac{f(p_{n-1})}{f'(p_{n-1})} - \frac{f''(p_{n-1})}{2 f'(p_{n-1})} 
+        \left( \frac{f(p_{n-1})}{f'(p_{n-1})} \right)^2, 
+        \qquad n = 1,2,3,\ldots,
+    \]
+    has $g'(p) = g''(p) = 0$. Show that the order of convergence is $3$.
+\end{question*}
+
+\begin{proof}[Solution]
+	Let $p$ be a simple root of $f(x)$, so $f(p) = 0$ and $f'(p) \neq 0$. To simplify the differentiation, let $u(x) = \frac{f(x)}{f'(x)}$. Then $g(x) = x - u(x) - \frac{f''(x)}{2f'(x)}u(x)^2$. Note that since $f(p)=0$, we have $u(p) = 0$. We first differentiate $g(x)$ with respect to $x$:
+	\[
+	    g'(x) = 1 - u'(x) - \frac{d}{dx}\left[ \frac{f''(x)}{2f'(x)} \right] u(x)^2 - \frac{f''(x)}{2f'(x)} \cdot 2u(x)u'(x)
+	\]
+	Now we find $u'(x)$ as follows:
+	\[
+	    u'(x) = \frac{f'(x)f'(x) - f(x)f''(x)}{[f'(x)]^2} = 1 - \frac{f(x)f''(x)}{[f'(x)]^2}
+	\]
+	Now, we evaluate $g'(x)$ at $x=p$. Since $u(p)=0$ and $f(p)=0$:
+	\[
+	    u'(p) = 1 - \frac{f(p)f''(p)}{[f'(p)]^2} = 1 - 0 = 1
+	\]
+	\[
+	    \implies g'(p) = 1 - u'(p) - \frac{d}{dx}\left[ \frac{f''(x)}{2f'(x)} \right]_{x=p} u(p)^2 - \frac{f''(p)}{f'(p)} u(p)u'(p) = 1 - 1 - 0 - 0 = 0
+	\]
+	Thus, we have shown that $g'(p) = 0$. \\
+
+	To simplify the calculation of the second derivative, we first find a simpler expression for $g'(x)$.
+	\begin{align*}
+	    g'(x) &= 1 - \left(1 - \frac{f(x)f''(x)}{[f'(x)]^2}\right) - \frac{d}{dx}\left[ \frac{f''(x)}{2f'(x)} \right] u(x)^2 - \frac{f''(x)}{f'(x)} u(x)u'(x) \\
+	    &= \frac{f(x)f''(x)}{[f'(x)]^2} - \frac{d}{dx}\left[ \frac{f''(x)}{2f'(x)} \right] \left(\frac{f(x)}{f'(x)}\right)^2 - \frac{f''(x)}{f'(x)} \frac{f(x)}{f'(x)} \left(1 - \frac{f(x)f''(x)}{[f'(x)]^2}\right) \\
+	    &= \frac{f(x)f''(x)}{[f'(x)]^2} - \frac{d}{dx}\left[ \frac{f''(x)}{2f'(x)} \right] \left(\frac{f(x)}{f'(x)}\right)^2 - \frac{f(x)f''(x)}{[f'(x)]^2} + \frac{f(x)^2 f''(x)^2}{[f'(x)]^4} \\
+	    &= - \frac{d}{dx}\left[ \frac{f''(x)}{2f'(x)} \right] \left(\frac{f(x)}{f'(x)}\right)^2 + \frac{f(x)^2 f''(x)^2}{[f'(x)]^4} \\
+	    &= C(x) \cdot [f(x)]^2
+	\end{align*}
+	for some function $C(x)$ that is well-defined at $p$. Differentiating this form using the product rule gives:
+	\[
+	    g''(x) = C'(x)[f(x)]^2 + C(x) \cdot 2f(x)f'(x)
+	\]
+	Evaluating at $x=p$, where $f(p)=0$:
+	\[
+	    g''(p) = C'(p)[f(p)]^2 + C(p) \cdot 2f(p)f'(p) = C'(p) \cdot 0 + C(p) \cdot 0 = 0
+	\]
+	Thus, we have shown that $g''(p) = 0$. \\
+
+	\subsubsection*{Order of Convergence Calculation}
+
+	% Let $e_n = p_n - p$ be the error at the $n$-th step. We use the Taylor expansion of $f(p_n)$ around the root $p$:
+	% \[
+	%     f(p_n) = f'(p)e_n + \frac{f''(p)}{2}e_n^2 + \frac{f'''(p)}{6}e_n^3 + O(e_n^4)
+	% \]
+	% Similarly, for the derivative:
+	% \[
+	%     f'(p_n) = f'(p) + f''(p)e_n + \frac{f'''(p)}{2}e_n^2 + O(e_n^3)
+	% \]
+	% Now we compute the term $\frac{f(p_n)}{f'(p_n)}$ using a geometric series expansion.
+	% \begin{align*}
+	%     \frac{f(p_n)}{f'(p_n)} &= \frac{f'(p)e_n + \frac{f''(p)}{2}e_n^2 + \frac{f'''(p)}{6}e_n^3 + \dots}{f'(p) + f''(p)e_n + \frac{f'''(p)}{2}e_n^2 + \dots} \\
+	%     &= \left( f'(p)e_n + \frac{f''(p)}{2}e_n^2 + \frac{f'''(p)}{6}e_n^3 + \dots \right) \cdot \frac{1}{f'(p)} \cdot \frac{1}{1 + \frac{f''(p)}{f'(p)}e_n + \frac{f'''(p)}{2f'(p)}e_n^2 + \dots} \\
+	%     &= \left( e_n + \frac{f''(p)}{2f'(p)}e_n^2 + \frac{f'''(p)}{6f'(p)}e_n^3 + \dots \right) \cdot \left( 1 - \frac{f''(p)}{f'(p)}e_n + \left( \frac{f''(p)}{f'(p)} \right)^2 e_n^2 - \frac{f'''(p)}{2f'(p)}e_n^2 + \dots \right) \\
+	%     &= e_n - \frac{f''(p)}{2f'(p)}e_n^2 + \left( \frac{[f''(p)]^2}{[f'(p)]^2} - \frac{f'''(p)}{6f'(p)} - \frac{f''(p)}{2f'(p)}\frac{f''(p)}{f'(p)} \right)e_n^3 + O(e_n^4) \\
+	%     &= e_n - \frac{f''(p)}{2f'(p)}e_n^2 + \left( \frac{[f''(p)]^2}{2[f'(p)]^2} - \frac{f'''(p)}{6f'(p)} \right)e_n^3 + O(e_n^4)
+	% \end{align*}
+	% The iteration formula is $p_{n+1} = g(p_n)$. Let's analyze the error $e_{n+1} = p_{n+1} - p$:
+	% \[
+	%     e_{n+1} = p_n - p - \frac{f(p_n)}{f'(p_n)} - \frac{f''(p_n)}{2f'(p_n)} \left( \frac{f(p_n)}{f'(p_n)} \right)^2
+	% \]
+	% Substitute $p_n - p = e_n$ and the expansion for $\frac{f(p_n)}{f'(p_n)}$:
+	% \begin{align*}
+	%     e_{n+1} &= e_n - \left[ e_n - \frac{f''(p)}{2f'(p)}e_n^2 + \frac{[f''(p)]^2}{2[f'(p)]^2}e_n^3 - \frac{f'''(p)}{6f'(p)}e_n^3 + O(e_n^4) \right] - \frac{f''(p)}{2f'(p)} \left[ e_n^2 - \frac{f''(p)}{f'(p)}e_n^3 + O(e_n^4) \right] \\
+	%     &= e_n - e_n + \frac{f''(p)}{2f'(p)}e_n^2 - \left( \frac{[f''(p)]^2}{2[f'(p)]^2} - \frac{f'''(p)}{6f'(p)} \right)e_n^3 + O(e_n^4) - \frac{f''(p)}{2f'(p)}e_n^2 + \frac{[f''(p)]^2}{2[f'(p)]^2}e_n^3 + O(e_n^4) \\
+	%     &= \left( \frac{f'''(p)}{6f'(p)} - \frac{[f''(p)]^2}{2[f'(p)]^2} \right)e_n^3 + O(e_n^4)
+	% \end{align*}
+	% Thus, the error satisfies:
+	% \[
+	%     e_{n+1} = C e_n^3 + O(e_n^4)
+	% \]
+	% for some constant $C = \frac{f'''(p)}{6f'(p)} - \frac{[f''(p)]^2}{2[f'(p)]^2}$. Since $C$ is a constant and the leading term in the error expression is proportional to $e_n^3$, we conclude that the method converges with order 3.
+	Let $e_n = p_n - p$ be the error at the $n$-th step. We use the Taylor expansion of $f(p_n)$ around the root $p$:
+	\[
+	    f(p_n) = f'(p)e_n + \frac{f''(p)}{2}e_n^2 + \frac{f'''(p)}{6}e_n^3 + O(e_n^4)
+	\]
+	Similarly, for the derivative:
+	\[
+	    f'(p_n) = f'(p) + f''(p)e_n + \frac{f'''(p)}{2}e_n^2 + O(e_n^3)
+	\]
+	Now we compute the term $\frac{f(p_n)}{f'(p_n)}$ using a geometric series expansion.
+	\begin{align*}
+	    % \frac{f(p_n)}{f'(p_n)} &= \frac{f'(p)e_n + \frac{f''(p)}{2}e_n^2 + \dots}{f'(p) + f''(p)e_n + \dots} \\
+	    \frac{f(p_n)}{f'(p_n)} &= \frac{f'(p)e_n + \frac{f''(p)}{2}e_n^2 + \frac{f'''(p)}{6}e_n^3 + \dots}{f'(p) + f''(p)e_n + \frac{f'''(p)}{2}e_n^2 + \dots} \\
+	    &= \left( f'(p)e_n + \frac{f''(p)}{2}e_n^2 + \frac{f'''(p)}{6}e_n^3 + \dots \right) \cdot \frac{1}{f'(p)} \cdot \frac{1}{1 + \frac{f''(p)}{f'(p)}e_n + \frac{f'''(p)}{2f'(p)}e_n^2 + \dots} \\
+	    &= \left( e_n + \frac{f''(p)}{2f'(p)}e_n^2 + \frac{f'''(p)}{6f'(p)}e_n^3 + \dots \right) \left( 1 - \frac{f''(p)}{f'(p)}e_n + \left[ \left(\frac{f''(p)}{f'(p)}\right)^2 - \frac{f'''(p)}{2f'(p)} \right] e_n^2 + \dots \right) \\
+	    &= e_n + \left( \frac{f''(p)}{2f'(p)} - \frac{f''(p)}{f'(p)} \right)e_n^2 + \left( \frac{f'''(p)}{6f'(p)} - \frac{f''(p)}{2f'(p)}\frac{f''(p)}{f'(p)} + \left(\frac{f''(p)}{f'(p)}\right)^2 - \frac{f'''(p)}{2f'(p)} \right)e_n^3 + O(e_n^4) \\
+	    &= e_n - \frac{f''(p)}{2f'(p)}e_n^2 + \left( \frac{[f''(p)]^2}{2[f'(p)]^2} - \frac{f'''(p)}{3f'(p)} \right)e_n^3 + O(e_n^4)
+	\end{align*}
+	The iteration formula is $p_{n+1} = g(p_n)$. Let's analyze the error $e_{n+1} = p_{n+1} - p$:
+	\[
+	    e_{n+1} = p_{n+1} - p = p_n - p - \frac{f(p_n)}{f'(p_n)} - \frac{f''(p_n)}{2f'(p_n)} \left( \frac{f(p_n)}{f'(p_n)} \right)^2 = e_n - \frac{f(p_n)}{f'(p_n)} - \frac{f''(p_n)}{2f'(p_n)} \left( \frac{f(p_n)}{f'(p_n)} \right)^2
+	\]
+	Substitute the expansion for $\frac{f(p_n)}{f'(p_n)}$. We also note that $\frac{f''(p_n)}{2f'(p_n)} = \frac{f''(p)}{2f'(p)} + \left(\frac{f'''(p)}{2f'(p)} - \frac{[f''(p)]^2}{2[f'(p)]^2}\right)e_n + O(e_n^2)$ (which we get by using Taylor's Theorem for the numerator and the denominator and computing it using a geometric series expansion); and $\left(\frac{f(p_n)}{f'(p_n)}\right)^2 = e_n^2 - \frac{f''(p)}{f'(p)}e_n^3 + O(e_n^4)$.
+
+	\begin{align*}
+	    e_{n+1} &= e_n - \left[ e_n - \frac{f''(p)}{2f'(p)}e_n^2 + \left( \frac{[f''(p)]^2}{2[f'(p)]^2} - \frac{f'''(p)}{3f'(p)} \right)e_n^3 + O(e_n^4) \right] \\
+	    &\quad - \left( \frac{f''(p)}{2f'(p)} + \left(\frac{f'''(p)}{2f'(p)} - \frac{[f''(p)]^2}{2[f'(p)]^2}\right)e_n + O(e_n^2) \right) \left[ e_n^2 - \frac{f''(p)}{f'(p)}e_n^3 + O(e_n^4) \right] \\
+	    &= e_n - e_n + \frac{f''(p)}{2f'(p)}e_n^2 - \left( \frac{[f''(p)]^2}{2[f'(p)]^2} - \frac{f'''(p)}{3f'(p)} \right)e_n^3 + O(e_n^4) \\
+	    &\quad - \frac{f''(p)}{2f'(p)}e_n^2 + \frac{[f''(p)]^2}{2[f'(p)]^2}e_n^3 - \left(\frac{f'''(p)}{2f'(p)} - \frac{[f''(p)]^2}{2[f'(p)]^2}\right)e_n^3 + O(e_n^4) \\
+	    &= \left( - \frac{[f''(p)]^2}{2[f'(p)]^2} + \frac{f'''(p)}{3f'(p)} + \frac{[f''(p)]^2}{2[f'(p)]^2} - \frac{f'''(p)}{2f'(p)} + \frac{[f''(p)]^2}{2[f'(p)]^2} \right)e_n^3 + O(e_n^4) \\
+	    &= \left( \frac{f'''(p)}{3f'(p)} - \frac{f'''(p)}{2f'(p)} + \frac{[f''(p)]^2}{2[f'(p)]^2} \right)e_n^3 + O(e_n^4) \\
+	    &= \left( -\frac{f'''(p)}{6f'(p)} + \frac{[f''(p)]^2}{2[f'(p)]^2} \right)e_n^3 + O(e_n^4)
+	\end{align*}
+	Hence, the error satisfies:
+	\[
+	    e_{n+1} = C e_n^3 + O(e_n^4)
+	\]
+	for some constant $C = -\frac{f'''(p)}{6f'(p)} + \frac{[f''(p)]^2}{2[f'(p)]^2}$. Since $C$ is a constant and the leading term in the error expression is proportional to $e_n^3$, we conclude that the method converges with order 3. \\
+
+	We can verify the coefficient of $e_n^3$ using a computer algebra system. Below is a Python script using the \texttt{SymPy} library to perform the symbolic calculations:
+
+	\begin{lstlisting}[language=Python,caption={Computer Algebra Verification}]
+import sympy as sp
+
+e, a, b, c = sp.symbols('e a b c')
+
+f = a*e + b*e**2/2 + c*e**3/6           # f(p_n)
+fp = a + b*e + c*e**2/2                 # f'(p_n)
+fpp = b + c*e                           # f''(p_n)
+# a = f'(p), b = f''(p), c = f'''(p)
+
+# Compute ratio f/f'
+ratio = sp.series(f/fp, e, 0, 4).removeO()
+
+# Compute its square
+ratio2 = sp.series(ratio**2, e, 0, 4).removeO()
+
+# Compute f''/(2 f')
+frac = sp.series(fpp/(2*fp), e, 0, 3).removeO()
+
+e_next = sp.series(e - ratio - frac*ratio2, e, 0, 4).removeO()
+print("e_{n+1} =", e_next)
+coeff_e3 = sp.expand(e_next).coeff(e, 3)
+print("Coefficient of e^3 =", coeff_e3)\end{lstlisting}
+	The output confirms that the coefficient of $e_n^3$ in the error expression is indeed $-\frac{f'''(p)}{6f'(p)} + \frac{[f''(p)]^2}{2[f'(p)]^2}$, verifying our manual calculations.
+\end{proof}
+
+\begin{question*}[9]
+	For the polynomial 
+    \[
+        p(x) = a_0 + a_1x + \cdots + a_nx^n, \qquad a_n \neq 0,
+    \]
+    define
+    \[
+        R = \frac{|a_0| + |a_1| + \cdots + |a_{n-1}|}{|a_n|}.
+    \]
+    Show that each root $x$ of $p(x) = 0$ satisfies 
+    \[
+        |x| \leq \max \{ R, \sqrt[n]{R} \}.
+    \]
+\end{question*}
+
+\begin{proof}[Solution]
+Let $x$ be a root of the polynomial $p(x) = 0$. Then we have
+\[
+    a_n x^n + a_{n-1}x^{n-1} + \cdots + a_1 x + a_0 = 0 \implies a_n x^n = - (a_{n-1}x^{n-1} + \cdots + a_1 x + a_0)
+\]
+Taking the absolute value of both sides and applying the triangle inequality, we get:
+\begin{align*}
+    |a_n x^n| &= |-(a_{n-1}x^{n-1} + \cdots + a_0)| \\
+    |a_n||x|^n &\leq |a_{n-1}||x|^{n-1} + \cdots + |a_1||x| + |a_0| \label{eq:1}\tag{1}
+\end{align*}
+	The definition of $R$ given is
+	\[
+	    R = \frac{|a_0| + |a_1| + \cdots + |a_{n-1}|}{|a_n|} = \dfrac{\displaystyle\sum_{k=0}^{n-1} |a_k|}{|a_n|}
+	\]
+	From this, we get:
+	\[
+	    \sum_{k=0}^{n-1} |a_k| = |a_n| R
+	\]
+	We now consider two cases for the magnitude of the root $x$.
+
+	\subsubsection*{Case 1: $|x| > 1$}
+	In this case, for any non-negative integer $k \leq n-1$, we have $|x|^k < |x|^{n-1}$. We can use this to bound the right side of inequality \eqref{eq:1}:
+	\begin{align*}
+	    |a_n||x|^n &\leq |a_{n-1}||x|^{n-1} + |a_{n-2}||x|^{n-1} + \cdots + |a_0||x|^{n-1} \\
+	    |a_n||x|^n &\leq \left( \sum_{k=0}^{n-1} |a_k| \right) |x|^{n-1}
+	\end{align*}
+	Since $|x| > 1$, we can divide both sides by $|x|^{n-1}$:
+	\[
+	    |a_n||x| \leq \sum_{k=0}^{n-1} |a_k|
+	\]
+	Substituting our expression for the sum gives:
+	\[
+	    |a_n||x| \leq |a_n| R \implies |x| \leq R
+	\]
+
+	\textbf{Case 2: $|x| \leq 1$}
+	In this case, for any non-negative integer $k$, we have $|x|^k \leq 1$. We use this to bound the right side of inequality \eqref{eq:1}:
+	\begin{align*}
+	    |a_n||x|^n &\leq |a_{n-1}|(1) + |a_{n-2}|(1) + \cdots + |a_0|(1) \\
+	    |a_n||x|^n &\leq \sum_{k=0}^{n-1} |a_k|
+	\end{align*}
+	Substituting our expression for the sum again:
+	\[
+	    |a_n||x|^n \leq |a_n| R \implies |x|^n \leq R \implies |x| \leq \sqrt[n]{R}
+	\]
+	Combining the two cases, we have shown that any root $x$ must satisfy
+	\[
+	    |x| \leq \max \{ R, \sqrt[n]{R} \}
+	\]
+	Hence Proved.
+\end{proof}
+
+% \begin{remark*}
+% 	I feel that there's a typographical error in the question, the $R$ should instead be defined as follows:
+% 	\[
+% 		R \defeq \dfrac{\displaystyle\sum_{i=0}^{n-1} |a_i|}{|a_n|}
+% 	\]
+% 	which gives us the required bound directly, which is also stronger than the bound given by the current definition of $R$ in the problem.
+% \end{remark*}
+
+\begin{question*}[10]
+	Show that the equation
+    \[
+        x = 1 + \arctan(x)
+    \]
+    has a solution $\alpha$. Find an interval $[a,b]$ containing $\alpha$ such that for every $x_0 \in [a,b]$ the iteration
+    \[
+        x_{n+1} = 1 + \arctan(x_n), \; n = 0,1,2,\ldots,
+    \]
+    converges to $\alpha$. Find the rate of convergence.
+\end{question*}
+
+\begin{proof}[Solution]
+	Let $f(x) = 1 + \arctan(x) - x$. A solution $\alpha$ to the equation $x = 1 + \arctan(x)$ is a root of $f(x)=0$. The function $f(x)$ is continuous and differentiable for all $x \in \mathbb{R}$. The derivative is
+	\[
+	    f'(x) = \frac{1}{1+x^2} - 1 = -\frac{x^2}{1+x^2}
+	\]
+	Since $f'(x) \leq 0$ for all $x$, with $f'(x)=0$ only at $x=0$, the function $f(x)$ is strictly decreasing. We examine the limits of $f(x)$ at infinity:
+	\begin{itemize}[topsep=5pt,itemsep=2pt]
+	    \item $\displaystyle\lim_{x \to \infty} f(x) = \lim_{x \to \infty} \left(1 + \arctan(x) - x\right) = 1 + \frac{\pi}{2} - \infty = -\infty$.
+	    \item $\displaystyle\lim_{x \to -\infty} f(x) = \lim_{x \to -\infty} \left(1 + \arctan(x) - x\right) = 1 - \frac{\pi}{2} - (-\infty) = +\infty$.
+	\end{itemize}
+	Since $f(x)$ is a continuous function that goes from $+\infty$ to $-\infty$, by the Intermediate Value Theorem, there must exist at least one root. Because $f(x)$ is strictly decreasing, this root is unique. Let this unique root be $\alpha$. \\
+
+	Let $g(x) \defeq 1 + \arctan(x)$. We seek an interval $[a,b]$ containing $\alpha$ such that for any $x_0 \in [a,b]$, the iteration $x_{n+1} = g(x_n)$ converges to $\alpha$. We will use the Contraction Mapping Theorem (proved in class, without the name) on the interval $I = [2, 3]$. \\
+
+	First, we show that $g$ maps the interval $I$ to itself ($g(I) \subseteq I$). The derivative is $g'(x) = \frac{1}{1+x^2}$. Since $g'(x) > 0$ for all $x$, $g(x)$ is a strictly increasing function. Therefore, to check the mapping, we only need to evaluate the endpoints:
+	\begin{itemize}[topsep=5pt,itemsep=2pt]
+	    \item $g(2) = 1 + \arctan(2) > 1 + \arctan(\sqrt{3}) = 1 + \frac{\pi}{3} \geq 2$.
+	    \item $g(3) = 1 + \arctan(3) < 1 + \frac{\pi}{2} \leq 3$.
+	\end{itemize}
+	Thus, $g([2,3]) \subseteq [1+\arctan(2), 1+\arctan(3)] \subset [2,3]$. The self-mapping property is satisfied. \\
+
+	Second, we show that $g$ is a contraction on $I$. We must find a constant $k \in [0, 1)$ such that $|g'(x)| \leq k$ for all $x \in I$. The function $g'(x) = \frac{1}{1+x^2}$ is positive and decreasing for $x>0$. Its maximum value on the interval $[2,3]$ occurs at the left endpoint, $x=2$:
+	\[
+	    \sup_{x \in [2,3]} |g'(x)| = g'(2) = \frac{1}{1+2^2} = \frac{1}{5}
+	\]
+	Since we can choose $k = 1/5 < 1$, the function $g(x)$ is a contraction on $[2,3]$. \\
+
+	By the Contraction Mapping Theorem, for any initial value $x_0 \in [2,3]$, the sequence defined by $x_{n+1} = 1 + \arctan(x_n)$ converges to the unique fixed point $\alpha$ in $[2,3]$.
+
+	\subsubsection*{Rate of Convergence Calculation}
+
+	The error in the $n$-th iteration is $e_n = x_n - \alpha$. We have
+	\[
+	    x_{n+1} - \alpha = g(x_n) - g(\alpha)
+	\]
+	By the Mean Value Theorem, there exists a $c_n$ between $x_n$ and $\alpha$ such that
+	\[
+	    g(x_n) - g(\alpha) = g'(c_n)(x_n - \alpha)
+	\]
+	Therefore, $|x_{n+1} - \alpha| = |g'(c_n)| |x_n - \alpha|$.
+	As $n \to \infty$, we have $x_n \to \alpha$, and thus $c_n \to \alpha$. Taking the limit of the ratio of successive errors gives
+	\[
+	    \lim_{n \to \infty} \frac{|x_{n+1} - \alpha|}{|x_n - \alpha|} = \lim_{n \to \infty} |g'(c_n)| = |g'(\alpha)|
+	\]
+	The rate of convergence is determined by the value of $|g'(\alpha)| = \left|\frac{1}{1+\alpha^2}\right| = \frac{1}{1+\alpha^2}$.
+	Since $\alpha \in [2,3]$, $g'(\alpha) \neq 0$, which means the convergence is \textbf{linear}.
+\end{proof}
+
+\end{document}
