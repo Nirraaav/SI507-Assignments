@@ -10,6 +10,8 @@
 
 \usepackage{nirav-cs409}
 
+\usepackage{systeme}
+
 \usepackage{enumitem}
 \setitemize{itemsep=3pt, topsep=5pt}
 \setenumerate{itemsep=3pt, topsep=5pt}
@@ -103,7 +105,7 @@
 \end{question*}
 
 \begin{proof}
-	We will use Lagrange interpolation to construct the polynomials. For each function, we first find the interpolating polynomials of degree one ($P_1(x)$) and degree two ($P_2(x)$), then use them to approximate $f(0.45)$ and calculate the respective absolute errors. All calculations are performed with at least 6 decimal places for precision.
+	We will use Lagrange interpolation to construct the polynomials. For each function, we first find the interpolating polynomials of degree one ($P_1(x)$) and degree two ($P_2(x)$), then use them to approximate $f(0.45)$ and calculate the respective absolute errors. All calculations are performed with at least 6 decimal places for precision. \\
 
 	The linear interpolating polynomial $P_1(x)$ using points $(x_0, y_0)$ and $(x_1, y_1)$ is:
 	\[ P_1(x) = y_0 \frac{x-x_1}{x_0-x_1} + y_1 \frac{x-x_0}{x_1-x_0} \]
@@ -230,51 +232,491 @@
 \clearpage
 
 \begin{question*}[4]
-
+	A natural cubic spline $S$ on $[0, 2]$ is defined by
+	\[ S(x) = \begin{cases} 
+	      S_0(x) = 1 + 2x - x^3, & 0 \le x < 1, \\
+	      S_1(x) = 2 + b(x-1) + c(x-1)^2 + d(x-1)^3, & 1 \le x \le 2.
+	   \end{cases}
+	\]
+	Find $b, c,$ and $d$.
 \end{question*}
 
 \begin{proof}
+	To find the constants $b, c,$ and $d$, we must apply the properties that define a cubic spline. The individual polynomial pieces, $S_0(x)$ and $S_1(x)$, must satisfy certain continuity conditions at the interior knot, which is $x=1$. \\
 
+	The required conditions at the interior knot $x=1$ are:
+	\begin{enumerate}
+	    \item $S_0(1) = S_1(1)$ (Continuity of the function)
+	    \item $S'_0(1) = S'_1(1)$ (Continuity of the first derivative)
+	    \item $S''_0(1) = S''_1(1)$ (Continuity of the second derivative)
+	\end{enumerate}
+	Additionally, the spline is a "natural" cubic spline, which imposes conditions on the second derivatives at the endpoints $x=0$ and $x=2$.
+	\[ S''(0) = 0 \quad \text{and} \quad S''(2) = 0 \]
+
+	First, let's find the first and second derivatives of $S_0(x)$ and $S_1(x)$:
+	\begin{itemize}
+	    \item For $S_0(x) = 1 + 2x - x^3$:
+	        \begin{align*}
+	            S'_0(x) &= 2 - 3x^2 \\
+	            S''_0(x) &= -6x
+	        \end{align*}
+	    \item For $S_1(x) = 2 + b(x-1) + c(x-1)^2 + d(x-1)^3$:
+	        \begin{align*}
+	            S'_1(x) &= b + 2c(x-1) + 3d(x-1)^2 \\
+	            S''_1(x) &= 2c + 6d(x-1)
+	        \end{align*}
+	\end{itemize}
+
+	Now, let's check the natural boundary condition at $x=0$:
+	\[ S''_0(0) = -6(0) = 0 \]
+	This condition is already satisfied by the given $S_0(x)$. Next, we apply the continuity conditions at the interior point $x=1$:
+
+	\subsubsection*{Continuity of the function: $S_0(1) = S_1(1)$}
+	\begin{align*}
+	    S_0(1) &= 1 + 2(1) - (1)^3 = 1 + 2 - 1 = 2 \\
+	    S_1(1) &= 2 + b(1-1) + c(1-1)^2 + d(1-1)^3 = 2
+	\end{align*}
+	So, $2 = 2$. This condition is also satisfied and does not help us find the constants.
+
+	\subsubsection*{Continuity of the first derivative: $S'_0(1) = S'_1(1)$}
+	\begin{align*}
+	    S'_0(1) &= 2 - 3(1)^2 = -1 \\
+	    S'_1(1) &= b + 2c(1-1) + 3d(1-1)^2 = b
+	\end{align*}
+	Equating these gives our first constant:
+	\[ \boxed{b = -1} \]
+
+	\subsubsection*{Continuity of the second derivative: $S''_0(1) = S''_1(1)$}
+	\begin{align*}
+	    S''_0(1) &= -6(1) = -6 \\
+	    S''_1(1) &= 2c + 6d(1-1) = 2c
+	\end{align*}
+	Equating these gives our second constant:
+	\[ 2c = -6 \implies \boxed{c = -3} \]
+
+	Finally, we apply the natural boundary condition at the endpoint $x=2$:
+	\[ S''_1(2) = 0 \]
+	Using the expression for $S''_1(x)$ and the value of $c=-3$:
+	\begin{align*}
+	    S''_1(2) &= 2c + 6d(2-1) = 0 \\
+	    2(-3) + 6d(1) &= 0 \\
+	    -6 + 6d &= 0 \\
+	    6d &= 6 \implies \boxed{d = 1}
+	\end{align*}
+
+	Thus, the values of the constants are:
+	\[ \boxed{b = -1, \quad c = -3, \quad d = 1} \]
+
+	The second piece of the spline is:
+	\[ S_1(x) = 2 - (x-1) - 3(x-1)^2 + (x-1)^3 \]
 \end{proof}
 
 \begin{question*}[5]
-
+	A clamped cubic spline $s$ for a function $f$ is defined on $[1, 3]$ by
+	\[ s(x) = \begin{cases} 
+	      s_0(x) = 3(x-1) + 2(x-1)^2 - (x-1)^3, & 1 \le x < 2, \\
+	      s_1(x) = a + b(x-2) + c(x-2)^2 + d(x-2)^3, & 2 \le x \le 3.
+	   \end{cases}
+	\]
+	Given $f'(1) = f'(3)$, find $a, b, c,$ and $d$.
 \end{question*}
 
 \begin{proof}
+	To find the constants $a, b, c,$ and $d$, we must apply the properties that define a cubic spline. The individual polynomial pieces, $s_0(x)$ and $s_1(x)$, must satisfy continuity conditions at the interior knot, $x=2$. Additionally, we use the clamped boundary conditions at the endpoints $x=1$ and $x=3$. \\
 
+	The required continuity conditions at the interior knot $x=2$ are:
+	\begin{enumerate}
+	    \item $s_0(2) = s_1(2)$ (Continuity of the function)
+	    \item $s'_0(2) = s'_1(2)$ (Continuity of the first derivative)
+	    \item $s''_0(2) = s''_1(2)$ (Continuity of the second derivative)
+	\end{enumerate}
+
+	First, let's find the first and second derivatives of $s_0(x)$ and $s_1(x)$:
+	\begin{itemize}
+	    \item For $s_0(x) = 3(x-1) + 2(x-1)^2 - (x-1)^3$:
+	        \begin{align*}
+	            s'_0(x) &= 3 + 4(x-1) - 3(x-1)^2 \\
+	            s''_0(x) &= 4 - 6(x-1)
+	        \end{align*}
+	    \item For $s_1(x) = a + b(x-2) + c(x-2)^2 + d(x-2)^3$:
+	        \begin{align*}
+	            s'_1(x) &= b + 2c(x-2) + 3d(x-2)^2 \\
+	            s''_1(x) &= 2c + 6d(x-2)
+	        \end{align*}
+	\end{itemize}
+
+	Now, we apply the continuity conditions at the interior knot $x=2$:
+
+	\subsubsection*{Continuity of the function: $s_0(2) = s_1(2)$}
+	\begin{align*}
+	    s_0(2) &= 3(2-1) + 2(2-1)^2 - (2-1)^3 = 3(1) + 2(1) - 1 = 4 \\
+	    s_1(2) &= a + b(2-2) + c(2-2)^2 + d(2-2)^3 = a
+	\end{align*}
+	Equating these gives our first constant:
+	\[ \boxed{a = 4} \]
+
+	\subsubsection*{Continuity of the first derivative: $s'_0(2) = s'_1(2)$}
+	\begin{align*}
+	    s'_0(2) &= 3 + 4(2-1) - 3(2-1)^2 = 3 + 4 - 3 = 4 \\
+	    s'_1(2) &= b + 2c(2-2) + 3d(2-2)^2 = b
+	\end{align*}
+	Equating these gives our second constant:
+	\[ \boxed{b = 4} \]
+
+	\subsubsection*{Continuity of the second derivative: $s''_0(2) = s''_1(2)$}
+	\begin{align*}
+	    s''_0(2) &= 4 - 6(2-1) = 4 - 6 = -2 \\
+	    s''_1(2) &= 2c + 6d(2-2) = 2c
+	\end{align*}
+	Equating these gives our third constant:
+	\[ 2c = -2 \implies \boxed{c = -1} \]
+
+	Finally, we use the clamped boundary conditions. A clamped cubic spline requires the spline's derivatives at the endpoints to match the function's derivatives. Therefore, we have:
+	\[ s'(1) = f'(1) \quad \text{and} \quad s'(3) = f'(3) \]
+	The problem provides the specific condition that $f'(1) = f'(3)$. Combining these facts implies that the spline's derivatives must be equal at the endpoints:
+	\[ s'(1) = s'(3) \]
+
+	We now compute these derivative values. For the left endpoint, using $s'_0(x)$:
+	\[ s'(1) = s'_0(1) = 3 + 4(1-1) - 3(1-1)^2 = 3 \]
+	For the right endpoint, using $s'_1(x)$:
+	\[ s'(3) = s'_1(3) = b + 2c(3-2) + 3d(3-2)^2 = b + 2c + 3d \]
+
+	Setting these equal, $s'(1) = s'(3)$:
+	\[ 3 = b + 2c + 3d \]
+	We have already found $b=4$ and $c=-1$ from the continuity conditions. Substituting these values into the equation:
+	\[ 3 = (4) + 2(-1) + 3d \]
+	\[ 3 = 4 - 2 + 3d \]
+	\[ 3 = 2 + 3d \]
+	\[ 1 = 3d \implies \boxed{d = \frac{1}{3}} \]
+
+	Thus, the values of the constants are:
+	\[ \boxed{a = 4, \quad b = 4, \quad c = -1, \quad d = \dfrac{1}{3}} \]
+
+	The second piece of the spline is:
+	\[ \boxed{s_1(x) = 4 + 4(x-2) - (x-2)^2 + \frac{1}{3}(x-2)^3} \]
 \end{proof}
 
 \begin{question*}[6]
-
+	Find the degree of precision of the quadrature formula 
+	\[
+		\int_{-1}^{1} f(x) \,dx = f\left(-\frac{\sqrt{3}}{3}\right) + f\left(\frac{\sqrt{3}}{3}\right)
+	\]
 \end{question*}
 
 \begin{proof}
+	The \textbf{degree of precision} of a quadrature formula is the highest integer $n$ for which the formula is exact for all polynomials of degree up to and including $n$. To determine this, we test the formula for monomials $f(x) = x^k$ for $k = 0, 1, 2, \dots$ until the approximation is no longer exact. \\
 
+	Let LHS be the exact value of the integral and RHS be the value given by the quadrature formula.
+	$$ \text{LHS} = \int_{-1}^{1} x^k \,dx $$
+	$$ \text{RHS} = \left(-\frac{\sqrt{3}}{3}\right)^k + \left(\frac{\sqrt{3}}{3}\right)^k $$
+
+	We test for increasing values of $k$:
+
+	\begin{itemize}
+	    \item \textbf{For $k=0$:} $f(x) = x^0 = 1$.
+	    \begin{align*}
+	        \text{LHS} &= \int_{-1}^{1} 1 \,dx = [x]_{-1}^{1} = 1 - (-1) = 2 \\
+	        \text{RHS} &= \left(-\frac{\sqrt{3}}{3}\right)^0 + \left(\frac{\sqrt{3}}{3}\right)^0 = 1 + 1 = 2
+	    \end{align*}
+	    Since LHS = RHS, the formula is exact for $k=0$.
+
+	    \item \textbf{For $k=1$:} $f(x) = x^1 = x$.
+	    \begin{align*}
+	        \text{LHS} &= \int_{-1}^{1} x \,dx = \left[\frac{x^2}{2}\right]_{-1}^{1} = \frac{1^2}{2} - \frac{(-1)^2}{2} = 0 \\
+	        \text{RHS} &= \left(-\frac{\sqrt{3}}{3}\right)^1 + \left(\frac{\sqrt{3}}{3}\right)^1 = -\frac{\sqrt{3}}{3} + \frac{\sqrt{3}}{3} = 0
+	    \end{align*}
+	    Since LHS = RHS, the formula is exact for $k=1$.
+
+	    \item \textbf{For $k=2$:} $f(x) = x^2$.
+	    \begin{align*}
+	        \text{LHS} &= \int_{-1}^{1} x^2 \,dx = \left[\frac{x^3}{3}\right]_{-1}^{1} = \frac{1^3}{3} - \frac{(-1)^3}{3} = \frac{1}{3} + \frac{1}{3} = \frac{2}{3} \\
+	        \text{RHS} &= \left(-\frac{\sqrt{3}}{3}\right)^2 + \left(\frac{\sqrt{3}}{3}\right)^2 = \frac{3}{9} + \frac{3}{9} = \frac{1}{3} + \frac{1}{3} = \frac{2}{3}
+	    \end{align*}
+	    Since LHS = RHS, the formula is exact for $k=2$.
+
+	    \item \textbf{For $k=3$:} $f(x) = x^3$.
+	    \begin{align*}
+	        \text{LHS} &= \int_{-1}^{1} x^3 \,dx = \left[\frac{x^4}{4}\right]_{-1}^{1} = \frac{1^4}{4} - \frac{(-1)^4}{4} = 0 \\
+	        \text{RHS} &= \left(-\frac{\sqrt{3}}{3}\right)^3 + \left(\frac{\sqrt{3}}{3}\right)^3 = -\frac{3\sqrt{3}}{27} + \frac{3\sqrt{3}}{27} = 0
+	    \end{align*}
+	    Since LHS = RHS, the formula is exact for $k=3$.
+
+	    \item \textbf{For $k=4$:} $f(x) = x^4$.
+	    \begin{align*}
+	        \text{LHS} &= \int_{-1}^{1} x^4 \,dx = \left[\frac{x^5}{5}\right]_{-1}^{1} = \frac{1^5}{5} - \frac{(-1)^5}{5} = \frac{1}{5} + \frac{1}{5} = \frac{2}{5} \\
+	        \text{RHS} &= \left(-\frac{\sqrt{3}}{3}\right)^4 + \left(\frac{\sqrt{3}}{3}\right)^4 = \frac{9}{81} + \frac{9}{81} = \frac{1}{9} + \frac{1}{9} = \frac{2}{9}
+	    \end{align*}
+	    Since LHS $\neq$ RHS, the formula is not exact for $k=4$.
+	\end{itemize}
+
+	The formula is exact for polynomials of degree 0, 1, 2, and 3, but fails for a polynomial of degree 4. Therefore, the degree of precision is 3.
 \end{proof}
 
 \begin{question*}[7]
-
+	The quadrature formula
+	\[
+		\int_{-1}^{1} f(x) \,dx = c_0 f(-1) + c_1 f(0) + c_2 f(1)
+	\]
+	is exact for all polynomials of degree less than or equal to 2. Determine $c_0$, $c_1$, and $c_2$.
 \end{question*}
 
 \begin{proof}
+	For the quadrature formula to be exact for all polynomials of degree less than or equal to 2, it must be exact for the basis functions of the space of polynomials of degree 2, which are $f(x) = 1$, $f(x) = x$, and $f(x) = x^2$. 
 
+	\subsubsection*{Case 1: $f(x) = 1$}
+	The formula must be exact, so we set the integral equal to the quadrature approximation.
+	\begin{align*}
+	    \int_{-1}^{1} 1 \,dx &= c_0 f(-1) + c_1 f(0) + c_2 f(1) \\
+	    [x]_{-1}^{1} &= c_0(1) + c_1(1) + c_2(1) \\
+	    1 - (-1) &= c_0 + c_1 + c_2 \\
+	    2 &= c_0 + c_1 + c_2 \tag*{(1)}
+	\end{align*}
+
+	\subsubsection*{Case 2: $f(x) = x$}
+	We apply the same condition for the function $f(x) = x$.
+	\begin{align*}
+	    \int_{-1}^{1} x \,dx &= c_0 f(-1) + c_1 f(0) + c_2 f(1) \\
+	    \left[\frac{x^2}{2}\right]_{-1}^{1} &= c_0(-1) + c_1(0) + c_2(1) \\
+	    \frac{1^2}{2} - \frac{(-1)^2}{2} &= -c_0 + c_2 \\
+	    0 &= -c_0 + c_2 \implies c_0 = c_2 \tag*{(2)}
+	\end{align*}
+
+	\subsubsection*{Case 3: $f(x) = x^2$}
+	Finally, we apply the condition for the function $f(x) = x^2$.
+	\begin{align*}
+	    \int_{-1}^{1} x^2 \,dx &= c_0 f(-1) + c_1 f(0) + c_2 f(1) \\
+	    \left[\frac{x^3}{3}\right]_{-1}^{1} &= c_0(-1)^2 + c_1(0)^2 + c_2(1)^2 \\
+	    \frac{1^3}{3} - \frac{(-1)^3}{3} &= c_0(1) + c_1(0) + c_2(1) \\
+	    \frac{1}{3} - \left(-\frac{1}{3}\right) &= c_0 + c_2 \\
+	    \frac{2}{3} &= c_0 + c_2 \tag*{(3)}
+	\end{align*}
+
+	We now have a system of three linear equations:
+	% \begin{enumerate}
+	%     \item $c_0 + c_1 + c_2 = 2$
+	%     \item $c_0 = c_2$
+	%     \item $c_0 + c_2 = \frac{2}{3}$
+	% \end{enumerate}
+	\systeme{
+	    c_0 + c_1 + c_2 = 2,
+	    c_0 - c_2 = 0,
+	    c_0 + c_2 = 2/3
+	} \\
+
+	From equation (2) and (3), we can substitute $c_2$ with $c_0$ in equation (3) to get
+	\[
+		c_0 + c_0 = \frac{2}{3} \implies 2c_0 = \frac{2}{3} \implies c_0 = \frac{1}{3}
+	\]
+	From equation (2), since $c_0 = c_2$, we have $c_2 = \frac{1}{3}$. \\
+
+	Now, substitute the values of $c_0$ and $c_2$ into equation (1):
+	% \begin{align*}
+	%     \frac{1}{3} + c_1 + \frac{1}{3} &= 2 \\
+	%     c_1 + \frac{2}{3} &= 2 \\
+	%     c_1 &= 2 - \frac{2}{3} \\
+	%     c_1 &= \frac{6}{3} - \frac{2}{3} = \frac{4}{3}
+	% \end{align*}
+	\[
+		\frac{1}{3} + c_1 + \frac{1}{3} = 2 \implies c_1 + \frac{2}{3} = 2 \implies c_1 = 2 - \frac{2}{3} = \frac{4}{3}
+	\]
+
+	Thus, the coefficients are $c_0 = \frac{1}{3}$, $c_1 = \frac{4}{3}$, and $c_2 = \frac{1}{3}$. This is the well-known Simpson's rule.
 \end{proof}
 
 \begin{question*}[8]
-
+	The quadrature formula
+	\[ \int_{0}^{2} f(x) \,dx = c_0 f(0) + c_1 f(1) + c_2 f(2) \]
+	is exact for all polynomials of degree less than or equal to 2. Determine $c_0, c_1,$ and $c_2$.
 \end{question*}
 
 \begin{proof}
+	For the quadrature formula to be exact for all polynomials of degree less than or equal to 2, it must be exact for the basis functions of the space of polynomials of degree 2, which are $f(x) = 1$, $f(x) = x$, and $f(x) = x^2$. 
 
+	\subsubsection*{Case 1: $f(x) = 1$}
+	We evaluate the integral and the formula separately.
+	\begin{itemize}
+	    \item Integral: $\displaystyle \int_{0}^{2} 1 \,dx = [x]_{0}^{2} = 2$.
+	    \item Formula: $c_0 f(0) + c_1 f(1) + c_2 f(2) = c_0(1) + c_1(1) + c_2(1) = c_0 + c_1 + c_2$.
+	\end{itemize}
+	Since the formula must be exact, we equate the two results:
+	\begin{equation}
+	    c_0 + c_1 + c_2 = 2 \label{eq:1}
+	\end{equation}
+
+	\subsubsection*{Case 2: $f(x) = x$}
+	\begin{itemize}
+	    \item Integral: $\displaystyle \int_{0}^{2} x \,dx = \left[\frac{x^2}{2}\right]_{0}^{2} = \frac{4}{2} - 0 = 2$.
+	    \item Formula: $c_0 f(0) + c_1 f(1) + c_2 f(2) = c_0(0) + c_1(1) + c_2(2) = c_1 + 2c_2$.
+	\end{itemize}
+	Equating the results gives our second equation:
+	\begin{equation}
+	    c_1 + 2c_2 = 2 \label{eq:2}
+	\end{equation}
+
+	\subsubsection*{Case 3: $f(x) = x^2$}
+	\begin{itemize}
+	    \item Integral: $\displaystyle \int_{0}^{2} x^2 \,dx = \left[\frac{x^3}{3}\right]_{0}^{2} = \frac{8}{3} - 0 = \frac{8}{3}$.
+	    \item Formula: $c_0 f(0) + c_1 f(1) + c_2 f(2) = c_0(0)^2 + c_1(1)^2 + c_2(2)^2 = c_1 + 4c_2$.
+	\end{itemize}
+	Equating the results gives our third equation:
+	\begin{equation}
+	    c_1 + 4c_2 = \frac{8}{3} \label{eq:3}
+	\end{equation}
+
+	We now have a system of three linear equations with three variables:
+	\systeme{
+	    c_0 + c_1 + c_2 = 2,
+	    c_1 + 2c_2 = 2,
+	    c_1 + 4c_2 = \frac{8}{3}
+	}
+	To solve this system, we can subtract equation \eqref{eq:2} from equation \eqref{eq:3}:
+	% \begin{align*}
+	%     (c_1 + 4c_2) - (c_1 + 2c_2) &= \frac{8}{3} - 2 \\
+	%     2c_2 &= \frac{8}{3} - \frac{6}{3} \\
+	%     2c_2 &= \frac{2}{3} \\
+	%     \mathbf{c_2} &= \mathbf{\frac{1}{3}}
+	% \end{align*}
+	\[
+		(c_1 + 4c_2) - (c_1 + 2c_2) = \frac{8}{3} - 2 \implies 2c_2 = \frac{2}{3} \implies {c_2} = {\frac{1}{3}}
+	\]
+	Now, substitute the value of $c_2$ back into equation \eqref{eq:2}:
+	% \begin{align*}
+	%     c_1 + 2\left(\frac{1}{3}\right) &= 2 \\
+	%     c_1 + \frac{2}{3} &= 2 \\
+	%     c_1 &= 2 - \frac{2}{3} = \frac{6-2}{3} \\
+	%     \mathbf{c_1} &= \mathbf{\frac{4}{3}}
+	% \end{align*}
+	\[
+		c_1 + 2\left(\frac{1}{3}\right) = 2 \implies c_1 + \frac{2}{3} = 2 \implies c_1 = 2 - \frac{2}{3} = \frac{4}{3}
+	\]
+	Finally, substitute the values of $c_1$ and $c_2$ back into equation \eqref{eq:1}:
+	% \begin{align*}
+	%     c_0 + \frac{4}{3} + \frac{1}{3} &= 2 \\
+	%     c_0 + \frac{5}{3} &= 2 \\
+	%     c_0 &= 2 - \frac{5}{3} = \frac{6-5}{3} \\
+	%     \mathbf{c_0} &= \mathbf{\frac{1}{3}}
+	% \end{align*}
+	\[
+		c_0 + \frac{4}{3} + \frac{1}{3} = 2 \implies c_0 + \frac{5}{3} = 2 \implies c_0 = 2 - \frac{5}{3} = \frac{1}{3}
+	\]
+
+	Thus, the coefficients for the quadrature formula are:
+	\[ \boxed{c_0 = \frac{1}{3}, \quad c_1 = \frac{4}{3}, \quad c_2 = \frac{1}{3}} \]
+	This is again Simpson's rule for numerical integration over the interval $[0, 2]$.
 \end{proof}
 
-\begin{question*}[9]
+\clearpage
 
+\begin{question*}[9]
+	\begin{enumerate}[label=(a)]
+		\item Show there is a unique cubic polynomial $p(x)$ for which
+		\[ p(x_0) = f(x_0), \quad p(x_2) = f(x_2), \quad \text{and} \quad p'(x_1) = f'(x_1), \quad p''(x_1) = f''(x_1), \]
+		where $f(x)$ is a given function and $x_0 \neq x_2$. Derive a formula for $p(x)$.
+		\item Let $x_0 = -1, x_1 = 0, x_2 = 1$. Assuming $f(x)$ is four times continuously differentiable on $[-1, 1]$, show that for $-1 \le x \le 1$,
+		\[ \text{(error formula) } f(x) - p(x) = \frac{f^{(4)}(\xi_x)}{4!} (x^4 - 1), \quad \text{for some } \xi_x \in [-1, 1]. \]
+	\end{enumerate}
 \end{question*}
 
-\begin{proof}
+\begin{proof}[Proof of Part (a): Existence, Uniqueness, and Formula for \( p(x) \)]
+	To prove uniqueness, we employ a proof by contradiction. Assume there are two distinct cubic polynomials, $p_1(x)$ and $p_2(x)$, that both satisfy the given conditions. Let us define a new polynomial $q(x)$ as their difference:
+	\[
+	q(x) = p_1(x) - p_2(x)
+	\]
+	Since $p_1(x)$ and $p_2(x)$ are both polynomials of degree at most 3, their difference, $q(x)$, must also be a polynomial of degree at most 3. \\
 
+	We now examine the properties of $q(x)$ based on the interpolation conditions.
+	\begin{enumerate}
+	    \item $q(x_0) = p_1(x_0) - p_2(x_0) = f(x_0) - f(x_0) = 0$.
+	    \item $q(x_2) = p_1(x_2) - p_2(x_2) = f(x_2) - f(x_2) = 0$.
+	    \item $q'(x_1) = p_1'(x_1) - p_2'(x_1) = f'(x_1) - f'(x_1) = 0$.
+	    \item $q''(x_1) = p_1''(x_1) - p_2''(x_1) = f''(x_1) - f''(x_1) = 0$.
+	\end{enumerate}
+
+	The conditions $q'(x_1) = 0$ and $q''(x_1) = 0$ provide significant information about the structure of $q(x)$. Let us consider the Taylor series expansion of the cubic polynomial $q(x)$ around the point $x_1$:
+	\[
+	q(x) = q(x_1) + q'(x_1)(x-x_1) + \frac{q''(x_1)}{2!}(x-x_1)^2 + \frac{q'''(x_1)}{3!}(x-x_1)^3
+	\]
+	Substituting the known values $q'(x_1)=0$ and $q''(x_1)=0$ into this expansion yields:
+	\[
+	q(x) = q(x_1) + 0 \cdot (x-x_1) + 0 \cdot (x-x_1)^2 + \frac{q'''(x_1)}{6}(x-x_1)^3
+	\]
+	Let $A = q(x_1)$ and $B = \frac{q'''(x_1)}{6}$. Since $q(x)$ is a cubic polynomial, $q'''(x_1)$ is a constant, and therefore $B$ is a constant. The expression for $q(x)$ simplifies to:
+	\[
+	q(x) = A + B(x-x_1)^3
+	\]
+	Now, we apply the remaining conditions, $q(x_0)=0$ and $q(x_2)=0$, to this simplified form.
+	\begin{align}
+	    A + B(x_0 - x_1)^3 &= 0 \label{eq:1} \\
+	    A + B(x_2 - x_1)^3 &= 0 \label{eq:2}
+	\end{align}
+	This is a homogeneous system of two linear equations in the variables $A$ and $B$. Subtracting Equation \eqref{eq:1} from Equation \eqref{eq:2}, we obtain:
+	\[
+	B \left[ (x_2 - x_1)^3 - (x_0 - x_1)^3 \right] = 0
+	\]
+	The problem states that $x_0 \neq x_2$. This implies that $(x_0 - x_1) \neq (x_2 - x_1)$, and consequently, $(x_0 - x_1)^3 \neq (x_2 - x_1)^3$. Therefore, the term in the brackets is non-zero:
+	\[
+	(x_2 - x_1)^3 - (x_0 - x_1)^3 \neq 0
+	\]
+	For the product to be zero, it must be that $B=0$. Substituting $B=0$ back into Equation \eqref{eq:1} gives $A=0$. \\
+
+	Since both $A=0$ and $B=0$, it follows that $q(x) = 0$ for all $x$.
+	This means $p_1(x) - p_2(x) = 0$, or $p_1(x) = p_2(x)$. This contradicts our initial assumption that $p_1(x)$ and $p_2(x)$ were distinct. Therefore, the polynomial $p(x)$ must be unique. \\
+
+	To construct the polynomial $p(x)$, we choose a form that simplifies the application of the conditions involving derivatives. A Taylor-like expansion around the point $x_1$ is most suitable. Let the cubic polynomial $p(x)$ be written as:
+	\[
+	p(x) = c_0 + c_1(x-x_1) + c_2(x-x_1)^2 + c_3(x-x_1)^3
+	\]
+	where $c_0, c_1, c_2, c_3$ are the coefficients to be determined.
+	The first and second derivatives are:
+	\begin{align*}
+	    p'(x) &= c_1 + 2c_2(x-x_1) + 3c_3(x-x_1)^2 \\
+	    p''(x) &= 2c_2 + 6c_3(x-x_1)
+	\end{align*}
+	We now apply the derivative conditions at $x = x_1$:
+	\begin{align*}
+	    p'(x_1) = c_1 = f'(x_1) \\
+	    p''(x_1) = 2c_2 = f''(x_1) \implies c_2 = \frac{f''(x_1)}{2}
+	\end{align*}
+	We have immediately found two of the four coefficients. Substituting them back into the expression for $p(x)$:
+	\[
+	p(x) = c_0 + f'(x_1)(x-x_1) + \frac{f''(x_1)}{2}(x-x_1)^2 + c_3(x-x_1)^3
+	\]
+	The remaining coefficients, $c_0$ and $c_3$, are determined by the conditions at $x_0$ and $x_2$.
+	\begin{align*}
+	    p(x_0) &= c_0 + f'(x_1)(x_0-x_1) + \frac{f''(x_1)}{2}(x_0-x_1)^2 + c_3(x_0-x_1)^3 = f(x_0) \\
+	    p(x_2) &= c_0 + f'(x_1)(x_2-x_1) + \frac{f''(x_1)}{2}(x_2-x_1)^2 + c_3(x_2-x_1)^3 = f(x_2)
+	\end{align*}
+	This is a system of two linear equations in the unknowns $c_0$ and $c_3$. Let us rearrange the terms to isolate the unknowns.
+	\begin{align}
+	    c_0 + c_3(x_0-x_1)^3 &= f(x_0) - \left[ f'(x_1)(x_0-x_1) + \frac{f''(x_1)}{2}(x_0-x_1)^2 \right] \label{eq:3} \\
+	    c_0 + c_3(x_2-x_1)^3 &= f(x_2) - \left[ f'(x_1)(x_2-x_1) + \frac{f''(x_1)}{2}(x_2-x_1)^2 \right] \label{eq:4}
+	\end{align}
+	Subtracting Equation \eqref{eq:3} from Equation \eqref{eq:4} eliminates $c_0$ and allows us to solve for $c_3$:
+	\[
+	c_3 \left[ (x_2-x_1)^3 - (x_0-x_1)^3 \right] = \left(f(x_2) - f(x_0)\right) - \left( T_2 - T_0 \right)
+	\]
+	where for brevity we define $T_k = f'(x_1)(x_k-x_1) + \frac{f''(x_1)}{2}(x_k-x_1)^2$ for $k=0,2$.
+	Solving for $c_3$:
+	\[
+	c_3 = \frac{ f(x_2) - f(x_0) - f'(x_1)(x_2-x_0) - \frac{f''(x_1)}{2}\left((x_2-x_1)^2 - (x_0-x_1)^2\right) }{ (x_2-x_1)^3 - (x_0-x_1)^3 }
+	\]
+	Finally, we solve for $c_0$ by rearranging Equation \eqref{eq:3}:
+	\[
+	c_0 = f(x_0) - \left[ f'(x_1)(x_0-x_1) + \frac{f''(x_1)}{2}(x_0-x_1)^2 \right] - c_3(x_0-x_1)^3
+	\]
+
+	The unique cubic polynomial $p(x)$ satisfying the given conditions is:
+	\[
+	p(x) = c_0 + c_1(x-x_1) + c_2(x-x_1)^2 + c_3(x-x_1)^3
+	\]
+	where the coefficients are given by:
+	\begin{itemize}
+	    \item $c_1 = f'(x_1)$
+	    \item $c_2 = \frac{f''(x_1)}{2}$
+	    \item $c_3 = \frac{ f(x_2) - f(x_0) - c_1(x_2-x_0) - c_2\left((x_2-x_1)^2 - (x_0-x_1)^2\right) }{ (x_2-x_1)^3 - (x_0-x_1)^3 }$
+	    \item $c_0 = f(x_0) - c_1(x_0-x_1) - c_2(x_0-x_1)^2 - c_3(x_0-x_1)^3$
+	\end{itemize}
+	The formula for $p(x)$ is fully determined by the values $f(x_0)$, $f(x_2)$, $f'(x_1)$, $f''(x_1)$ and the points $x_0, x_1, x_2$.
 \end{proof}
 
 \begin{question*}[10]
@@ -293,29 +735,85 @@
 
 \end{proof}
 
-\begin{question*}[12]
+\clearpage
 
+\begin{question*}[12, Composite Trapezoidal rule]
+	Let $f \in {\mathcal{C}}^2[a, b]$, $h = \frac{b-a}{n}$, and $x_j = a + jh$ for each $j = 0, 1, \dots, n$. There exists a $\mu \in (a, b)$ for which the Composite Trapezoidal rule for $n$ subintervals can be written with its error term as
+	$$ \int_a^b f(x) \,dx = \frac{h}{2}\left[f(a) + 2\sum_{j=1}^{n-1} f(x_j) + f(b)\right] - \frac{b-a}{12}h^2 f''(\mu). $$
 \end{question*}
 
 \begin{proof}
+	Before proving the main theorem, we first establish a necessary property regarding the average value of a continuous function.
 
+	\begin{claim*}
+	Let $g$ be a continuous function on the interval $[a, b]$. If $x_0, x_1, \dots, x_{n-1}$ are any $n$ points in $[a, b]$, then there exists a number $\mu \in [a, b]$ such that:
+	$$g(\mu) = \frac{1}{n} \sum_{j=0}^{n-1} g(x_j)$$
+	\end{claim*}
+
+	\begin{proof}[Proof of Claim]
+	Since $g$ is a continuous function on the closed and bounded interval $[a, b]$, the \textbf{Extreme Value Theorem} guarantees that $g$ must attain an absolute minimum value, $m$, and an absolute maximum value, $M$, on this interval. Thus, for any point $x \in [a, b]$, we have $m \le g(x) \le M$. \\
+
+	This inequality must hold for each of the specific points $x_0, x_1, \dots, x_{n-1}$:
+	$$m \le g(x_j) \le M \quad \text{for each } j = 0, 1, \dots, n-1$$
+	Summing this inequality over all $n$ points yields:
+	\begin{align*}
+	    \sum_{j=0}^{n-1} m &\le \sum_{j=0}^{n-1} g(x_j) \le \sum_{j=0}^{n-1} M \\
+	    \implies n \cdot m &\le \sum_{j=0}^{n-1} g(x_j) \le n \cdot M
+	\end{align*}
+	Dividing by the positive integer $n$ gives the bounds for the average value:
+	$$m \le \frac{1}{n} \sum_{j=0}^{n-1} g(x_j) \le M$$
+	Let $A = \frac{1}{n} \sum_{j=0}^{n-1} g(x_j)$. We have shown that the value $A$ lies between the minimum and maximum values of $g$ on $[a,b]$. By the {Intermediate Value Theorem}, since $g$ is continuous, there must exist at least one point $\mu \in [a, b]$ such that $g(\mu) = A$. Therefore,
+	$$g(\mu) = \frac{1}{n} \sum_{j=0}^{n-1} g(x_j)$$
+	This proves the claim.
+	\end{proof}
 \end{proof}
 
 \begin{question*}[13]
-
+	Let $f \in \mathcal{C}[0,1]$ and $\int_{0}^{1} t^k f(t) \,dt = 0$ for all integers $k \ge 1$. Then show that $f \equiv 0$.
 \end{question*}
 
 \begin{proof}
+	We are given that $f$ is a continuous function on the interval $[0,1]$ and satisfies the condition
+	$$ \int_{0}^{1} t^k f(t) \,dt = 0 \quad \text{for all integers } k \ge 1. $$
+	Let us define a new function $g(t) = t f(t)$. Since $f(t)$ is continuous on $[0,1]$, the function $g(t)$ is also continuous on $[0,1]$. \\
 
+	The given condition can be rewritten in terms of $g(t)$. For any integer $j \ge 0$, we can let $k = j+1$. Since $j \ge 0$, we have $k \ge 1$, so the condition holds.
+	$$ \int_{0}^{1} t^{j+1} f(t) \,dt = 0 $$
+	$$ \int_{0}^{1} t^j (t f(t)) \,dt = 0 $$
+	$$ \int_{0}^{1} t^j g(t) \,dt = 0 \quad \text{for all integers } j \ge 0. $$
+	By linearity of the integral, this implies that for any polynomial $P(t) = \sum_{j=0}^{n} a_j t^j$, we have
+	$$ \int_{0}^{1} P(t) g(t) \,dt = \int_{0}^{1} \left( \sum_{j=0}^{n} a_j t^j \right) g(t) \,dt = \sum_{j=0}^{n} a_j \int_{0}^{1} t^j g(t) \,dt = \sum_{j=0}^{n} a_j \cdot 0 = 0. $$
+	Now we invoke the \textbf{Weierstrass Approximation Theorem}. Since $g(t)$ is continuous on the closed interval $[0,1]$, for any $\epsilon > 0$, there exists a polynomial $P(t)$ such that
+	$$ |g(t) - P(t)| < \epsilon \quad \text{for all } t \in [0,1]. $$
+	Consider the integral of $g(t)^2$:
+	$$ \int_{0}^{1} g(t)^2 \,dt = \int_{0}^{1} g(t) (g(t) - P(t) + P(t)) \,dt $$
+	$$ \int_{0}^{1} g(t)^2 \,dt = \int_{0}^{1} g(t)(g(t) - P(t)) \,dt + \int_{0}^{1} g(t)P(t) \,dt. $$
+	From our earlier result, we know that $\displaystyle\int_{0}^{1} g(t)P(t) \,dt = 0$. Therefore,
+	$$ \int_{0}^{1} g(t)^2 \,dt = \int_{0}^{1} g(t)(g(t) - P(t)) \,dt. $$
+	Taking the absolute value, and noting that $\displaystyle\int g(t)^2 dt \ge 0$ (using Triangle Inequality for Integrals),
+	$$ \int_{0}^{1} g(t)^2 \,dt \le \int_{0}^{1} |g(t)| |g(t) - P(t)| \,dt. $$
+	Since $g(t)$ is continuous on a compact set $[0,1]$, it is bounded. Let $M = \sup_{t \in [0,1]} |g(t)|$.
+	Using the approximation from the Weierstrass theorem, we have
+	$$ \int_{0}^{1} g(t)^2 \,dt \le \int_{0}^{1} M \cdot \epsilon \,dt = M \epsilon (1-0) = M \epsilon. $$
+	So, we have shown that $0 \leq \displaystyle \int_{0}^{1} g(t)^2 \,dt \le M \epsilon$. Since this must hold for any arbitrary $\epsilon > 0$, it must be that
+	$$ \int_{0}^{1} g(t)^2 \,dt = 0. $$
+	As $g(t)^2$ is a continuous and non-negative function, its integral can only be zero if the function itself is identically zero.
+	$$ g(t)^2 = 0 \implies g(t) = 0 \quad \text{for all } t \in [0,1]. $$
+	Recalling the definition $g(t) = tf(t)$, we have
+	$$ t f(t) = 0 \quad \text{for all } t \in [0,1]. $$
+	For any $t \in (0, 1]$, we can divide by $t$ to get $f(t) = 0$.
+	Finally, since $f$ is given to be continuous on $[0,1]$, it must be continuous at $t=0$. Therefore,
+	$$ f(0) = \lim_{t \to 0^+} f(t) = \lim_{t \to 0^+} 0 = 0. $$
+	Thus, $f(t)=0$ for all $t \in [0,1]$.
 \end{proof}
 
-\begin{question*}[2]
+% \begin{question*}[2]
 
-\end{question*}
+% \end{question*}
 
-\begin{proof}
+% \begin{proof}
 
-\end{proof}
+% \end{proof}
 
 
 \end{document}
