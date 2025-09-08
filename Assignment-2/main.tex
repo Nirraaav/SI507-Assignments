@@ -879,7 +879,7 @@
 \clearpage
 
 \begin{question*}[10]
-	Let $0 \le t_0 < t_1 < \dots < t_{2n} < 2\pi$, and consider the trigonometric polynomial interpolation give below.
+	Let $0 \leq t_0 < t_1 < \dots < t_{2n} \leq 2\pi$, and consider the trigonometric polynomial interpolation give below.
 	\[
 		l_j(t) = \prod_{k=0, j\neq k}^{2n} \frac{\sin(1/2(t - t_k))}{\sin(1/2(t_j - t_k))}, \quad j = 0, 1, \dots, 2n
 	\]
@@ -923,15 +923,92 @@
 	$$
 	l_j(t_i) = 0.
 	$$
-	This matches the case $\delta_{ij} = 0$ for $i \neq j$. \\
+	This matches the case $\delta_{ij} = 0$ for $i \neq j$. Combining both cases, we have shown that $l_j(t_i) = \delta_{ij}$. \\
 
-	Combining both cases, we have shown that $l_j(t_i) = \delta_{ij}$. \\
+    Now we show that $l_j(t)$ is a trigonometric polynomial of degree $\leq n$. The denominator in the expression for $l_j(t)$ is a non-zero constant that depends only on the fixed points $t_k$. Let this constant be $C_j$:
+    $$ C_j = \prod_{k=0, j\neq k}^{2n} \sin(1/2(t_j - t_k)) $$
+    Then we can write $l_j(t)$ as:
+    $$ l_j(t) = \frac{1}{C_j} \prod_{k=0, j\neq k}^{2n} \sin\left(\frac{t - t_k}{2}\right) $$
+    To determine the degree of $l_j(t)$, we analyze the product term. The product consists of $2n$ sine functions. We use the complex exponential definition of sine, $\sin(x) = \frac{e^{ix} - e^{-ix}}{2i}$.
+    \begin{align*}
+        \prod_{k=0, j\neq k}^{2n} \sin\left(\frac{t - t_k}{2}\right) &= \prod_{k=0, j\neq k}^{2n} \left[ \frac{e^{i(t-t_k)/2} - e^{-i(t-t_k)/2}}{2i} \right] \\
+        &= \left(\frac{1}{2i}\right)^{2n} \prod_{k=0, j\neq k}^{2n} \left( e^{it/2}e^{-it_k/2} - e^{-it/2}e^{it_k/2} \right)
+    \end{align*}
+    Let $z = e^{it/2}$. The expression becomes:
+    $$ \left(\frac{1}{2i}\right)^{2n} \prod_{k=0, j\neq k}^{2n} \left( z \cdot e^{-it_k/2} - z^{-1} \cdot e^{it_k/2} \right) $$
+    We can factor out $z^{-1}$ from each of the $2n$ terms in the product:
+    $$ \left(\frac{1}{2i}\right)^{2n} \prod_{k=0, j\neq k}^{2n} \left[ z^{-1} \left( z^2 \cdot e^{-it_k/2} - e^{it_k/2} \right) \right] $$
+    $$ = \left(\frac{1}{2i}\right)^{2n} (z^{-1})^{2n} \prod_{k=0, j\neq k}^{2n} \left( e^{-it_k/2} \cdot z^2 - e^{it_k/2} \right) $$
+    Let $P(z^2) = \prod_{k=0, j\neq k}^{2n} \left( e^{-it_k/2} \cdot z^2 - e^{it_k/2} \right)$. This is an algebraic polynomial in the variable $z^2$ of degree $2n$, since it is a product of $2n$ linear factors of $z^2$.
+    So, our expression is proportional to $z^{-2n} P(z^2)$. An algebraic polynomial of degree $2n$ in $z^2$ can be written as $\sum_{m=0}^{2n} c_m (z^2)^m$.
+    Therefore,
+    $$ z^{-2n} P(z^2) = z^{-2n} \sum_{m=0}^{2n} c_m z^{2m} = \sum_{m=0}^{2n} c_m z^{2m-2n} $$
+    Let the index be $p = m - n$. As $m$ goes from $0$ to $2n$, the index $p$ goes from $-n$ to $n$. Substituting $p$ gives:
+    $$ \sum_{p=-n}^{n} d_p z^{2p} $$
+    where $d_p$ are some new constants. Now, we substitute back $z^2 = (e^{it/2})^2 = e^{it}$.
+    $$ \sum_{p=-n}^{n} d_p (e^{it})^p = \sum_{p=-n}^{n} d_p e^{ipt} $$
+    % This is the complex exponential form of a trigonometric polynomial of degree at most $n$. Since $l_j(t)$ is a product of real-valued functions, it is itself real-valued, which ensures that the coefficients $d_p$ satisfy the condition $d_{-p} = \overline{d_p}$, allowing it to be written in the form $\sum_{k=0}^{n} [a_k \cos(kt) + b_k \sin(kt)]$. \\
+    
+    % Thus, $l_j(t)$ is a trigonometric polynomial of degree at most $n$.
+    We use the property $l_j(t) = \overline{l_j(t)}$ to find a condition on the coefficients $d_p$.
+	First, let's compute the complex conjugate of $l_j(t)$:
+	\begin{align*}
+	\overline{l_j(t)} &= \overline{\sum_{p=-n}^{n} d_p e^{ipt}} \\
+	&= \sum_{p=-n}^{n} \overline{d_p e^{ipt}} \quad (\text{conjugate of a sum is the sum of conjugates}) \\
+	&= \sum_{p=-n}^{n} \overline{d_p} \cdot \overline{e^{ipt}} \quad (\text{conjugate of a product is the product of conjugates}) \\
+	&= \sum_{p=-n}^{n} \overline{d_p} e^{-ipt} \quad (\text{since } \overline{e^{i\theta}} = e^{-i\theta})
+	\end{align*}
+	Now we have two expressions for the same function. Let's make the second one look like the first by changing the summation index. Let $k = -p$. As $p$ runs from $-n$ to $n$, $k$ runs from $n$ to $-n$. We can simply reorder the summation to run from $-n$ to $n$:
+	$$
+	\overline{l_j(t)} = \sum_{k=-n}^{n} \overline{d_{-k}} e^{ikt}
+	$$
+	Since $l_j(t) = \overline{l_j(t)}$, we can equate the coefficients of the basis functions $e^{ikt}$:
+	$$
+	\sum_{k=-n}^{n} d_k e^{ikt} = \sum_{k=-n}^{n} \overline{d_{-k}} e^{ikt}
+	$$
+	By the uniqueness of the coefficients in this expansion, we must have:
+	$$
+	d_k = \overline{d_{-k}} \quad \text{for } k = -n, \dots, n.
+	$$
+	Taking the complex conjugate of this relation gives the equivalent symmetry condition $d_{-k} = \overline{d_k}$. For the special case $k=0$, we have $d_0 = \overline{d_0}$, which implies that $d_0$ must be a real number. \\
 
-	
-	Complete this part also
+	Now we use this coefficient symmetry to transform the series. Let's split the sum into three parts: negative indices, the zero index, and positive indices.
+	\begin{align*}
+	l_j(t) &= \sum_{p=-n}^{n} d_p e^{ipt} \\
+	&= d_0 + \sum_{p=1}^{n} d_p e^{ipt} + \sum_{p=-n}^{-1} d_p e^{ipt}
+	\end{align*}
+	In the last sum, we change the index from $p$ to $k = -p$. As $p$ goes from $-n$ to $-1$, $k$ goes from $n$ to $1$.
+	$$
+	\sum_{p=-n}^{-1} d_p e^{ipt} = \sum_{k=1}^{n} d_{-k} e^{-ikt}
+	$$
+	Substituting this back and combining the sums over positive indices gives:
+	\begin{align*}
+	l_j(t) &= d_0 + \sum_{k=1}^{n} d_k e^{ikt} + \sum_{k=1}^{n} d_{-k} e^{-ikt} \\
+	&= d_0 + \sum_{k=1}^{n} (d_k e^{ikt} + d_{-k} e^{-ikt})
+	\end{align*}
+	Now we apply the symmetry condition $d_{-k} = \overline{d_k}$:
+	$$
+	l_j(t) = d_0 + \sum_{k=1}^{n} (d_k e^{ikt} + \overline{d_k} e^{-ikt})
+	$$
+	Let's analyze the term inside the summation. Let $z_k = d_k e^{ikt}$. Then the term is $z_k + \overline{z_k}$, which is equal to $2\text{Re}(z_k)$. To see this explicitly, let $d_k = \alpha_k + i\beta_k$ and use Euler's formula $e^{ikt} = \cos(kt) + i\sin(kt)$:
+	\begin{align*}
+	d_k e^{ikt} + \overline{d_k} e^{-ikt} &= (\alpha_k + i\beta_k)(\cos(kt) + i\sin(kt)) + (\alpha_k - i\beta_k)(\cos(kt) - i\sin(kt)) \\
+	&= \left[ (\alpha_k\cos(kt) - \beta_k\sin(kt)) + i(\alpha_k\sin(kt) + \beta_k\cos(kt)) \right] \\
+	& \quad + \left[ (\alpha_k\cos(kt) - \beta_k\sin(kt)) - i(\alpha_k\sin(kt) + \beta_k\cos(kt)) \right] \\
+	&= 2(\alpha_k\cos(kt) - \beta_k\sin(kt))
+	\end{align*}
+	Substituting this result back into the expression for $l_j(t)$:
+	$$
+	l_j(t) = d_0 + \sum_{k=1}^{n} \left[ 2\alpha_k\cos(kt) - 2\beta_k\sin(kt) \right]
+	$$
+	By defining real coefficients $a_0 = d_0$, $a_k = 2\alpha_k = 2\text{Re}(d_k)$ for $k\ge 1$, and $b_k = -2\beta_k = -2\text{Im}(d_k)$ for $k\ge 1$, we arrive at the standard real form:
+	$$
+	l_j(t) = a_0 + \sum_{k=1}^{n} [a_k \cos(kt) + b_k \sin(kt)]
+	$$
+	This is the definition of a real trigonometric polynomial of degree at most $n$.
 \end{proof}
 
-\clearpage
+% \clearpage
 
 \begin{question*}[11]
 	\begin{enumerate}[label=(\alph*)]
@@ -1066,7 +1143,7 @@
 	This sum is always zero for any integers $k$ and $\ell$.
 \end{proof}
 
-\clearpage
+% \clearpage
 
 \begin{question*}[12, Composite Trapezoidal rule]
 	Let $f \in {\mathcal{C}}^2[a, b]$, $h = \frac{b-a}{n}$, and $x_j = a + jh$ for each $j = 0, 1, \dots, n$. There exists a $\mu \in (a, b)$ for which the Composite Trapezoidal rule for $n$ subintervals can be written with its error term as
@@ -1098,10 +1175,33 @@
 	This proves the claim.
 	\end{proof}
 
-	complete the proof here
+	The integral of $f(x)$ over the interval $[a, b]$ can be expressed as the sum of the integrals over each subinterval $[x_j, x_{j+1}]$:
+    $$\int_a^b f(x) \,dx = \sum_{j=0}^{n-1} \int_{x_j}^{x_{j+1}} f(x) \,dx$$
+    For a single interval $[x_j, x_{j+1}]$, the Trapezoidal rule with its error term states that there exists a $\mu_j \in (x_j, x_{j+1})$ such that:
+    $$\int_{x_j}^{x_{j+1}} f(x) \,dx = \frac{h}{2}[f(x_j) + f(x_{j+1})] - \frac{h^3}{12}f''(\mu_j)$$
+    Summing this expression over all $n$ subintervals from $j=0$ to $n-1$, we get:
+    $$\int_a^b f(x) \,dx = \sum_{j=0}^{n-1} \frac{h}{2}[f(x_j) + f(x_{j+1})] - \sum_{j=0}^{n-1} \frac{h^3}{12}f''(\mu_j)$$
+    Let's analyze the two summation terms separately. The first term is the approximation part of the rule:
+    \begin{align*}
+    	\sum_{j=0}^{n-1} \frac{h}{2}[f(x_j) + f(x_{j+1})] &= \frac{h}{2} \left( [f(x_0) + f(x_1)] + [f(x_1) + f(x_2)] + \dots + [f(x_{n-1}) + f(x_n)] \right) \\
+    	&= \frac{h}{2} \left( f(x_0) + 2f(x_1) + 2f(x_2) + \dots + 2f(x_{n-1}) + f(x_n) \right) \\
+    	&= \frac{h}{2} \left[ f(a) + 2\sum_{j=1}^{n-1} f(x_j) + f(b) \right]
+    \end{align*}
+    The second term is the total error from all subintervals:
+    $$E_n = - \sum_{j=0}^{n-1} \frac{h^3}{12}f''(\mu_j) = - \frac{h^3}{12} \sum_{j=0}^{n-1} f''(\mu_j)$$
+    Since $f \in \mathcal{C}^2[a, b]$, its second derivative $f''(x)$ is a continuous function on $[a, b]$. We can now apply the previously proven claim to the function $g(x) = f''(x)$ and the points $\mu_0, \mu_1, \dots, \mu_{n-1}$ (each $\mu_j \in (x_j, x_{j+1}) \subset (a,b)$). The claim guarantees the existence of a number $\mu \in (a, b)$ such that the value $f''(\mu)$ is the average of the values $f''(\mu_j)$:
+    $$f''(\mu) = \frac{1}{n} \sum_{j=0}^{n-1} f''(\mu_j)$$
+    From this, we can write the sum as:
+    $$\sum_{j=0}^{n-1} f''(\mu_j) = n \cdot f''(\mu)$$
+    Substituting this back into the expression for the total error $E_n$:
+    $$E_n = - \frac{h^3}{12} \left( n \cdot f''(\mu) \right)$$
+    Recalling that the step size is $h = \frac{b-a}{n}$, we have $n \cdot h = b-a$. We can rewrite the error term as:
+    $$E_n = - \frac{h^2}{12} (n \cdot h) f''(\mu) = - \frac{b-a}{12} h^2 f''(\mu)$$
+    Combining the approximation and the error term completes the proof:
+    $$\int_a^b f(x) \,dx = \frac{h}{2}\left[f(a) + 2\sum_{j=1}^{n-1} f(x_j) + f(b)\right] - \frac{b-a}{12}h^2 f''(\mu)$$
 \end{proof}
 
-\clearpage
+% \clearpage
 
 \begin{question*}[13]
 	Let $f \in \mathcal{C}[0,1]$ and $\displaystyle\int_{0}^{1} t^k f(t) \,dt = 0$ for all integers $k \ge 1$. Then show that $f \equiv 0$.
