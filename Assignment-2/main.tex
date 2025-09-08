@@ -872,11 +872,56 @@
 	These four coefficients, \(c_0, c_1, c_2, c_3\), uniquely define the interpolating polynomial \(p(x)\).
 \end{proof}
 
+\clearpage
+
 \begin{proof}[Part (b): Error Formula]
-	
+	We are asked to prove the error formula for the given cubic polynomial interpolation. A simple, sequential application of Rolle's Theorem can be complicated by edge cases where the roots found at each step coincide. The following proof uses a more robust method based on counting the total number of roots (including multiplicity) at each stage. \\
+
+	Let the error function be defined as $E(x) = f(x) - p(x)$. The interpolation conditions are:
+	\[ E(-1) = 0, \quad E(1) = 0, \quad E'(0) = 0, \quad E''(0) = 0. \]
+	The error formula to prove is $E(x) = \frac{f^{(4)}(\xi_x)}{4!} (x^4 - 1)$. The formula is trivially true for $x = \pm 1$, so we will fix a value of $x \in (-1, 1)$. \\
+
+	We define an auxiliary function $g(t)$ for $t \in [-1, 1]$:
+	\[ g(t) = E(t) - K(t^4 - 1), \]
+	where the constant $K$ is chosen such that $g(0) = 0$:
+	\[ K = \frac{E(x)}{x^4 - 1} = \frac{f(x) - p(x)}{x^4 - 1}. \]
+	Our goal is to find an alternative expression for $K$. The function $g(t)$ is constructed to satisfy a total of five "zero conditions":
+	\[ g(-1)=0, \quad g(1)=0, \quad g(0)=0, \quad g'(0)=0, \quad g''(0)=0. \]
+	We now apply the principle of Rolle's Theorem, which states that if a function has $N$ roots (counting multiplicity) in an interval, its derivative will have at least $N-1$ roots in that interval. \\
+
+	\begin{enumerate}
+		\item \textbf{Roots of $g(t)$:} The function $g(t)$ has at least \textbf{three} distinct roots at $t = -1, 0, 1$.
+
+		\item \textbf{Roots of $g'(t)$:}
+		By Rolle's Theorem, the three distinct roots of $g(t)$ imply that its derivative, $g'(t)$, has at least \textbf{two} roots. We are also given from the problem's conditions that $g'(0) = 0$. Therefore, $g'(t)$ is guaranteed to have at least \textbf{three} roots (counting multiplicities).
+
+		\item \textbf{Roots of $g''(t)$:}
+		Since $g'(t)$ has at least three roots (counting multiplicities), its derivative, $g''(t)$, must have at least \textbf{two} roots. We are also given that $g''(0)=0$. Therefore, $g''(t)$ is guaranteed to have at least \textbf{three} roots (counting multiplicities).
+
+		\item \textbf{Roots of $g'''(t)$:}
+		Since $g''(t)$ has at least three roots (counting multiplicities), its derivative, $g'''(t)$, must have at least \textbf{two} roots.
+
+		\item \textbf{Roots of $g^{(4)}(t)$:}
+		Finally, since $g'''(t)$ has at least two roots, its derivative, $g^{(4)}(t)$, must have at least \textbf{one} root. Let this root be $\xi_x \in (-1, 1)$, such that $g^{(4)}(\xi_x) = 0$.
+	\end{enumerate}
+	This chain of reasoning holds regardless of whether the roots found at each step are distinct or coincide, because the count is always preserved. \\
+
+	To finish, we compute the fourth derivative of $g(t)$:
+	\begin{align*}
+	g^{(4)}(t) = \frac{d^4}{dt^4} \left[ f(t) - p(t) - K(t^4 - 1) \right] = f^{(4)}(t) - p^{(4)}(t) - 24K
+	\end{align*}
+	Since $p(t)$ is a cubic polynomial, its fourth derivative, $p^{(4)}(t)$, is identically zero. Therefore,
+	\[ g^{(4)}(t) = f^{(4)}(t) - 24K. \]
+	We have shown there exists a $\xi_x \in (-1, 1)$ for which $g^{(4)}(\xi_x) = 0$. So,
+	\[ 0 = f^{(4)}(\xi_x) - 24K \implies K = \frac{f^{(4)}(\xi_x)}{24} = \frac{f^{(4)}(\xi_x)}{4!}. \]
+	Equating this with our original definition of $K$:
+	\[ \frac{f(x) - p(x)}{x^4 - 1} = \frac{f^{(4)}(\xi_x)}{4!}. \]
+	Rearranging the terms gives the desired error formula:
+	\[ f(x) - p(x) = \frac{f^{(4)}(\xi_x)}{4!} (x^4 - 1), \quad \text{for some } \xi_x \in [-1, 1]. \]
+	This completes the proof.
 \end{proof}
 
-\clearpage
+% \clearpage
 
 \begin{question*}[10]
 	Let $0 \leq t_0 < t_1 < \dots < t_{2n} \leq 2\pi$, and consider the trigonometric polynomial interpolation give below.
