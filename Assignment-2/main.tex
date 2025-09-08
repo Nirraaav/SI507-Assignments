@@ -104,7 +104,7 @@
 	\end{enumerate}
 \end{question*}
 
-\begin{proof}
+\begin{proof}[Using Lagrange Interpolation]
 	We will use Lagrange interpolation to construct the polynomials. For each function, we first find the interpolating polynomials of degree one ($P_1(x)$) and degree two ($P_2(x)$), then use them to approximate $f(0.45)$ and calculate the respective absolute errors. All calculations are performed with at least 6 decimal places for precision. \\
 
 	The linear interpolating polynomial $P_1(x)$ using points $(x_0, y_0)$ and $(x_1, y_1)$ is:
@@ -183,6 +183,115 @@
 	\begin{align*}
 	    P_2(0.45) &= 0.470004 \cdot \frac{(0.45)(-0.45)}{-0.18} + 0.641854 \cdot \frac{(0.45)(-0.15)}{0.27} \\
 	    &= 0.528755 - 0.160464 = 0.368291
+	\end{align*}
+	Absolute Error: $E_2 = \abs{0.371564 - 0.368291} \approx \boxed{0.003273}$.
+\end{proof}
+
+\clearpage
+
+\begin{proof}[Using Newton Divided-Differences Formula]
+	We will use Newton's divided-difference formula to construct the polynomials. For each function, we first compute the necessary divided differences, then find the interpolating polynomials of degree one ($P_1(x)$) and degree two ($P_2(x)$). We then use them to approximate $f(0.45)$ and calculate the respective absolute errors. All calculations are performed with at least 6 decimal places for precision. \\
+	
+	The Newton form of the linear interpolating polynomial $P_1(x)$ is:
+	\[ P_1(x) = f[x_0] + f[x_0, x_1](x - x_0) \]
+	The quadratic interpolating polynomial $P_2(x)$ is an extension of the linear one:
+	\[ P_2(x) = P_1(x) + f[x_0, x_1, x_2](x - x_0)(x - x_1) \]
+	where the coefficients are the divided differences:
+	\begin{itemize}
+	    \item Zeroth: $f[x_i] = f(x_i)$
+	    \item First: $f[x_i, x_{i+1}] = \frac{f[x_{i+1}] - f[x_i]}{x_{i+1} - x_i}$
+	    \item Second: $f[x_0, x_1, x_2] = \frac{f[x_1, x_2] - f[x_0, x_1]}{x_2 - x_0}$
+	\end{itemize}
+
+	\subsubsection*{(a) $f(x) = \cos(x)$}
+	First, we evaluate the function at the given points and compute the divided differences:
+	\begin{itemize}
+	    \item $f[x_0=0] = \cos(0) = 1$
+	    \item $f[x_1=0.6] = \cos(0.6) \approx 0.825336$
+	    \item $f[x_2=0.9] = \cos(0.9) \approx 0.621610$
+	\end{itemize}
+	The divided differences are:
+	\begin{itemize}
+	    \item $f[x_0, x_1] = \frac{0.825336 - 1}{0.6-0} \approx -0.291107$
+	    \item $f[x_1, x_2] = \frac{0.621610 - 0.825336}{0.9-0.6} \approx -0.679087$
+	    \item $f[x_0, x_1, x_2] = \frac{-0.679087 - (-0.291107)}{0.9-0} \approx -0.431089$
+	\end{itemize}
+	The true value to approximate is $f(0.45) = \cos(0.45) \approx 0.900447$.
+
+	\subsubsection*{Degree 1 Approximation}
+	\begin{align*}
+	    P_1(0.45) &= f[x_0] + f[x_0, x_1](0.45 - x_0) \\
+	    &= 1 + (-0.291107)(0.45 - 0) \\
+	    &= 1 - 0.130998 = 0.869002
+	\end{align*}
+	Absolute Error: $E_1 = \abs{0.900447 - 0.869002} \approx \boxed{0.031445}$.
+
+	\subsubsection*{Degree 2 Approximation}
+	\begin{align*}
+	    P_2(0.45) &= P_1(0.45) + f[x_0, x_1, x_2](0.45 - x_0)(0.45 - x_1) \\
+	    &= 0.869002 + (-0.431089)(0.45 - 0)(0.45 - 0.6) \\
+	    &= 0.869002 + (-0.431089)(0.45)(-0.15) \\
+	    &= 0.869002 + 0.029098 = 0.898100
+	\end{align*}
+	Absolute Error: $E_2 = \abs{0.900447 - 0.898100} \approx \boxed{0.002347}$.
+
+	\subsubsection*{(b) $f(x) = \sqrt{1+x}$}
+	Function evaluations and divided differences:
+	\begin{itemize}
+	    \item $f[x_0=0] = \sqrt{1} = 1$
+	    \item $f[x_1=0.6] = \sqrt{1.6} \approx 1.264911$
+	    \item $f[x_2=0.9] = \sqrt{1.9} \approx 1.378405$
+	\end{itemize}
+	The divided differences are:
+	\begin{itemize}
+	    \item $f[x_0, x_1] = \frac{1.264911 - 1}{0.6-0} \approx 0.441518$
+	    \item $f[x_1, x_2] = \frac{1.378405 - 1.264911}{0.9-0.6} \approx 0.378313$
+	    \item $f[x_0, x_1, x_2] = \frac{0.378313 - 0.441518}{0.9-0} \approx -0.070228$
+	\end{itemize}
+	True value: $f(0.45) = \sqrt{1.45} \approx 1.204159$.
+
+	\subsubsection*{Degree 1 Approximation}
+	\begin{align*}
+	    P_1(0.45) &= 1 + 0.441518(0.45 - 0) \\
+	    &= 1 + 0.198683 = 1.198683
+	\end{align*}
+	Absolute Error: $E_1 = \abs{1.204159 - 1.198683} \approx \boxed{0.005476}$.
+
+	\subsubsection*{Degree 2 Approximation}
+	\begin{align*}
+	    P_2(0.45) &= P_1(0.45) + f[x_0, x_1, x_2](0.45 - 0)(0.45 - 0.6) \\
+	    &= 1.198683 + (-0.070228)(0.45)(-0.15) \\
+	    &= 1.198683 + 0.004741 = 1.203424
+	\end{align*}
+	Absolute Error: $E_2 = \abs{1.204159 - 1.203424} \approx \boxed{0.000735}$.
+
+	\subsubsection*{(c) $f(x) = \ln(1+x)$}
+	Function evaluations and divided differences:
+	\begin{itemize}
+	    \item $f[x_0=0] = \ln(1) = 0$
+	    \item $f[x_1=0.6] = \ln(1.6) \approx 0.470004$
+	    \item $f[x_2=0.9] = \ln(1.9) \approx 0.641854$
+	\end{itemize}
+	The divided differences are:
+	\begin{itemize}
+	    \item $f[x_0, x_1] = \frac{0.470004 - 0}{0.6-0} \approx 0.783340$
+	    \item $f[x_1, x_2] = \frac{0.641854 - 0.470004}{0.9-0.6} \approx 0.572833$
+	    \item $f[x_0, x_1, x_2] = \frac{0.572833 - 0.783340}{0.9-0} \approx -0.233897$
+	\end{itemize}
+	True value: $f(0.45) = \ln(1.45) \approx 0.371564$.
+
+	\subsubsection*{Degree 1 Approximation}
+	\begin{align*}
+	    P_1(0.45) &= 0 + 0.783340(0.45 - 0) \\
+	    &= 0.352503
+	\end{align*}
+	Absolute Error: $E_1 = \abs{0.371564 - 0.352503} \approx \boxed{0.019061}$.
+
+	\subsubsection*{Degree 2 Approximation}
+	\begin{align*}
+	    P_2(0.45) &= P_1(0.45) + f[x_0, x_1, x_2](0.45 - 0)(0.45 - 0.6) \\
+	    &= 0.352503 + (-0.233897)(0.45)(-0.15) \\
+	    &= 0.352503 + 0.015788 = 0.368291
 	\end{align*}
 	Absolute Error: $E_2 = \abs{0.371564 - 0.368291} \approx \boxed{0.003273}$.
 \end{proof}
@@ -818,48 +927,8 @@
 
 	Combining both cases, we have shown that $l_j(t_i) = \delta_{ij}$. \\
 
-	Let's analyze the structure of $l_j(t)$. The denominator is a constant value for a given $j$. Let's denote it by $C_j$.
-	$$
-	C_j = \prod_{k=0, k\neq j}^{2n} \frac{1}{\sin(1/2(t_j - t_k))}
-	$$
-	Then $l_j(t)$ can be written as:
-	$$
-	l_j(t) = C_j \prod_{k=0, k\neq j}^{2n} \sin\left(\frac{t-t_k}{2}\right)
-	$$
-	We use the complex exponential representation of the sine function: $\sin(x) = \frac{e^{ix} - e^{-ix}}{2i}$.
-	\begin{align*}
-	\sin\left(\frac{t-t_k}{2}\right) &= \frac{e^{i(t-t_k)/2} - e^{-i(t-t_k)/2}}{2i} \\
-	&= \frac{e^{it/2}e^{-it_k/2} - e^{-it/2}e^{it_k/2}}{2i} \\
-	&= e^{-it/2} \left( \frac{e^{it}e^{-it_k/2} - e^{it_k/2}}{2i} \right) \quad \text{This is not the most direct path.}
-	\end{align*}
-	Let's instead factor out the common term $e^{i(t-t_k)/2}$ from a different perspective:
-	$$
-	\sin\left(\frac{t-t_k}{2}\right) = e^{-it/2} e^{it_k/2} \frac{e^{it}-e^{it_k}}{2i}
-	$$
-	The product term in $l_j(t)$ involves $2n$ such factors (since $k$ ranges from $0$ to $2n$, excluding $j$).
-	\begin{align*}
-	\prod_{k=0, k\neq j}^{2n} \sin\left(\frac{t-t_k}{2}\right) &= \prod_{k=0, k\neq j}^{2n} \left( e^{-it/2} e^{it_k/2} \frac{e^{it}-e^{it_k}}{2i} \right) \\
-	&= \left( \prod_{k=0, k\neq j}^{2n} e^{-it/2} \right) \left( \prod_{k=0, k\neq j}^{2n} \frac{e^{it_k/2}}{2i} \right) \left( \prod_{k=0, k\neq j}^{2n} (e^{it}-e^{it_k}) \right) \\
-	&= (e^{-it/2})^{2n} \cdot (\text{Constant}) \cdot (\text{Polynomial in } e^{it} \text{ of degree } 2n)
-	\end{align*}
-	Let $z = e^{it}$. The last product term is $Q(z) = \prod_{k=0, k\neq j}^{2n} (z - e^{it_k})$, which is a polynomial in $z$ of degree $2n$. Let's write $Q(z) = \sum_{m=0}^{2n} c_m z^m$.
-
-	Substituting this back, the variable part of $l_j(t)$ is:
-	$$
-	e^{-int} \sum_{m=0}^{2n} c_m (e^{it})^m = \sum_{m=0}^{2n} c_m e^{i(m-n)t}
-	$$
-	Let's perform a change of index, $p = m-n$.
-	When $m=0$, $p = -n$.
-	When $m=2n$, $p = n$.
-	So the expression becomes a sum of the form:
-	$$
-	\sum_{p=-n}^{n} d_p e^{ipt}
-	$$
-	where $d_p$ are complex constants. A function that can be expressed in this form is, by definition, a trigonometric polynomial of degree at most $n$.
-
-	Since $l_j(t)$ is a product of real-valued sine functions (for real $t$ and $t_k$), it is a real-valued function. A real-valued function of the form $\sum_{p=-n}^{n} d_p e^{ipt}$ can always be rewritten in the form $\sum_{p=0}^{n} [a_p \cos(pt) + b_p \sin(pt)]$.
-
-	Thus, $l_j(t)$ is a trigonometric polynomial of degree at most $n$.
+	
+	Complete this part also
 \end{proof}
 
 \clearpage
