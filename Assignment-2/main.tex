@@ -714,13 +714,11 @@
 	This is again Simpson's rule for numerical integration over the interval $[0, 2]$.
 \end{proof}
 
-\clearpage
+% \clearpage
 
 \begin{question*}[9]
 	\begin{enumerate}[label=(a)]
-		\item Show there is a unique cubic polynomial $p(x)$ for which
-		\[ p(x_0) = f(x_0), \quad p(x_2) = f(x_2), \quad \text{and} \quad p'(x_1) = f'(x_1), \quad p''(x_1) = f''(x_1), \]
-		where $f(x)$ is a given function and $x_0 \neq x_2$. Derive a formula for $p(x)$.
+		\item Show there is a unique cubic polynomial $p(x)$ for which $p(x_0) = f(x_0), \quad p(x_2) = f(x_2),\text{ and } p'(x_1) = f'(x_1), p''(x_1) = f''(x_1)$ where $f(x)$ is a given function and $x_0 \neq x_2$. Derive a formula for $p(x)$.
 		\item Let $x_0 = -1, x_1 = 0, x_2 = 1$. Assuming $f(x)$ is four times continuously differentiable on $[-1, 1]$, show that for $-1 \le x \le 1$,
 		\[ \text{(error formula) } f(x) - p(x) = \frac{f^{(4)}(\xi_x)}{4!} (x^4 - 1), \quad \text{for some } \xi_x \in [-1, 1]. \]
 	\end{enumerate}
@@ -872,7 +870,7 @@
 	These four coefficients, \(c_0, c_1, c_2, c_3\), uniquely define the interpolating polynomial \(p(x)\).
 \end{proof}
 
-\clearpage
+% \clearpage
 
 \begin{proof}[Part (b): Error Formula]
 	We are asked to prove the error formula for the given cubic polynomial interpolation. A simple, sequential application of Rolle's Theorem can be complicated by edge cases where the roots found at each step coincide. The following proof uses a more robust method based on counting the total number of roots (including multiplicity) at each stage. \\
