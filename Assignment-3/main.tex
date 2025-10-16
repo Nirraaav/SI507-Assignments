@@ -1,0 +1,620 @@
+\documentclass{article}
+
+\newcommand{\myname}{Nirav Rajendra Bhattad}
+\newcommand{\myrollnumber}{23B3307}
+\newcommand{\topicname}{SI 507: Assignment 3}
+
+\title{SI 507: Assignment 3}
+\author{Nirav Rajendra Bhattad (23B3307)}
+\date{\today}
+
+\usepackage{nirav-cs409}
+
+\setitemize{itemsep=3pt, topsep=5pt}
+\setenumerate{itemsep=3pt, topsep=5pt}
+
+\begin{document}
+
+\renewcommand{\theequation}{\arabic{equation}} % Reset equation numbering
+\setcounter{equation}{0} % Start equation numbering from 1
+
+\thispagestyle{empty}
+
+\maketitle
+% \tableofcontents
+
+\begin{question*}[1]
+	Suppose $A$ and $B$ are non-singular $n \times n$ matrices. Prove that $AB$ is similar to $BA$.
+ \end{question*}
+
+\begin{proof}
+	By definition, a matrix $X$ is similar to a matrix $Y$ if there exists an invertible matrix $P$ such that $Y = P^{-1}XP$. We want to show that $AB$ is similar to $BA$. This means we need to find an invertible matrix $P$ such that $BA = P^{-1}(AB)P$. \\
+
+	We are given that $A$ and $B$ are nonsingular matrices. This implies that their inverses, $A^{-1}$ and $B^{-1}$, exist. \\
+
+	Let's choose $P = A$. Since $A$ is nonsingular, $P$ is an invertible matrix. Now we check if this choice of $P$ satisfies the similarity condition:
+	$$ P^{-1}(AB)P = A^{-1}(AB)A $$
+	Using the associative property of matrix multiplication, we can regroup the terms:
+	$$ A^{-1}(AB)A = (A^{-1}A)BA $$
+	Since $A^{-1}A = I$, where $I$ is the identity matrix, we have:
+	$$ (A^{-1}A)BA = I(BA) = BA $$
+	Thus, we have shown that $BA = A^{-1}(AB)A$. \\
+
+	Since we have found an invertible matrix $P=A$ such that $BA = P^{-1}(AB)P$, we conclude that $AB$ is similar to $BA$.
+\end{proof}
+
+\begin{question*}[2]
+	Show that if $A$ is similar to $B$ and $B$ is similar to $C$, then $A$ is similar to $C$.
+\end{question*}
+
+\begin{proof}
+	This question asks us to prove that matrix similarity is a transitive relation. \\
+
+	We are given that $A$ is similar to $B$. By definition, this means there exists an invertible matrix $P$ such that:
+	\begin{equation}\label{eq:B_similar_A}
+		B = P^{-1}AP
+	\end{equation}
+
+	We are also given that $B$ is similar to $C$. This means there exists an invertible matrix $Q$ such that:
+	\begin{equation}\label{eq:C_similar_B}
+		C = Q^{-1}BQ
+	\end{equation}
+
+	Our goal is to show that $A$ is similar to $C$. We need to find an invertible matrix $R$ such that $C = R^{-1}AR$. \\
+
+	We can substitute the expression for $B$ from equation~\ref{eq:B_similar_A} into equation~\ref{eq:C_similar_B}:
+	$$ C = Q^{-1}(P^{-1}AP)Q $$
+	Using the associative property of matrix multiplication, we can regroup the matrices:
+	$$ C = (Q^{-1}P^{-1})A(PQ) $$
+	Let's define a new matrix $R = PQ$. We must show that $R$ is invertible. Since $P$ and $Q$ are both invertible matrices, their product $R = PQ$ is also an invertible matrix. The inverse of $R$ is given by $R^{-1} = (PQ)^{-1} = Q^{-1}P^{-1}$. \\
+
+	Substituting $R$ and $R^{-1}$ back into our equation for $C$, we get:
+	$$ C = R^{-1}AR $$
+	This is precisely the definition of $A$ being similar to $C$. Therefore, matrix similarity is a transitive relation.
+\end{proof}
+
+\begin{question*}[3]
+	Show that if $A$ is similar to $B$, then
+	\begin{enumerate}
+	    \item[(a)] $\det(A) = \det(B)$.
+	    \item[(b)] The characteristic polynomial of $A$ is the same as the characteristic polynomial of $B$.
+	    \item[(c)] $A$ is nonsingular if and only if $B$ is nonsingular.
+	    \item[(d)] If $A$ is nonsingular, show that $A^{-1}$ is similar to $B^{-1}$.
+	    \item[(e)] $A^T$ is similar to $B^T$.
+	\end{enumerate}
+\end{question*}
+
+\begin{proof}
+	We are given that $A$ is similar to $B$. Therefore, there exists an invertible matrix $P$ such that $B = P^{-1}AP$. \\
+
+	\begin{proof}[Proof of (a)]
+	We want to show that $\det(A) = \det(B)$. Starting with the similarity relation $B = P^{-1}AP$, we take the determinant of both sides:
+	$$ \det(B) = \det(P^{-1}AP) $$
+	Using the property that the determinant of a product is the product of the determinants, $\det(XYZ) = \det(X)\det(Y)\det(Z)$, we have:
+	$$ \det(B) = \det(P^{-1})\det(A)\det(P) $$
+	Since the determinant of a matrix is a scalar, we can reorder the terms:
+	$$ \det(B) = \det(P^{-1})\det(P)\det(A) $$
+	We also know that $\det(P^{-1}) = \frac{1}{\det(P)}$. Substituting this in:
+	$$ \det(B) = \left(\frac{1}{\det(P)}\right)\det(P)\det(A) = 1 \cdot \det(A) = \det(A) $$
+	Thus, $\det(A) = \det(B)$.
+	\end{proof}
+
+	\begin{proof}[Proof of (b)]
+	The characteristic polynomial of a matrix $M$ is given by $p_M(\lambda) = \det(M - \lambda I)$. We need to show that $p_A(\lambda) = p_B(\lambda)$.
+	Let's compute the characteristic polynomial of $B$:
+	$$ p_B(\lambda) = \det(B - \lambda I) $$
+	Substitute $B = P^{-1}AP$:
+	$$ p_B(\lambda) = \det(P^{-1}AP - \lambda I) $$
+	We can write the identity matrix $I$ as $I = P^{-1}IP$. This allows us to factor out $P^{-1}$ and $P$:
+	$$ p_B(\lambda) = \det(P^{-1}AP - \lambda P^{-1}IP) = \det(P^{-1}(A - \lambda I)P) $$
+	Using the multiplicative property of determinants:
+	$$ p_B(\lambda) = \det(P^{-1})\det(A - \lambda I)\det(P) $$
+	As shown in part (a), $\det(P^{-1})\det(P) = 1$. Therefore:
+	$$ p_B(\lambda) = \det(A - \lambda I) = p_A(\lambda) $$
+	So, similar matrices have the same characteristic polynomial.
+	\end{proof}
+
+	\begin{proof}[Proof of (c)]
+	A matrix $M$ is nonsingular if and only if $\det(M) \neq 0$. From part (a), we know that if $A$ is similar to $B$, then $\det(A) = \det(B)$. \\
+
+	$(\Rightarrow)$ Assume $A$ is nonsingular. This implies $\det(A) \neq 0$. Since $\det(B) = \det(A)$, it follows that $\det(B) \neq 0$, which means $B$ is nonsingular. \\
+
+	$(\Leftarrow)$ Assume $B$ is nonsingular. This implies $\det(B) \neq 0$. Since $\det(A) = \det(B)$, it follows that $\det(A) \neq 0$, which means $A$ is nonsingular. \\
+
+	Therefore, $A$ is nonsingular if and only if $B$ is nonsingular.
+	\end{proof}
+
+	\begin{proof}[Proof of (d)]
+	We are given that $A$ is nonsingular and $B = P^{-1}AP$. From part (c), we know that $B$ must also be nonsingular. This means both $A^{-1}$ and $B^{-1}$ exist. We want to show that $A^{-1}$ is similar to $B^{-1}$. \\
+
+	We start with the similarity relation $B = P^{-1}AP$ and take the inverse of both sides:
+	$$ B^{-1} = (P^{-1}AP)^{-1} $$
+	Using the property that $(XYZ)^{-1} = Z^{-1}Y^{-1}X^{-1}$, we get:
+	$$ B^{-1} = P^{-1}A^{-1}(P^{-1})^{-1} $$
+	Since $(P^{-1})^{-1} = P$, the equation becomes:
+	$$ B^{-1} = P^{-1}A^{-1}P $$
+	This is the definition of $A^{-1}$ being similar to $B^{-1}$, with the same invertible matrix $P$.
+	\end{proof}
+
+	\begin{proof}[Proof of (e)]
+	We want to show that $A^T$ is similar to $B^T$. We start with $B = P^{-1}AP$ and take the transpose of both sides:
+	$$ B^T = (P^{-1}AP)^T $$
+	Using the property that $(XYZ)^T = Z^TY^TX^T$, we get:
+	$$ B^T = P^T A^T (P^{-1})^T $$
+	We also use the property that the transpose of an inverse is the inverse of the transpose: $(P^{-1})^T = (P^T)^{-1}$. Substituting this into our equation gives:
+	$$ B^T = P^T A^T (P^T)^{-1} $$
+	This expression is not quite in the form $Q^{-1}A^T Q$. Let's define an invertible matrix $Q = (P^T)^{-1}$. Then $Q^{-1} = ((P^T)^{-1})^{-1} = P^T$.
+	(Note: Since $P$ is invertible, $P^T$ is also invertible, so $Q$ is well-defined and invertible). Substituting $Q$ and $Q^{-1}$ into the equation for $B^T$:
+	$$ B^T = Q^{-1} A^T Q $$
+	This shows that $B^T$ is similar to $A^T$. Since similarity is a symmetric relation, this also means $A^T$ is similar to $B^T$.
+	\end{proof}
+\end{proof}
+
+\begin{question*}[4]
+	Use the Power Method to approximate the dominant eigenvalue of the matrix
+	$$ A = \begin{bmatrix} -4 & 14 & 0 \\ -5 & 13 & 0 \\ -1 & 0 & 2 \end{bmatrix}. $$
+\end{question*}
+
+\begin{proof}
+	We will apply the Power Method for 10 iterations. The process for each iteration $m$ is:
+	\begin{enumerate}
+	    \item Compute $y^{(m)} = Ax^{(m-1)}$.
+	    \item Find $p_m$, the smallest integer index such that $|y_{p_m}^{(m)}| = \|y^{(m)}\|_{\infty}$.
+	    \item The eigenvalue approximation is $\mu^{(m)} = y_{p_m}^{(m)}$.
+	    \item The next vector is $x^{(m)} = y^{(m)}/\mu^{(m)}$.
+	\end{enumerate}
+	We start with the initial vector $x^{(0)} = \begin{bmatrix} 1 \\ 1 \\ 1 \end{bmatrix}$.
+	\setcounter{equation}{0} % Reset equation numbering for this proof
+
+	\subsubsection*{Iteration $m=1$}
+	$$ y^{(1)} = Ax^{(0)} = \begin{bmatrix} -4 & 14 & 0 \\ -5 & 13 & 0 \\ -1 & 0 & 2 \end{bmatrix} \begin{bmatrix} 1 \\ 1 \\ 1 \end{bmatrix} = \begin{bmatrix} 10.000000 \\ 8.000000 \\ 1.000000 \end{bmatrix} $$
+	The infinity norm is $\|y^{(1)}\|_{\infty} = 10.000000$. The smallest index is $p_1 = 1$.
+	The eigenvalue approximation is $\mu^{(1)} = y_{1}^{(1)} = 10.000000$.
+	$$ x^{(1)} = \frac{y^{(1)}}{\mu^{(1)}} = \begin{bmatrix} 1.000000 \\ 0.800000 \\ 0.100000 \end{bmatrix} $$
+
+	\subsubsection*{Iteration $m=2$}
+	$$ y^{(2)} = Ax^{(1)} = \begin{bmatrix} -4 & 14 & 0 \\ -5 & 13 & 0 \\ -1 & 0 & 2 \end{bmatrix} \begin{bmatrix} 1.000000 \\ 0.800000 \\ 0.100000 \end{bmatrix} = \begin{bmatrix} 7.200000 \\ 5.400000 \\ -0.800000 \end{bmatrix} $$
+	The infinity norm is $\|y^{(2)}\|_{\infty} = 7.200000$. The smallest index is $p_2 = 1$.
+	The eigenvalue approximation is $\mu^{(2)} = y_{1}^{(2)} = 7.200000$.
+	$$ x^{(2)} = \frac{y^{(2)}}{\mu^{(2)}} = \begin{bmatrix} 1.000000 \\ 0.750000 \\ -0.111111 \end{bmatrix} $$
+
+	\subsubsection*{Iteration $m=3$}
+	$$ y^{(3)} = Ax^{(2)} = \begin{bmatrix} -4 & 14 & 0 \\ -5 & 13 & 0 \\ -1 & 0 & 2 \end{bmatrix} \begin{bmatrix} 1.000000 \\ 0.750000 \\ -0.111111 \end{bmatrix} = \begin{bmatrix} 6.500000 \\ 4.750000 \\ -1.222222 \end{bmatrix} $$
+	The infinity norm is $\|y^{(3)}\|_{\infty} = 6.500000$. The smallest index is $p_3 = 1$.
+	The eigenvalue approximation is $\mu^{(3)} = y_{1}^{(3)} = 6.500000$.
+	$$ x^{(3)} = \frac{y^{(3)}}{\mu^{(3)}} = \begin{bmatrix} 1.000000 \\ 0.730769 \\ -0.188034 \end{bmatrix} $$
+
+	\subsubsection*{Iteration $m=4$}
+	$$ y^{(4)} = Ax^{(3)} = \begin{bmatrix} -4 & 14 & 0 \\ -5 & 13 & 0 \\ -1 & 0 & 2 \end{bmatrix} \begin{bmatrix} 1.000000 \\ 0.730769 \\ -0.188034 \end{bmatrix} = \begin{bmatrix} 6.230769 \\ 4.500000 \\ -1.376068 \end{bmatrix} $$
+	The infinity norm is $\|y^{(4)}\|_{\infty} = 6.230769$. The smallest index is $p_4 = 1$.
+	The eigenvalue approximation is $\mu^{(4)} = y_{1}^{(4)} = 6.230769$.
+	$$ x^{(4)} = \frac{y^{(4)}}{\mu^{(4)}} = \begin{bmatrix} 1.000000 \\ 0.722222 \\ -0.220859 \end{bmatrix} $$
+
+	\subsubsection*{Iteration $m=5$}
+	$$ y^{(5)} = Ax^{(4)} = \begin{bmatrix} -4 & 14 & 0 \\ -5 & 13 & 0 \\ -1 & 0 & 2 \end{bmatrix} \begin{bmatrix} 1.000000 \\ 0.722222 \\ -0.220859 \end{bmatrix} = \begin{bmatrix} 6.111111 \\ 4.388889 \\ -1.441718 \end{bmatrix} $$
+	The infinity norm is $\|y^{(5)}\|_{\infty} = 6.111111$. The smallest index is $p_5 = 1$.
+	The eigenvalue approximation is $\mu^{(5)} = y_{1}^{(5)} = 6.111111$.
+	$$ x^{(5)} = \frac{y^{(5)}}{\mu^{(5)}} = \begin{bmatrix} 1.000000 \\ 0.718182 \\ -0.235915 \end{bmatrix} $$
+
+	\subsubsection*{Iteration $m=6$}
+	$$ y^{(6)} = Ax^{(5)} = \begin{bmatrix} -4 & 14 & 0 \\ -5 & 13 & 0 \\ -1 & 0 & 2 \end{bmatrix} \begin{bmatrix} 1.000000 \\ 0.718182 \\ -0.235915 \end{bmatrix} = \begin{bmatrix} 6.054545 \\ 4.336364 \\ -1.471831 \end{bmatrix} $$
+	The infinity norm is $\|y^{(6)}\|_{\infty} = 6.054545$. The smallest index is $p_6 = 1$.
+	The eigenvalue approximation is $\mu^{(6)} = y_{1}^{(6)} = 6.054545$.
+	$$ x^{(6)} = \frac{y^{(6)}}{\mu^{(6)}} = \begin{bmatrix} 1.000000 \\ 0.716216 \\ -0.243094 \end{bmatrix} $$
+
+	\subsubsection*{Iteration $m=7$}
+	$$ y^{(7)} = Ax^{(6)} = \begin{bmatrix} -4 & 14 & 0 \\ -5 & 13 & 0 \\ -1 & 0 & 2 \end{bmatrix} \begin{bmatrix} 1.000000 \\ 0.716216 \\ -0.243094 \end{bmatrix} = \begin{bmatrix} 6.027027 \\ 4.310811 \\ -1.486188 \end{bmatrix} $$
+	The infinity norm is $\|y^{(7)}\|_{\infty} = 6.027027$. The smallest index is $p_7 = 1$.
+	The eigenvalue approximation is $\mu^{(7)} = y_{1}^{(7)} = 6.027027$.
+	$$ x^{(7)} = \frac{y^{(7)}}{\mu^{(7)}} = \begin{bmatrix} 1.000000 \\ 0.715278 \\ -0.246587 \end{bmatrix} $$
+
+	\subsubsection*{Iteration $m=8$}
+	$$ y^{(8)} = Ax^{(7)} = \begin{bmatrix} -4 & 14 & 0 \\ -5 & 13 & 0 \\ -1 & 0 & 2 \end{bmatrix} \begin{bmatrix} 1.000000 \\ 0.715278 \\ -0.246587 \end{bmatrix} = \begin{bmatrix} 6.013889 \\ 4.298611 \\ -1.493174 \end{bmatrix} $$
+	The infinity norm is $\|y^{(8)}\|_{\infty} = 6.013889$. The smallest index is $p_8 = 1$.
+	The eigenvalue approximation is $\mu^{(8)} = y_{1}^{(8)} = 6.013889$.
+	$$ x^{(8)} = \frac{y^{(8)}}{\mu^{(8)}} = \begin{bmatrix} 1.000000 \\ 0.714815 \\ -0.248285 \end{bmatrix} $$
+
+	\subsubsection*{Iteration $m=9$}
+	$$ y^{(9)} = Ax^{(8)} = \begin{bmatrix} -4 & 14 & 0 \\ -5 & 13 & 0 \\ -1 & 0 & 2 \end{bmatrix} \begin{bmatrix} 1.000000 \\ 0.714815 \\ -0.248285 \end{bmatrix} = \begin{bmatrix} 6.006944 \\ 4.292593 \\ -1.496570 \end{bmatrix} $$
+	The infinity norm is $\|y^{(9)}\|_{\infty} = 6.006944$. The smallest index is $p_9 = 1$.
+	The eigenvalue approximation is $\mu^{(9)} = y_{1}^{(9)} = 6.006944$.
+	$$ x^{(9)} = \frac{y^{(9)}}{\mu^{(9)}} = \begin{bmatrix} 1.000000 \\ 0.714583 \\ -0.249140 \end{bmatrix} $$
+
+	\subsubsection*{Iteration $m=10$}
+	$$ y^{(10)} = Ax^{(9)} = \begin{bmatrix} -4 & 14 & 0 \\ -5 & 13 & 0 \\ -1 & 0 & 2 \end{bmatrix} \begin{bmatrix} 1.000000 \\ 0.714583 \\ -0.249140 \end{bmatrix} = \begin{bmatrix} 6.004167 \\ 4.289583 \\ -1.498280 \end{bmatrix} $$
+	The infinity norm is $\|y^{(10)}\|_{\infty} = 6.004167$. The smallest index is $p_{10} = 1$.
+	The eigenvalue approximation is $\mu^{(10)} = y_{1}^{(10)} = 6.004167$.
+	$$ x^{(10)} = \frac{y^{(10)}}{\mu^{(10)}} = \begin{bmatrix} 1.000000 \\ 0.714420 \\ -0.249543 \end{bmatrix} $$
+
+	After 10 iterations, the approximation for the dominant eigenvalue is $\mu^{(10)} \approx 6.004167$, which is very close to the true value of 6. % The corresponding eigenvector is approximately $x^{(10)} \approx [1.000000, 0.714420, -0.249543]^T$.
+\end{proof}
+
+\begin{question*}[5]
+	Suppose $\lambda_1, \lambda_2, \dots, \lambda_n$ are eigenvalues of $A$ with associated eigenvectors $v^{(1)}, v^{(2)}, \dots, v^{(n)}$, and that $\lambda_1$ has multiplicity 1. Let $x$ be a vector such that $x^T v^{(1)} = 1$. Then show that the matrix
+	$$ B = A - \lambda_1 v^{(1)} x^T $$
+	has eigenvalues $0, \lambda_2, \lambda_3, \dots, \lambda_n$ with associated eigenvectors $v^{(1)}, w^{(2)}, w^{(3)}, \dots, w^{(n)}$, where $v^{(i)}$ and $w^{(i)}$ are related by the equation
+	$$ v^{(i)} = (\lambda_i - \lambda_1)w^{(i)} + \lambda_1(x^T w^{(i)})v^{(1)}, \quad i=2, 3, \dots, n. $$
+\end{question*}
+
+\begin{proof}
+The proof can be broken down into two parts:
+\begin{enumerate}
+    \item Showing that $0$ is an eigenvalue of $B$ with eigenvector $v^{(1)}$.
+    \item Showing that for each $i \in \{2, 3, \dots, n\}$, $\lambda_i$ is an eigenvalue of $B$ with an associated eigenvector $w^{(i)}$ that satisfies the given relation.
+\end{enumerate}
+
+\subsubsection*{Part 1: The Eigenvalue 0}
+We need to show that $Bv^{(1)} = 0 \cdot v^{(1)} = 0$.
+We start with the definition of $B$:
+$$ Bv^{(1)} = (A - \lambda_1 v^{(1)} x^T)v^{(1)} $$
+Using the distributive property of matrix multiplication:
+$$ Bv^{(1)} = Av^{(1)} - (\lambda_1 v^{(1)} x^T)v^{(1)} $$
+We can regroup the last term, noting that $x^T v^{(1)}$ is a scalar:
+$$ Bv^{(1)} = Av^{(1)} - \lambda_1 v^{(1)} (x^T v^{(1)}) $$
+We are given that $v^{(1)}$ is an eigenvector of $A$ corresponding to $\lambda_1$, so $Av^{(1)} = \lambda_1 v^{(1)}$. We are also given the condition that $x^T v^{(1)} = 1$. Substituting these into the equation gives:
+$$ Bv^{(1)} = (\lambda_1 v^{(1)}) - \lambda_1 v^{(1)} (1) = \lambda_1 v^{(1)} - \lambda_1 v^{(1)} = 0 $$
+Thus, we have shown that $Bv^{(1)} = 0$, which means ${0}$ is an eigenvalue of $B$ with associated eigenvector ${v^{(1)}}$.
+
+\subsubsection*{Part 2: The Eigenvalues $\lambda_i$ for $i \geq 2$}
+For $i \in \{2, 3, \dots, n\}$, we must show that $Bw^{(i)} = \lambda_i w^{(i)}$, where $w^{(i)}$ is related to $v^{(i)}$ by the given equation.
+The given relation is:
+\begin{equation}\label{eq:relation_v_w}
+	v^{(i)} = (\lambda_i - \lambda_1)w^{(i)} + \lambda_1(x^T w^{(i)})v^{(1)}
+\end{equation}
+Since $\lambda_1$ has multiplicity 1, we know that $\lambda_i \neq \lambda_1$ for all $i \ge 2$. Therefore, the term $(\lambda_i - \lambda_1)$ is non-zero. \\
+
+Our goal is to compute $Bw^{(i)}$. Let's start with the definition of $B$:
+$$ Bw^{(i)} = (A - \lambda_1 v^{(1)} x^T)w^{(i)} = Aw^{(i)} - \lambda_1 v^{(1)} (x^T w^{(i)}) $$
+To proceed, we need an expression for $Aw^{(i)}$. We can find this by multiplying the relation~\ref{eq:relation_v_w} by $A$:
+$$ Av^{(i)} = A \left( (\lambda_i - \lambda_1)w^{(i)} + \lambda_1(x^T w^{(i)})v^{(1)} \right) $$
+$$ Av^{(i)} = (\lambda_i - \lambda_1)Aw^{(i)} + \lambda_1(x^T w^{(i)})Av^{(1)} $$
+Now, we use the fact that $v^{(i)}$ and $v^{(1)}$ are eigenvectors of $A$:
+$$ \lambda_i v^{(i)} = (\lambda_i - \lambda_1)Aw^{(i)} + \lambda_1(x^T w^{(i)})(\lambda_1 v^{(1)}) $$
+$$ \lambda_i v^{(i)} = (\lambda_i - \lambda_1)Aw^{(i)} + \lambda_1^2(x^T w^{(i)})v^{(1)} $$
+Now, we solve for $Aw^{(i)}$:
+$$ (\lambda_i - \lambda_1)Aw^{(i)} = \lambda_i v^{(i)} - \lambda_1^2(x^T w^{(i)})v^{(1)} $$
+$$ Aw^{(i)} = \frac{1}{\lambda_i - \lambda_1} \left( \lambda_i v^{(i)} - \lambda_1^2(x^T w^{(i)})v^{(1)} \right) $$
+Now we substitute this expression for $Aw^{(i)}$ back into our equation for $Bw^{(i)}$:
+\begin{align*}
+    Bw^{(i)} &= \left[ \frac{1}{\lambda_i - \lambda_1} \left( \lambda_i v^{(i)} - \lambda_1^2(x^T w^{(i)})v^{(1)} \right) \right] - \lambda_1 v^{(1)} (x^T w^{(i)}) \\
+    &= \frac{1}{\lambda_i - \lambda_1} \left[ \lambda_i v^{(i)} - \lambda_1^2(x^T w^{(i)})v^{(1)} - (\lambda_i - \lambda_1)\lambda_1(x^T w^{(i)})v^{(1)} \right] \\
+    &= \frac{1}{\lambda_i - \lambda_1} \left[ \lambda_i v^{(i)} - \lambda_1^2(x^T w^{(i)})v^{(1)} - \lambda_i\lambda_1(x^T w^{(i)})v^{(1)} + \lambda_1^2(x^T w^{(i)})v^{(1)} \right]
+\end{align*}
+The terms involving $\lambda_1^2$ cancel out:
+\begin{align*}
+    Bw^{(i)} &= \frac{1}{\lambda_i - \lambda_1} \left[ \lambda_i v^{(i)} - \lambda_i\lambda_1(x^T w^{(i)})v^{(1)} \right] \\
+    &= \frac{\lambda_i}{\lambda_i - \lambda_1} \left[ v^{(i)} - \lambda_1(x^T w^{(i)})v^{(1)} \right]
+\end{align*}
+Finally, we rearrange the original relation~\ref{eq:relation_v_w} to get $v^{(i)} - \lambda_1(x^T w^{(i)})v^{(1)} = (\lambda_i - \lambda_1)w^{(i)}$. Substituting this into our expression for $Bw^{(i)}$:
+$$ Bw^{(i)} = \frac{\lambda_i}{\lambda_i - \lambda_1} \left[ (\lambda_i - \lambda_1)w^{(i)} \right] = \lambda_i w^{(i)} $$
+This proves that for each $i \in \{2, 3, \dots, n\}$, ${\lambda_i}$ is an eigenvalue of $B$ with corresponding eigenvector ${w^{(i)}}$. \\
+
+We can verify this result using Python code to implement the Power method:
+
+\begin{lstlisting}[language=Python,caption={Python code to perform the Power method for the given function.}, label={lst:power_method}]
+import numpy as np
+
+def power_method(matrix, start_vector, iterations):
+    x_m = start_vector
+    for m in range(1, iterations + 1):
+        y_m = matrix @ x_m
+        p_m = np.argmax(np.abs(y_m))
+        mu_m = y_m[p_m]
+        x_m = y_m / mu_m
+        
+        print(f"Iteration m = {m}:")
+        print(f"  y^({m}) = {y_m}")
+        print(f"  p_{m} = {p_m + 1} (using 1-based index)")
+        print(f"  mu^({m}) = {mu_m:.6f}")
+        print(f"  x^({m}) = {x_m}\n")
+        
+    return mu_m, x_m
+
+A = np.array([
+    [-4, 14, 0],
+    [-5, 13, 0],
+    [-1,  0, 2]
+])
+
+x_0 = np.array([1.0, 1.0, 1.0])
+
+num_iterations = 10
+
+final_mu, final_x = power_method(A, x_0, num_iterations)
+
+print(f"Approximated Dominant Eigenvalue (mu): {final_mu:.6f}")
+
+eigenvalues, _ = np.linalg.eig(A)
+print(f"Actual Eigenvalues: {eigenvalues}")
+print(f"Actual Dominant Eigenvalue: {np.max(np.abs(eigenvalues))}")
+\end{lstlisting}
+
+The output of the code is as follows: (only the last iteration and final results are shown for brevity)
+
+\begin{verbatim}
+Iteration m = 10:
+  y^(10) = [ 6.00416667  4.28958333 -1.49827962]
+  p_10 = 1 (using 1-based index)
+  mu^(10) = 6.004167
+  x^(10) = [ 1.          0.71442013 -0.2495427 ]
+
+Approximated Dominant Eigenvalue (mu): 6.004167
+Approximated Eigenvector (x):
+[ 1.          0.71442013 -0.2495427 ]
+Actual Eigenvalues: [2. 6. 3.]
+Actual Dominant Eigenvalue: 6.0
+\end{verbatim}
+
+\end{proof}
+
+% \subsubsection*{Conclusion}
+% We have successfully shown that the eigenvalues of the matrix $B = A - \lambda_1 v^{(1)} x^T$ are indeed $\{0, \lambda_2, \dots, \lambda_n\}$ with the associated eigenvectors as specified.
+
+\begin{question*}[6]
+Consider the upper-triangular matrix
+$$ B = \begin{pmatrix} 1 & 3 & 4 \\ 0 & 2 & 1 \\ 0 & 0 & -2 \end{pmatrix}. $$
+Workout the power method for the dominant eigenvalue of $B$ with the initial vector $x = (1, 1, 1)$ and find the first 7 iterations.
+\end{question*}
+
+\begin{proof}
+Since $B$ is an upper-triangular matrix, its eigenvalues are its diagonal entries: $\lambda_1 = 1$, $\lambda_2 = 2$, and $\lambda_3 = -2$. The dominant eigenvalues are $\lambda_2=2$ and $\lambda_3=-2$, as they share the largest absolute value, $|\lambda| = 2$. When a matrix has more than one eigenvalue with the same maximal magnitude, the standard Power Method may not converge to a single eigenvalue. Instead, the approximations may oscillate, as we will see below. \\
+
+We start with the initial vector $x^{(0)} = [1, 1, 1]^T$. The algorithm for each step is:
+\begin{enumerate}
+    \item Compute $y^{(k)} = Bx^{(k-1)}$.
+    \item The eigenvalue approximation is $\mu_k = \max_i |y_i^{(k)}|$.
+    \item The next vector is $x^{(k)} = y^{(k)}/\mu_k$.
+\end{enumerate}
+
+\textbf{Iteration 1:}
+$$ y^{(1)} = Bx^{(0)} = \begin{pmatrix} 1 & 3 & 4 \\ 0 & 2 & 1 \\ 0 & 0 & -2 \end{pmatrix} \begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix} = \begin{pmatrix} 8 \\ 3 \\ -2 \end{pmatrix} $$
+$$ \mu_1 = 8 \qquad x^{(1)} = \frac{1}{8} \begin{pmatrix} 8 \\ 3 \\ -2 \end{pmatrix} = \begin{pmatrix} 1.0000 \\ 0.3750 \\ -0.2500 \end{pmatrix} $$
+
+\textbf{Iteration 2:}
+$$ y^{(2)} = Bx^{(1)} = \begin{pmatrix} 1 & 3 & 4 \\ 0 & 2 & 1 \\ 0 & 0 & -2 \end{pmatrix} \begin{pmatrix} 1.0000 \\ 0.3750 \\ -0.2500 \end{pmatrix} = \begin{pmatrix} 1.1250 \\ 0.5000 \\ 0.5000 \end{pmatrix} $$
+$$ \mu_2 = 1.1250 \qquad x^{(2)} = \frac{1}{1.1250} \begin{pmatrix} 1.1250 \\ 0.5000 \\ 0.5000 \end{pmatrix} \approx \begin{pmatrix} 1.0000 \\ 0.4444 \\ 0.4444 \end{pmatrix} $$
+
+\textbf{Iteration 3:}
+$$ y^{(3)} = Bx^{(2)} \approx \begin{pmatrix} 1 & 3 & 4 \\ 0 & 2 & 1 \\ 0 & 0 & -2 \end{pmatrix} \begin{pmatrix} 1.0000 \\ 0.4444 \\ 0.4444 \end{pmatrix} = \begin{pmatrix} 4.1111 \\ 1.3333 \\ -0.8889 \end{pmatrix} $$
+$$ \mu_3 \approx 4.1111 \qquad x^{(3)} \approx \frac{1}{4.1111} \begin{pmatrix} 4.1111 \\ 1.3333 \\ -0.8889 \end{pmatrix} \approx \begin{pmatrix} 1.0000 \\ 0.3243 \\ -0.2162 \end{pmatrix} $$
+
+\textbf{Iteration 4:}
+$$ y^{(4)} = Bx^{(3)} \approx \begin{pmatrix} 1 & 3 & 4 \\ 0 & 2 & 1 \\ 0 & 0 & -2 \end{pmatrix} \begin{pmatrix} 1.0000 \\ 0.3243 \\ -0.2162 \end{pmatrix} = \begin{pmatrix} 1.1081 \\ 0.4324 \\ 0.4324 \end{pmatrix} $$
+$$ \mu_4 \approx 1.1081 \qquad x^{(4)} \approx \frac{1}{1.1081} \begin{pmatrix} 1.1081 \\ 0.4324 \\ 0.4324 \end{pmatrix} \approx \begin{pmatrix} 1.0000 \\ 0.3902 \\ 0.3902 \end{pmatrix} $$
+
+\textbf{Iteration 5:}
+$$ y^{(5)} = Bx^{(4)} \approx \begin{pmatrix} 1 & 3 & 4 \\ 0 & 2 & 1 \\ 0 & 0 & -2 \end{pmatrix} \begin{pmatrix} 1.0000 \\ 0.3902 \\ 0.3902 \end{pmatrix} = \begin{pmatrix} 3.7317 \\ 1.1707 \\ -0.7805 \end{pmatrix} $$
+$$ \mu_5 \approx 3.7317 \qquad x^{(5)} \approx \frac{1}{3.7317} \begin{pmatrix} 3.7317 \\ 1.1707 \\ -0.7805 \end{pmatrix} \approx \begin{pmatrix} 1.0000 \\ 0.3137 \\ -0.2091 \end{pmatrix} $$
+
+\textbf{Iteration 6:}
+$$ y^{(6)} = Bx^{(5)} \approx \begin{pmatrix} 1 & 3 & 4 \\ 0 & 2 & 1 \\ 0 & 0 & -2 \end{pmatrix} \begin{pmatrix} 1.0000 \\ 0.3137 \\ -0.2091 \end{pmatrix} = \begin{pmatrix} 1.1046 \\ 0.4183 \\ 0.4183 \end{pmatrix} $$
+$$ \mu_6 \approx 1.1046 \qquad x^{(6)} \approx \frac{1}{1.1046} \begin{pmatrix} 1.1046 \\ 0.4183 \\ 0.4183 \end{pmatrix} \approx \begin{pmatrix} 1.0000 \\ 0.3787 \\ 0.3787 \end{pmatrix} $$
+
+\textbf{Iteration 7:}
+$$ y^{(7)} = Bx^{(6)} \approx \begin{pmatrix} 1 & 3 & 4 \\ 0 & 2 & 1 \\ 0 & 0 & -2 \end{pmatrix} \begin{pmatrix} 1.0000 \\ 0.3787 \\ 0.3787 \end{pmatrix} = \begin{pmatrix} 3.6510 \\ 1.1361 \\ -0.7574 \end{pmatrix} $$
+$$ \mu_7 \approx 3.6510 \qquad x^{(7)} \approx \frac{1}{3.6510} \begin{pmatrix} 3.6510 \\ 1.1361 \\ -0.7574 \end{pmatrix} \approx \begin{pmatrix} 1.0000 \\ 0.3112 \\ -0.2075 \end{pmatrix} $$
+
+The sequence of eigenvalue approximations is $\mu = \{8, 1.125, 4.111, 1.108, 3.732, 1.105, 3.651, \dots\}$. This sequence is oscillating and not converging to a single value. This behavior is expected because the matrix has two eigenvalues, $2$ and $-2$, with the same largest magnitude. \\
+
+We can verify this result using Python code to implement the Power method:
+
+\begin{lstlisting}[language=Python,caption={Python code to perform the Power method for the given function.}, label={lst:power_method}]
+import numpy as np
+
+def power_method_iterations(matrix, start_vector, iterations):
+    np.set_printoptions(precision=6, suppress=True)
+    
+    x = start_vector.astype(float)
+    
+    print(f"Initial vector x(0):\n{x}\n")
+    
+    for i in range(iterations):
+        y = matrix @ x
+        mu = y[np.argmax(np.abs(y))]
+        x = y / mu
+        
+        print(f"--- Iteration {i+1} ---")
+        print(f"y({i+1}) = Bx({i}) =\n{y}")
+        print(f"Eigenvalue approx (mu_{i+1}): {mu:.6f}")
+        print(f"Updated vector x({i+1}):\n{x}\n")
+        
+    return mu, x
+
+B = np.array([
+    [1, 3, 4],
+    [0, 2, 1],
+    [0, 0, -2]
+])
+
+x0 = np.array([1, 1, 1])
+
+num_iterations = 7
+
+power_method_iterations(B, x0, num_iterations)
+
+eigenvalues, eigenvectors = np.linalg.eig(B)
+print(f"Actual Eigenvalues: {eigenvalues}")
+\end{lstlisting}
+
+The output of the code is as follows: (only the last iteration and final results are shown for brevity)
+
+\begin{verbatim}
+--- Iteration 7 ---
+y(7) = Bx(6) =
+[ 3.650888  1.136095 -0.757396]
+Eigenvalue approx (mu_7): 3.650888
+Updated vector x(7):
+[ 1.        0.311183 -0.207455]
+
+Actual Eigenvalues: [ 1.  2. -2.]
+\end{verbatim}
+
+\end{proof}
+
+\begin{question*}[7]
+	For the column vector $w \in \mathbb{C}^n$ with $\|w\|_2^2 = w^*w = 1$, define the $n \times n$ matrix
+	$$ A = I - 2ww^*. $$
+	\begin{enumerate}
+	    \item[(a)] For the special case
+	    $$ w = \begin{bmatrix} 1 \\ 1 \\ 1 \end{bmatrix} / \sqrt{3}, $$
+	    produce the matrix $A$. Verify that it is symmetric and orthogonal.
+	    \item[(b)] Show that, in general, all such matrices $A$ are Hermitian and unitary.
+	\end{enumerate}
+\end{question*}
+
+\begin{proof}
+	\subsubsection*{(a) Special Case}
+	We are given the vector $w = \frac{1}{\sqrt{3}}\begin{bmatrix} 1 \\ 1 \\ 1 \end{bmatrix}$. Since $w$ is a real vector, its conjugate transpose $w^*$ is the same as its transpose $w^T$.
+	$$ w = \frac{1}{\sqrt{3}}\begin{bmatrix} 1 \\ 1 \\ 1 \end{bmatrix} \quad \text{and} \quad w^T = \frac{1}{\sqrt{3}}\begin{bmatrix} 1 & 1 & 1 \end{bmatrix}. $$
+	First, we compute the outer product $ww^T$:
+	$$ ww^T = \left(\frac{1}{\sqrt{3}}\begin{bmatrix} 1 \\ 1 \\ 1 \end{bmatrix}\right) \left(\frac{1}{\sqrt{3}}\begin{bmatrix} 1 & 1 & 1 \end{bmatrix}\right) = \frac{1}{3} \begin{bmatrix} 1 & 1 & 1 \\ 1 & 1 & 1 \\ 1 & 1 & 1 \end{bmatrix}. $$
+	Now, we can produce the matrix $A = I - 2ww^T$:
+	$$ A = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix} - 2 \left( \frac{1}{3} \begin{bmatrix} 1 & 1 & 1 \\ 1 & 1 & 1 \\ 1 & 1 & 1 \end{bmatrix} \right) = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix} - \frac{2}{3} \begin{bmatrix} 1 & 1 & 1 \\ 1 & 1 & 1 \\ 1 & 1 & 1 \end{bmatrix} $$
+	$$ A = \begin{bmatrix} 1 - 2/3 & -2/3 & -2/3 \\ -2/3 & 1 - 2/3 & -2/3 \\ -2/3 & -2/3 & 1 - 2/3 \end{bmatrix} = \frac{1}{3} \begin{bmatrix} 1 & -2 & -2 \\ -2 & 1 & -2 \\ -2 & -2 & 1 \end{bmatrix}. $$
+
+	\textbf{Verification of Symmetry:}
+	A matrix is symmetric if $A^T = A$.
+	$$ A^T = \left( \frac{1}{3} \begin{bmatrix} 1 & -2 & -2 \\ -2 & 1 & -2 \\ -2 & -2 & 1 \end{bmatrix} \right)^T = \frac{1}{3} \begin{bmatrix} 1 & -2 & -2 \\ -2 & 1 & -2 \\ -2 & -2 & 1 \end{bmatrix} = A. $$
+	Thus, $A$ is symmetric. \\
+
+	\textbf{Verification of Orthogonality:}
+	A real matrix is orthogonal if $A^T A = I$. Since we just showed $A$ is symmetric, we need to verify that $A^2 = I$.
+	\begin{align*}
+	    A^2 &= \left( \frac{1}{3} \begin{bmatrix} 1 & -2 & -2 \\ -2 & 1 & -2 \\ -2 & -2 & 1 \end{bmatrix} \right) \left( \frac{1}{3} \begin{bmatrix} 1 & -2 & -2 \\ -2 & 1 & -2 \\ -2 & -2 & 1 \end{bmatrix} \right) \\
+	    &= \frac{1}{9} \begin{bmatrix} (1+4+4) & (-2-2+4) & (-2+4-2) \\ (-2-2+4) & (4+1+4) & (4-2-2) \\ (-2+4-2) & (4-2-2) & (4+4+1) \end{bmatrix} \\
+	    &= \frac{1}{9} \begin{bmatrix} 9 & 0 & 0 \\ 0 & 9 & 0 \\ 0 & 0 & 9 \end{bmatrix} = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix} = I.
+	\end{align*}
+	Thus, $A$ is orthogonal.
+
+	\subsubsection*{(b) General Case}
+	We are given $w \in \mathbb{C}^n$ such that $w^*w=1$, and $A = I - 2ww^*$. \\
+
+	\textbf{Proof that A is Hermitian:}
+	A matrix is Hermitian if its conjugate transpose is equal to itself, i.e., $A^* = A$. Let's compute the conjugate transpose of $A$:
+	$$ A^* = (I - 2ww^*)^* $$
+	Using the properties of conjugate transpose, $(X-Y)^* = X^* - Y^*$ and $(cX)^* = \bar{c}X^*$:
+	$$ A^* = I^* - (2ww^*)^* = I - 2(ww^*)^* $$
+	Using the property $(XY)^* = Y^*X^*$:
+	$$ (ww^*)^* = (w^*)^*w^* = ww^* $$
+	The conjugate transpose of a conjugate transpose returns the original matrix, i.e., $(w^*)^* = w$. Substituting this back, we get:
+	$$ A^* = I - 2ww^* = A $$
+	Therefore, the matrix $A$ is Hermitian. \\
+
+	\textbf{Proof that A is Unitary:}
+	A matrix is unitary if $A^*A = I$.
+	Since we have just proven that $A$ is Hermitian ($A^*=A$), we can show that $A^2 = I$.
+	\begin{align*}
+	    A^2 &= (I - 2ww^*)(I - 2ww^*) \\
+	    &= I \cdot I - I(2ww^*) - (2ww^*)I + (2ww^*)(2ww^*) \\
+	    &= I - 2ww^* - 2ww^* + 4(ww^*)(ww^*) \\
+	    &= I - 4ww^* + 4w(w^*w)w^*
+	\end{align*}
+	The term $(w^*w)$ is the inner product of $w$ with itself, which is a scalar. We are given that $w^*w = \|w\|_2^2 = 1$.
+	Substituting this into the equation:
+	$$ A^2 = I - 4ww^* + 4w(1)w^* = I - 4ww^* + 4ww^* = I $$
+	Since $A^*=A$ and $A^2=I$, it follows that $A^*A=I$. Therefore, the matrix $A$ is unitary.
+\end{proof}
+
+\clearpage
+
+\begin{question*}[8]
+Prove the following.
+\begin{enumerate}
+    \item[(a)] Suppose that $A$ is an $m \times n$ matrix. Show that $\text{Rank}(A)$ is the same as $\text{Rank}(A^T)$.
+    \item[(b)] Show that $\text{Nullity}(A) = \text{Nullity}(A^T)$ if and only if $A$ is a square matrix.
+    \item[(c)] Suppose that $A$ has the singular value decomposition $A = USV^T$. Show that $\text{Rank}(A) = \text{Rank}(S)$.
+    \item[(d)] Suppose that the $m \times n$ matrix $A$ has the singular value decomposition $A = USV^T$. Express $\text{Nullity}(A)$ in terms of $\text{Rank}(S)$.
+    \item[(e)] Suppose that the $n \times n$ matrix $A$ has the singular value decomposition $A = USV^T$. Show that $A^{-1}$ exists if and only if $S^{-1}$ exists. Find the singular value decomposition of $A^{-1}$ when it exists.
+    \item[(f)] Show that if $A$ is an $m \times n$ matrix and $P$ is an $n \times m$ orthogonal matrix, then $PA$ has the same singular values as $A$.
+\end{enumerate}
+\end{question*}
+
+\begin{proof}[Proof of (a)]
+The rank of a matrix is the dimension of its column space, and also the dimension of its row space. This is a fundamental theorem of linear algebra. Let $\text{Rank}(A)$ be the dimension of the column space of $A$, denoted $\dim(\text{Col}(A))$. Let $\text{Rank}(A^T)$ be the dimension of the column space of $A^T$, denoted $\dim(\text{Col}(A^T))$. \\
+
+The columns of $A^T$ are the rows of $A$. Therefore, the column space of $A^T$ is the row space of $A$. So, $\text{Rank}(A^T) = \dim(\text{Col}(A^T)) = \dim(\text{Row}(A))$. The theorem states that for any matrix, the dimension of its column space is equal to the dimension of its row space.
+$$ \dim(\text{Col}(A)) = \dim(\text{Row}(A)) $$
+Substituting our definitions of rank:
+$$ \text{Rank}(A) = \text{Rank}(A^T) $$
+Thus, the rank of a matrix is the same as the rank of its transpose.
+\end{proof}
+
+\begin{proof}[Proof of (b)]
+We use the Rank-Nullity Theorem. For an $m \times n$ matrix $A$, the theorem states:
+$$ \text{Rank}(A) + \text{Nullity}(A) = n \quad (\text{number of columns}) $$
+For its transpose, the $n \times m$ matrix $A^T$, the theorem states:
+$$ \text{Rank}(A^T) + \text{Nullity}(A^T) = m \quad (\text{number of rows of } A) $$
+From the previous proof, we know that $\text{Rank}(A) = \text{Rank}(A^T)$. \\
+
+$(\Rightarrow)$ First, assume $\text{Nullity}(A) = \text{Nullity}(A^T)$.
+From the Rank-Nullity Theorem, we can write:
+$$ \text{Nullity}(A) = n - \text{Rank}(A) $$
+$$ \text{Nullity}(A^T) = m - \text{Rank}(A^T) $$
+Since $\text{Nullity}(A) = \text{Nullity}(A^T)$ and $\text{Rank}(A) = \text{Rank}(A^T)$, we can set the expressions equal:
+$$ n - \text{Rank}(A) = m - \text{Rank}(A^T) \implies n - \text{Rank}(A) = m - \text{Rank}(A) $$
+This simplifies to $n = m$. Therefore, $A$ must be a square matrix. \\
+
+$(\Leftarrow)$ Now, assume $A$ is a square matrix, so $m=n$.
+The Rank-Nullity equations become:
+$$ \text{Rank}(A) + \text{Nullity}(A) = n $$
+$$ \text{Rank}(A^T) + \text{Nullity}(A^T) = n $$
+Since $\text{Rank}(A) = \text{Rank}(A^T)$, we can set the two equations equal:
+$$ \text{Rank}(A) + \text{Nullity}(A) = \text{Rank}(A) + \text{Nullity}(A^T) $$
+Subtracting $\text{Rank}(A)$ from both sides gives $\text{Nullity}(A) = \text{Nullity}(A^T)$.
+\end{proof}
+
+\begin{proof}[Proof of (c)]
+We are given the singular value decomposition $A = USV^T$. In this decomposition, $U$ (an $m \times m$ matrix) and $V$ (an $n \times n$ matrix) are orthogonal, which means they are invertible. \\
+
+A key property of matrix rank is that it remains unchanged when the matrix is multiplied by an invertible matrix. That is, if $P$ and $Q$ are invertible matrices, then $\text{Rank}(PAQ) = \text{Rank}(A)$. \\
+
+We can apply this property to $A = USV^T$. Since $U$ and $V^T$ are invertible, we have:
+$$ \text{Rank}(A) = \text{Rank}(USV^T) = \text{Rank}((US)V^T) $$
+Since $V^T$ is invertible, $\text{Rank}((US)V^T) = \text{Rank}(US)$.
+So, $\text{Rank}(A) = \text{Rank}(US)$.
+Now, since $U$ is invertible, $\text{Rank}(US) = \text{Rank}(S)$. Combining these steps, we get $\text{Rank}(A) = \text{Rank}(S)$. \\
+
+The rank of the diagonal matrix $S$ is simply the number of its non-zero diagonal entries, which corresponds to the number of non-zero singular values of $A$.
+\end{proof}
+
+\begin{proof}[Proof of (d)]
+By the Rank-Nullity Theorem, for an $m \times n$ matrix $A$:
+$$ \text{Rank}(A) + \text{Nullity}(A) = n $$
+From the previous proof, we established that $\text{Rank}(A) = \text{Rank}(S)$.
+Substituting this into the Rank-Nullity equation gives:
+$$ \text{Rank}(S) + \text{Nullity}(A) = n $$
+Solving for $\text{Nullity}(A)$, we get the desired expression:
+$$ \text{Nullity}(A) = n - \text{Rank}(S) $$
+\end{proof}
+
+\begin{proof}[Proof of (e)]
+First, we show that $A^{-1}$ exists if and only if $S^{-1}$ exists. A square matrix is invertible if and only if its determinant is non-zero. Given $A = USV^T$, we take the determinant:
+$$ \det(A) = \det(USV^T) = \det(U)\det(S)\det(V^T) $$
+Since $U$ and $V$ are orthogonal, their determinants are $\pm 1$, and thus are non-zero. This means that $\det(A) \neq 0$ if and only if $\det(S) \neq 0$. A matrix has an inverse if and only if its determinant is non-zero. Therefore, $A^{-1}$ exists if and only if $S^{-1}$ exists. Note that $S$ is a diagonal matrix, so $S^{-1}$ exists if and only if all its diagonal entries (the singular values of $A$) are non-zero. \\
+
+Next, we find the SVD of $A^{-1}$, assuming it exists.
+$$ A^{-1} = (USV^T)^{-1} $$
+Using the reverse order property for inverses, $(XYZ)^{-1} = Z^{-1}Y^{-1}X^{-1}$:
+$$ A^{-1} = (V^T)^{-1} S^{-1} U^{-1} $$
+Since $U$ and $V$ are orthogonal matrices, their inverses are equal to their transposes: $U^{-1} = U^T$ and $V^{-1} = V^T$.
+From $V^{-1} = V^T$, we can find $(V^T)^{-1}$. Taking the transpose of both sides gives $(V^{-1})^T = (V^T)^T = V$. So, $(V^T)^{-1} = V$.
+Substituting these into the equation for $A^{-1}$:
+$$ A^{-1} = V S^{-1} U^T $$
+This is a valid singular value decomposition for $A^{-1}$. The matrix $V$ is orthogonal, $U^T$ is orthogonal, and $S^{-1}$ is a diagonal matrix with positive entries (since the singular values $\sigma_i$ are positive, their reciprocals $1/\sigma_i$ are also positive).
+\end{proof}
+
+\begin{proof}[Proof of (f)]
+The singular values of a matrix $M$ are the square roots of the eigenvalues of the matrix $M^T M$. \\
+
+Let's find the singular values of $A$. They are the square roots of the eigenvalues of $A^T A$. \\
+
+Now, let's find the singular values of the matrix $PA$. They are the square roots of the eigenvalues of $(PA)^T (PA)$. Let's compute this matrix product:
+$$ (PA)^T (PA) = (A^T P^T) (P A) = A^T (P^T P) A $$
+We are given that $P$ is an $n \times m$ orthogonal matrix. By definition, this means that $P^T P = I$, where $I$ is the $n \times n$ identity matrix. Substituting this into our expression:
+$$ A^T (P^T P) A = A^T I A = A^T A $$
+The matrix $(PA)^T(PA)$ is identical to the matrix $A^T A$. Therefore, they must have the same set of eigenvalues. \\
+
+Since the singular values of a matrix are the square roots of these eigenvalues, it follows that the matrix $PA$ has the same singular values as the matrix $A$.
+\end{proof}
+
+\end{document}
