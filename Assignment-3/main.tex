@@ -610,7 +610,7 @@ Let's find the singular values of $A$. They are the square roots of the eigenval
 
 Now, let's find the singular values of the matrix $PA$. They are the square roots of the eigenvalues of $(PA)^T (PA)$. Let's compute this matrix product:
 $$ (PA)^T (PA) = (A^T P^T) (P A) = A^T (P^T P) A $$
-We are given that $P$ is an $n \times m$ orthogonal matrix. By definition, this means that $P^T P = I$, where $I$ is the $n \times n$ identity matrix. Substituting this into our expression:
+We are given that $P$ is an $n \times m$ orthogonal matrix. By definition, this means that $P^T P = I$, where $I$ is the $m \times m$ identity matrix. Substituting this into our expression:
 $$ A^T (P^T P) A = A^T I A = A^T A $$
 The matrix $(PA)^T(PA)$ is identical to the matrix $A^T A$. Therefore, they must have the same set of eigenvalues. \\
 
