@@ -227,6 +227,51 @@
 	$$ x^{(10)} = \frac{y^{(10)}}{\mu^{(10)}} = \begin{bmatrix} 1.000000 \\ 0.714420 \\ -0.249543 \end{bmatrix} $$
 
 	After 10 iterations, the approximation for the dominant eigenvalue is $\mu^{(10)} \approx 6.004167$, which is very close to the true value of 6. % The corresponding eigenvector is approximately $x^{(10)} \approx [1.000000, 0.714420, -0.249543]^T$.
+We can verify this result using Python code to implement the Power method:
+
+\begin{lstlisting}[language=Python,caption={Python code to perform the Power method for the given function.}, label={lst:power_method}]
+import numpy as np
+
+def power_method(matrix, start_vector, iterations):
+    x_m = start_vector
+    for m in range(1, iterations + 1):
+        y_m = matrix @ x_m
+        p_m = np.argmax(np.abs(y_m))
+        mu_m = y_m[p_m]
+        x_m = y_m / mu_m
+        print(f"Iteration m = {m}:")
+        print(f"  y^({m}) = {y_m}")
+        print(f"  p_{m} = {p_m + 1} (using 1-based index)")
+        print(f"  mu^({m}) = {mu_m:.6f}")
+        print(f"  x^({m}) = {x_m}\n")
+    return mu_m, x_m
+
+A = np.array([
+    [-4, 14, 0], [-5, 13, 0], [-1,  0, 2]
+])
+
+x_0 = np.array([1.0, 1.0, 1.0])
+num_iterations = 10
+final_mu, final_x = power_method(A, x_0, num_iterations)
+print(f"Approximated Dominant Eigenvalue (mu): {final_mu:.6f}")
+eigenvalues, _ = np.linalg.eig(A)
+print(f"Actual Eigenvalues: {eigenvalues}")
+print(f"Actual Dominant Eigenvalue: {np.max(np.abs(eigenvalues))}")
+\end{lstlisting}
+
+The output of the code is as follows: (only the last iteration and final results are shown for brevity)
+
+\begin{verbatim}
+Iteration m = 10:
+  y^(10) = [ 6.00416667  4.28958333 -1.49827962]
+  p_10 = 1 (using 1-based index)
+  mu^(10) = 6.004167
+  x^(10) = [ 1.          0.71442013 -0.2495427 ]
+
+Approximated Dominant Eigenvalue (mu): 6.004167
+Actual Eigenvalues: [2. 6. 3.]
+Actual Dominant Eigenvalue: 6.0
+\end{verbatim}
 \end{proof}
 
 \begin{question*}[5]
@@ -287,64 +332,7 @@ The terms involving $\lambda_1^2$ cancel out:
 \end{align*}
 Finally, we rearrange the original relation~\ref{eq:relation_v_w} to get $v^{(i)} - \lambda_1(x^T w^{(i)})v^{(1)} = (\lambda_i - \lambda_1)w^{(i)}$. Substituting this into our expression for $Bw^{(i)}$:
 $$ Bw^{(i)} = \frac{\lambda_i}{\lambda_i - \lambda_1} \left[ (\lambda_i - \lambda_1)w^{(i)} \right] = \lambda_i w^{(i)} $$
-This proves that for each $i \in \{2, 3, \dots, n\}$, ${\lambda_i}$ is an eigenvalue of $B$ with corresponding eigenvector ${w^{(i)}}$. \\
-
-We can verify this result using Python code to implement the Power method:
-
-\begin{lstlisting}[language=Python,caption={Python code to perform the Power method for the given function.}, label={lst:power_method}]
-import numpy as np
-
-def power_method(matrix, start_vector, iterations):
-    x_m = start_vector
-    for m in range(1, iterations + 1):
-        y_m = matrix @ x_m
-        p_m = np.argmax(np.abs(y_m))
-        mu_m = y_m[p_m]
-        x_m = y_m / mu_m
-        
-        print(f"Iteration m = {m}:")
-        print(f"  y^({m}) = {y_m}")
-        print(f"  p_{m} = {p_m + 1} (using 1-based index)")
-        print(f"  mu^({m}) = {mu_m:.6f}")
-        print(f"  x^({m}) = {x_m}\n")
-        
-    return mu_m, x_m
-
-A = np.array([
-    [-4, 14, 0],
-    [-5, 13, 0],
-    [-1,  0, 2]
-])
-
-x_0 = np.array([1.0, 1.0, 1.0])
-
-num_iterations = 10
-
-final_mu, final_x = power_method(A, x_0, num_iterations)
-
-print(f"Approximated Dominant Eigenvalue (mu): {final_mu:.6f}")
-
-eigenvalues, _ = np.linalg.eig(A)
-print(f"Actual Eigenvalues: {eigenvalues}")
-print(f"Actual Dominant Eigenvalue: {np.max(np.abs(eigenvalues))}")
-\end{lstlisting}
-
-The output of the code is as follows: (only the last iteration and final results are shown for brevity)
-
-\begin{verbatim}
-Iteration m = 10:
-  y^(10) = [ 6.00416667  4.28958333 -1.49827962]
-  p_10 = 1 (using 1-based index)
-  mu^(10) = 6.004167
-  x^(10) = [ 1.          0.71442013 -0.2495427 ]
-
-Approximated Dominant Eigenvalue (mu): 6.004167
-Approximated Eigenvector (x):
-[ 1.          0.71442013 -0.2495427 ]
-Actual Eigenvalues: [2. 6. 3.]
-Actual Dominant Eigenvalue: 6.0
-\end{verbatim}
-
+This proves that for each $i \in \{2, 3, \dots, n\}$, ${\lambda_i}$ is an eigenvalue of $B$ with corresponding eigenvector ${w^{(i)}}$.
 \end{proof}
 
 % \subsubsection*{Conclusion}
@@ -450,6 +438,8 @@ Actual Eigenvalues: [ 1.  2. -2.]
 \end{verbatim}
 
 \end{proof}
+
+\clearpage
 
 \begin{question*}[7]
 	For the column vector $w \in \mathbb{C}^n$ with $\|w\|_2^2 = w^*w = 1$, define the $n \times n$ matrix
@@ -566,7 +556,7 @@ Subtracting $\text{Rank}(A)$ from both sides gives $\text{Nullity}(A) = \text{Nu
 \begin{proof}[Proof of (c)]
 We are given the singular value decomposition $A = USV^T$. In this decomposition, $U$ (an $m \times m$ matrix) and $V$ (an $n \times n$ matrix) are orthogonal, which means they are invertible. \\
 
-A key property of matrix rank is that it remains unchanged when the matrix is multiplied by an invertible matrix. That is, if $P$ and $Q$ are invertible matrices, then $\text{Rank}(PAQ) = \text{Rank}(A)$. \\
+A key property of matrix rank is that it remains unchanged when the matrix is multiplied by an invertible matrix. That is, if $P$ and $Q$ are invertible matrices, then $\text{Rank}(PAQ) = \text{Rank}(A)$. This is because multiplying by an invertible matrix does not change the linear independence of the columns (or rows) of the matrix. \\
 
 We can apply this property to $A = USV^T$. Since $U$ and $V^T$ are invertible, we have:
 $$ \text{Rank}(A) = \text{Rank}(USV^T) = \text{Rank}((US)V^T) $$

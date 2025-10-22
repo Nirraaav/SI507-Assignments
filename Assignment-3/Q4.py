@@ -1,5 +1,8 @@
 import numpy as np
 
+# calculate upto 6 decimal precision only, not more
+
+
 def power_method(matrix, start_vector, iterations):
     x_m = start_vector
     for m in range(1, iterations + 1):
