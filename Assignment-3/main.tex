@@ -515,7 +515,7 @@ Prove the following.
     \item[(c)] Suppose that $A$ has the singular value decomposition $A = USV^T$. Show that $\text{Rank}(A) = \text{Rank}(S)$.
     \item[(d)] Suppose that the $m \times n$ matrix $A$ has the singular value decomposition $A = USV^T$. Express $\text{Nullity}(A)$ in terms of $\text{Rank}(S)$.
     \item[(e)] Suppose that the $n \times n$ matrix $A$ has the singular value decomposition $A = USV^T$. Show that $A^{-1}$ exists if and only if $S^{-1}$ exists. Find the singular value decomposition of $A^{-1}$ when it exists.
-    \item[(f)] Show that if $A$ is an $m \times n$ matrix and $P$ is an $n \times m$ orthogonal matrix, then $PA$ has the same singular values as $A$.
+    \item[(f)] Show that if $A$ is an $m \times n$ matrix and $P$ is an $n \times n$ orthogonal matrix, then $AP$ has the same singular values as $A$.
 \end{enumerate}
 \end{question*}
 
@@ -594,17 +594,38 @@ This is a valid singular value decomposition for $A^{-1}$. The matrix $V$ is ort
 \end{proof}
 
 \begin{proof}[Proof of (f)]
-The singular values of a matrix $M$ are the square roots of the eigenvalues of the matrix $M^T M$. \\
+Let the singular values of $A$ be denoted by the set $\{\sigma_i(A)\}$. By definition, these are the non-negative square roots of the eigenvalues of the matrix $A^T A$.
+$$ \{\sigma_i(A)\} = \{ \sqrt{\lambda} \mid \lambda \text{ is an eigenvalue of } A^T A \} $$
 
-Let's find the singular values of $A$. They are the square roots of the eigenvalues of $A^T A$. \\
+We wish to find the singular values of the matrix $B = AP$. Let these be denoted by the set $\{\sigma_i(B)\}$. By the same definition, these are the non-negative square roots of the eigenvalues of the matrix $B^T B$. \\
 
-Now, let's find the singular values of the matrix $PA$. They are the square roots of the eigenvalues of $(PA)^T (PA)$. Let's compute this matrix product:
-$$ (PA)^T (PA) = (A^T P^T) (P A) = A^T (P^T P) A $$
-We are given that $P$ is an $n \times m$ orthogonal matrix. By definition, this means that $P^T P = I$, where $I$ is the $m \times m$ identity matrix. Substituting this into our expression:
-$$ A^T (P^T P) A = A^T I A = A^T A $$
-The matrix $(PA)^T(PA)$ is identical to the matrix $A^T A$. Therefore, they must have the same set of eigenvalues. \\
+We will now compute the matrix $B^T B$ in terms of $A$ and $P$:
+\begin{align*}
+B^T B &= (AP)^T (AP) && \text{(By definition of $B$)} \\
+      &= (P^T A^T) (AP)  && \text{(Using the property $(XY)^T = Y^T X^T$)} \\
+      &= P^T (A^T A) P   && \text{(By associativity of matrix multiplication)}
+\end{align*}
 
-Since the singular values of a matrix are the square roots of these eigenvalues, it follows that the matrix $PA$ has the same singular values as the matrix $A$.
+We are given that $P$ is an $n \times n$ orthogonal matrix. A matrix is orthogonal if and only if its transpose is equal to its inverse. That is:
+$$ P^T = P^{-1} $$
+
+Substituting this property into our expression for $B^T B$, we obtain:
+$$ B^T B = P^{-1} (A^T A) P $$
+
+This equation shows that the matrix $B^T B$ is {similar} to the matrix $A^T A$. The transformation $M \to P^{-1} M P$ is a similarity transformation by the invertible matrix $P$. \\
+
+A fundamental property of linear algebra is that similar matrices have the same characteristic polynomial, and therefore, they share the exact same set of eigenvalues (including multiplicities). This is also proved in Question $3$ (b). \\
+
+Let the set of eigenvalues for $A^T A$ be $\{\lambda_1, \lambda_2, \dots, \lambda_n\}$.
+Since $B^T B$ is similar to $A^T A$, the set of eigenvalues for $B^T B$ is also $\{\lambda_1, \lambda_2, \dots, \lambda_n\}$. \\
+
+Now, we relate this back to the singular values:
+\begin{itemize}
+    \item The singular values of $A$ are: $\{\sigma_i(A)\} = \{\sqrt{\lambda_1}, \sqrt{\lambda_2}, \dots, \sqrt{\lambda_n}\}$
+    \item The singular values of $B$ are: $\{\sigma_i(B)\} = \{\sqrt{\lambda_1}, \sqrt{\lambda_2}, \dots, \sqrt{\lambda_n}\}$
+\end{itemize}
+
+Since both sets are derived from the same set of eigenvalues, the sets of singular values must be identical. Therefore, $AP$ has the same singular values as $A$.
 \end{proof}
 
 \end{document}
