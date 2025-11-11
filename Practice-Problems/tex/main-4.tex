@@ -1,0 +1,195 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\geometry{margin=1in}
+\title{Minimizing approximations of $f(x)=x$ by $a x^2$ on $[-1,1]$}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+We approximate \(f(x)=x\) on \([-1,1]\) by functions of the form \(p_a(x)=a x^2\) and study three norms / measures of error:
+\[
+\text{(a)}\quad E_2(a)=\int_{-1}^{1} \bigl(x-a x^{2}\bigr)^{2}\,dx,
+\qquad
+\text{(b)}\quad E_1(a)=\int_{-1}^{1} \bigl|x-a x^{2}\bigr|\,dx,
+\]
+\[
+\text{(c)}\quad E_\infty(a)=\max_{x\in[-1,1]}\bigl|x-a x^{2}\bigr|.
+\]
+In each case we find the minimizing \(a\) (or set of minimizers) and the minimum value.
+
+\bigskip
+
+\noindent\textbf{Preliminary symmetry remark.}  
+For \(x\in[-1,1]\) write \(x=\pm t\) with \(t\in[0,1]\). For \(x=-t\) we have
+\[
+(-t) - a(-t)^2 = -t - a t^2,
+\qquad
+\bigl|(-t)-a(-t)^2\bigr| = t + a t^2.
+\]
+For \(x=+t\) we have
+\[
+t - a t^2,\qquad \bigl|t-a t^2\bigr|.
+\]
+We will use these identities repeatedly below.
+
+\section*{(a) $L^2$ best approximation: minimize \(\displaystyle E_2(a)=\int_{-1}^{1}(x-a x^2)^2\,dx\).}
+
+Compute the integral explicitly. Expand the integrand:
+\[
+(x-a x^2)^2 = x^2 - 2a x^3 + a^2 x^4.
+\]
+Integrate termwise on \([-1,1]\). The integrals of the even powers are
+\[
+\int_{-1}^{1} x^2\,dx = \frac{2}{3},\qquad
+\int_{-1}^{1} x^4\,dx = \frac{2}{5},
+\]
+while the integral of the odd power vanishes:
+\[
+\int_{-1}^{1} x^3\,dx =0.
+\]
+Hence
+\[
+E_2(a)=\frac{2}{3} + a^2\frac{2}{5}.
+\]
+This is a quadratic function of \(a\) with derivative
+\[
+E_2'(a)=2a\cdot\frac{2}{5}=\frac{4}{5}a.
+\]
+The only critical point is \(a=0\); moreover \(E_2''(a)=\tfrac{4}{5}>0\) so \(a=0\) is a strict (and hence unique) minimizer. The minimal value is
+\[
+E_2(0)=\frac{2}{3}.
+\]
+
+\paragraph{Answer (a).} The unique minimizer is \(a=0\). The minimum value is \(E_2(0)=2/3\).
+
+\bigskip
+
+\section*{(b) $L^1$ best approximation: minimize \(\displaystyle E_1(a)=\int_{-1}^{1}|x-a x^2|\,dx\).}
+
+Split the integral into \([-1,0]\) and \([0,1]\). Using the remark above and changing sign on the left interval,
+\[
+E_1(a)=\int_{-1}^0 |x-a x^2|\,dx + \int_0^1 |x-a x^2|\,dx
+= \int_0^1 (t+a t^2)\,dt + \int_0^1 |t-a t^2|\,dt,
+\]
+so
+\[
+E_1(a)=\int_0^1 \bigl( t + a t^2 + |t-a t^2|\bigr)\,dt.
+\]
+
+We analyze the integrand sign by sign. For \(t\in(0,1]\) set \(h(t)=t-a t^2 = t(1-a t)\).
+\begin{itemize}
+\item If \(a\le 1\) then \(1-a t\ge 0\) for all \(t\in[0,1]\), hence \(h(t)\ge0\) on \([0,1]\) and \(|t-a t^2|=t-a t^2\). Thus
+  \[
+  E_1(a)=\int_0^1 \bigl(t + a t^2 + (t - a t^2)\bigr)\,dt = \int_0^1 2t\,dt = 1.
+  \]
+  So for every \(a\le 1\) we obtain \(E_1(a)=1\).
+
+\item If \(a>1\) there is a unique \(t_0=\frac{1}{a}\in(0,1)\) where \(h(t_0)=0\). For \(0\le t\le t_0\) we have \(h(t)\ge0\), while for \(t_0<t\le1\) we have \(h(t)<0\). Splitting the integral at \(t_0\),
+  \[
+  E_1(a)=\int_0^{1/a} 2t\,dt
+  \;+\; \int_{1/a}^1 2a t^2\,dt
+  =\left[t^2\right]_0^{1/a} + 2a\left[\frac{t^3}{3}\right]_{1/a}^{1}.
+  \]
+  Evaluate:
+  \[
+  E_1(a)=\frac{1}{a^2} + \frac{2a}{3}\Bigl(1-\frac{1}{a^3}\Bigr)
+  =\frac{1}{3a^2}+\frac{2a}{3}.
+  \]
+  Consider the function \(F(a)=\frac{1}{3a^2}+\frac{2a}{3}\) for \(a>1\). Differentiate:
+  \[
+  F'(a)= -\frac{2}{3a^3} + \frac{2}{3}=\frac{2}{3}\Bigl(1-\frac{1}{a^3}\Bigr)>0\quad\text{for }a>1,
+  \]
+  so \(F\) is strictly increasing on \((1,\infty)\) and \(\lim_{a\downarrow1}F(a)=1\). Hence for \(a>1\) we have \(E_1(a)=F(a)>1\), with equality only in the limit as \(a\downarrow1\).
+\end{itemize}
+
+Combining the two cases, \(E_1(a)=1\) for every \(a\le1\), and \(E_1(a)>1\) for every \(a>1\). Thus the minimal value is \(1\), and it is attained for every \(a\le1\).
+
+\paragraph{Answer (b).} The minimum value is \(1\). The set of minimizers is the entire half-line \((-\infty,1]\) (so the minimizer is not unique).
+
+\bigskip
+
+\section*{(c) Uniform (Chebyshev) best approximation: minimize \(\displaystyle E_\infty(a)=\max_{x\in[-1,1]}|x-a x^2|\).}
+
+As in (b) it is convenient to write the maximum over two halves. For \(t\in[0,1]\) the left side \(x=-t\) yields \(|-t-a t^2|=t+a t^2\), and the right side \(x=+t\) yields \(|t-a t^2|\). Thus
+\[
+E_\infty(a)=\max\Big\{ \max_{t\in[0,1]} \bigl(t+a t^2\bigr),\; \max_{t\in[0,1]} \bigl|t-a t^2\bigr|\Big\}.
+\]
+We compute each of the two maxima.
+
+\medskip\noindent\textbf{First maximum:} \(M_1(a)=\max_{t\in[0,1]}(t+a t^2)\).
+
+Differentiate in \(t\): \(\dfrac{d}{dt}(t+a t^2)=1+2a t\).
+\begin{itemize}
+\item If \(a\ge -\tfrac12\) then \(1+2a t\ge 1+2a\cdot 0 =1+0>0\) at \(t=0\) and in particular the derivative is nonnegative on \([0,1]\); hence the maximum is at \(t=1\) and
+  \[
+  M_1(a)=1+a \qquad (a\ge -\tfrac12).
+  \]
+\item If \(a\le -\tfrac12\) the derivative vanishes at \(t_*=-\frac{1}{2a}\in(0,1]\). At that critical point
+  \[
+  M_1(a)=t_* + a t_*^2 = -\frac{1}{4a}\qquad (a\le -\tfrac12).
+  \]
+\end{itemize}
+
+\medskip\noindent\textbf{Second maximum:} \(M_2(a)=\max_{t\in[0,1]}|t-a t^2|\).
+
+Define \(g(t)=t-a t^2\). Consider cases on \(a\).
+
+\begin{itemize}
+\item If \(a\le \tfrac12\) then \(g'(t)=1-2a t\ge 1-2a\ge0\) on \([0,1]\), so \(g\) is nondecreasing and its maximum occurs at \(t=1\). Hence
+  \[
+  M_2(a)=g(1)=1-a \qquad (a\le \tfrac12).
+  \]
+\item If \(a>\tfrac12\) then \(g\) has an interior critical point \(t_c=\dfrac{1}{2a}\in(0,1)\). At this point
+  \[
+  g(t_c)=\frac{1}{4a}.
+  \]
+  For \(a>\tfrac12\) we have \(g(1)=1-a<1/2\) while \(g(t_c)=1/(4a)>0\); a direct comparison (or solving equality) shows that for \(a>\tfrac12\) the maximum of \(|g|\) on \([0,1]\) is attained at \(t_c\) and equals \(1/(4a)\). Thus
+  \[
+  M_2(a)=\frac{1}{4a}\qquad (a>\tfrac12).
+  \]
+\end{itemize}
+
+\medskip\noindent\textbf{Combine \(M_1\) and \(M_2\).} We have \(E_\infty(a)=\max\{M_1(a),M_2(a)\}\). Evaluate this piecewise.
+
+\begin{description}
+\item[Case \(a\le -\tfrac12\).] Then
+  \[
+  M_1(a)=-\frac{1}{4a},\qquad M_2(a)=1-a \quad(\text{since }a\le-\tfrac12\le\tfrac12).
+  \]
+  Because \(1-a> -\tfrac{1}{4a}\) for these \(a\) (indeed \(1-a\) grows without bound as \(a\to-\infty\)), we get
+  \[
+  E_\infty(a)=1-a,
+  \]
+  which is \(>1.5\) at \(a=-\tfrac12\) and increases as \(a\) decreases; hence no minimizer occurs in this region.
+
+\item[Case \(-\tfrac12\le a\le \tfrac12\).] Then \(M_1(a)=1+a\) and \(M_2(a)=1-a\), so
+  \[
+  E_\infty(a)=\max\{1+a,\,1-a\}=1+|a|.
+  \]
+  This is minimized when \(|a|\) is minimal, i.e. at \(a=0\), giving \(E_\infty(0)=1\).
+
+\item[Case \(a>\tfrac12\).] Then \(M_1(a)=1+a\) and \(M_2(a)=1/(4a)\). For \(a>\tfrac12\) we have \(1+a\ge 1.5\) while \(1/(4a)\le\tfrac12\), hence
+  \[
+  E_\infty(a)=1+a,
+  \]
+  which is \(>1.5\) and increasing with \(a\). Thus no minimizer occurs for \(a>\tfrac12\).
+\end{description}
+
+Therefore the global minimum of \(E_\infty(a)\) occurs in the interval \([-1/2,1/2]\) and, within that interval, at \(a=0\) (unique). The minimal value is
+\[
+E_\infty(0)=\max_{x\in[-1,1]}|x|=1.
+\]
+
+\paragraph{Answer (c).} The unique minimizer is \(a=0\). The minimum uniform error is \(E_\infty(0)=1\).
+
+\bigskip
+\noindent\textbf{Summary.}
+\begin{itemize}
+\item (a) \(E_2(a)\) is minimized uniquely at \(a=0\); \(\min E_2=2/3\).
+\item (b) \(E_1(a)\) attains its minimum value \(1\) for every \(a\le1\) (minimizers are not unique).
+\item (c) \(E_\infty(a)\) is minimized uniquely at \(a=0\); \(\min E_\infty=1\).
+\end{itemize}
+
+\end{document}

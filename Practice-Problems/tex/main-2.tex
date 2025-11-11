@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{microtype}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\begin{document}
+
+\title{Convergence and Basic Properties of the Matrix Exponential}
+\author{}
+\date{}
+\maketitle
+
+\begin{definition}
+Let \(A\in\mathbb{C}^{n\times n}\). Define the \emph{matrix exponential} by the power series
+\[
+e^{A} \;:=\; \sum_{k=0}^\infty \frac{A^{k}}{k!}
+\]
+where \(A^0:=I_n\).
+\end{definition}
+
+\section*{Convergence of the series}
+\begin{proposition}
+For every square matrix \(A\in\mathbb{C}^{n\times n}\) the series
+\(\displaystyle\sum_{k=0}^\infty \frac{A^{k}}{k!}\) converges (absolutely) in any matrix norm.
+\end{proposition}
+
+\begin{proof}
+Fix any submultiplicative matrix norm \(\|\cdot\|\) (for instance any operator norm induced by a vector norm or the Frobenius norm). Submultiplicativity means \(\|XY\|\le\|X\|\|Y\|\) for all matrices \(X,Y\).
+
+For each \(k\ge 0\),
+\[
+\Big\|\frac{A^{k}}{k!}\Big\| \le \frac{\|A\|^{k}}{k!}.
+\]
+Hence the series of nonnegative numbers \(\sum_{k=0}^\infty \|A\|^{k}/k!\) converges (it equals \(e^{\|A\|}\)). By the comparison test the matrix series
+\(\sum_{k=0}^\infty \|A^{k}/k!\|\) converges, so \(\sum_{k=0}^\infty A^{k}/k!\) converges absolutely in the chosen norm. Therefore the matrix exponential \(e^{A}\) is well-defined.
+\end{proof}
+
+\section*{Similarity invariance}
+\begin{proposition}\label{prop:similarity}
+If \(A\) and \(B\) are similar, i.e. \(A=P^{-1}BP\) for some invertible \(P\in\mathbb{C}^{n\times n}\), then
+\[
+e^{A}=P^{-1}e^{B}P.
+\]
+\end{proposition}
+
+\begin{proof}
+We first claim by induction that for all integers \(k\ge 0\),
+\[
+A^{k}=P^{-1}B^{k}P.
+\]
+The base \(k=0\) is \(I_n=P^{-1}I_nP\). If the claim holds for \(k\), then
+\[
+A^{k+1}=A\cdot A^{k}=(P^{-1}BP)(P^{-1}B^{k}P)=P^{-1}B^{k+1}P,
+\]
+using \(PP^{-1}=I_n\). Thus the claim holds for all \(k\).
+
+Now use the definition of the matrix exponential and linearity of finite sums along with convergence:
+\[
+e^{A}=\sum_{k=0}^\infty \frac{A^{k}}{k!}
+=\sum_{k=0}^\infty \frac{P^{-1}B^{k}P}{k!}
+= P^{-1}\Big(\sum_{k=0}^\infty \frac{B^{k}}{k!}\Big)P
+= P^{-1}e^{B}P.
+\]
+The interchange of the finite matrix multiplications with the convergent series is justified because we have absolute convergence in any matrix norm; multiplication by the fixed matrices \(P\) and \(P^{-1}\) is continuous in that norm, so it commutes with taking limits of partial sums.
+\end{proof}
+
+\section*{Eigenvalues of \(e^{A}\)}
+\begin{proposition}
+Let \(\lambda_1,\lambda_2,\dots,\lambda_n\) denote the eigenvalues of \(A\), counted with algebraic multiplicity. Then the eigenvalues of \(e^{A}\) are \(e^{\lambda_1},e^{\lambda_2},\dots,e^{\lambda_n}\) (counted with multiplicity).
+\end{proposition}
+
+\begin{proof}
+We give two complementary arguments: one for (generalized) eigenvectors and one using the Jordan canonical form to justify multiplicities.
+
+\medskip\noindent\textbf{(Eigenvector argument.)}
+If \(v\neq 0\) is an eigenvector of \(A\) with eigenvalue \(\lambda\), then for every integer \(k\ge0\) we have
+\[
+A^k v=\lambda^k v.
+\]
+Applying the convergent series for \(e^{A}\) termwise to this vector yields
+\[
+e^{A}v=\sum_{k=0}^\infty \frac{A^{k}}{k!}v
+=\sum_{k=0}^\infty \frac{\lambda^{k}}{k!} v
+=\Big(\sum_{k=0}^\infty \frac{\lambda^{k}}{k!}\Big) v
+= e^{\lambda} v.
+\]
+Thus every eigenvector \(v\) of \(A\) with eigenvalue \(\lambda\) is an eigenvector of \(e^{A}\) with eigenvalue \(e^{\lambda}\). Hence the spectrum of \(e^{A}\) contains the numbers \(e^{\lambda}\).
+
+\medskip\noindent\textbf{(Jordan form and multiplicity argument.)}
+To see the statement about algebraic multiplicity (i.e. that each eigenvalue \(e^{\lambda}\) occurs with the sum of sizes of Jordan blocks of \(A\) associated to \(\lambda\)), pass to the Jordan canonical form. There exists an invertible \(P\) such that
+\[
+A = P^{-1} J P,
+\]
+where \(J\) is block diagonal with Jordan blocks \(J_{\lambda,m}\) (each Jordan block of size \(m\) for eigenvalue \(\lambda\) has the form \(J_{\lambda,m}=\lambda I_m + N\) where \(N\) is the standard nilpotent Jordan nilpotent with ones on the superdiagonal and zeros elsewhere).
+
+By Proposition \ref{prop:similarity} it suffices to compute \(e^{J}\). Because each Jordan block appears on the diagonal of \(J\) and the exponential of a block diagonal matrix is block diagonal with the exponential of the blocks, it is enough to consider a single Jordan block \(J_{\lambda,m}=\lambda I_m + N\) (where \(N^m=0\)).
+
+Since \(\lambda I_m\) commutes with \(N\), we can write
+\[
+e^{J_{\lambda,m}} = e^{\lambda I_m + N} = e^{\lambda I_m} e^{N} = e^{\lambda} I_m \cdot \Big(I_m + N + \frac{N^2}{2!} + \cdots + \frac{N^{m-1}}{(m-1)!}\Big).
+\]
+The finite sum for \(e^N\) terminates because \(N\) is nilpotent. The matrix \(e^{N}\) is upper triangular with \(1\)'s on the diagonal, hence its only eigenvalue is \(1\) with algebraic multiplicity \(m\). Consequently \(e^{J_{\lambda,m}}\) is upper triangular with diagonal entries all equal to \(e^{\lambda}\), so \(e^{\lambda}\) is an eigenvalue of \(e^{J_{\lambda,m}}\) with algebraic multiplicity \(m\).
+
+As \(J\) is block diagonal with Jordan blocks \(J_{\lambda,m}\), the characteristic polynomial of \(e^{J}\) factorizes as the product of the characteristic polynomials of the blocks; therefore each Jordan block of size \(m\) for eigenvalue \(\lambda\) contributes a factor \((x-e^{\lambda})^{m}\). Hence the algebraic multiplicity of \(e^{\lambda}\) as an eigenvalue of \(e^{J}\) equals the total size of the Jordan blocks of \(A\) associated to \(\lambda\), which is exactly the algebraic multiplicity of \(\lambda\) for \(A\).
+
+Finally, using similarity \(e^{A}=P^{-1}e^{J}P\), similarity preserves characteristic polynomials, so the eigenvalues of \(e^{A}\) are the same as those of \(e^{J}\). Therefore the eigenvalues of \(e^{A}\) are \(e^{\lambda_1},\dots,e^{\lambda_n}\), counted with algebraic multiplicity.
+\end{proof}
+
+\paragraph{Remark.} If \(A\) is diagonalizable, say \(A=X\operatorname{diag}(\lambda_1,\ldots,\lambda_n)X^{-1}\), then \(e^{A}=X\operatorname{diag}(e^{\lambda_1},\ldots,e^{\lambda_n})X^{-1}\) immediately, which is a special (and simpler) case of the general Jordan argument above.
+
+\end{document}

@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\geometry{margin=1in}
+\title{Continuous least squares trigonometric polynomial \(S_2\) for \(f(x)=x^2\)}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Problem}
+Find the continuous least squares trigonometric polynomial \(S_2(x)\) for \(f(x)=x^2\) on \([-\pi,\pi]\).
+Equivalently, find the trigonometric polynomial of the form
+\[
+S_2(x)=\frac{a_0}{2}+a_1\cos x+a_2\cos(2x)+b_1\sin x+b_2\sin(2x)
+\]
+that minimizes the \(L^2\)-error
+\(\int_{-\pi}^{\pi}\bigl|x^2-S_2(x)\bigr|^2\,dx\).
+
+\section*{Method}
+The least squares trigonometric approximation on \([-\pi,\pi]\) is obtained by taking the Fourier coefficients
+\[
+a_k=\frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\cos(kx)\,dx,\qquad
+b_k=\frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\sin(kx)\,dx,
+\]
+for \(k=0,1,2\) (with \(a_0\) given by the same formula). We compute these for \(f(x)=x^2\).
+
+\section*{Computation of coefficients}
+
+\subsection*{Sine coefficients}
+Since \(f(x)=x^2\) is even and \(\sin(kx)\) is odd, the integrand \(x^2\sin(kx)\) is odd. Thus for each \(k\ge1\),
+\[
+b_k=\frac{1}{\pi}\int_{-\pi}^{\pi} x^2\sin(kx)\,dx = 0.
+\]
+
+\subsection*{Zeroth cosine coefficient}
+\[
+a_0=\frac{1}{\pi}\int_{-\pi}^{\pi} x^2\,dx
+= \frac{2}{\pi}\int_{0}^{\pi} x^2\,dx
+= \frac{2}{\pi}\cdot\frac{\pi^3}{3}
+= \frac{2\pi^2}{3}.
+\]
+Hence the constant term in \(S_2\) is \(a_0/2=\pi^2/3\).
+
+\subsection*{Cosine coefficients \(a_k\), \(k\ge1\)}
+For \(k\ge1\) use evenness to reduce to \(0\) to \(\pi\):
+\[
+a_k=\frac{1}{\pi}\int_{-\pi}^{\pi} x^2\cos(kx)\,dx
+=\frac{2}{\pi}\int_{0}^{\pi} x^2\cos(kx)\,dx.
+\]
+Set
+\[
+I_k:=\int_{0}^{\pi} x^2\cos(kx)\,dx.
+\]
+Integrate by parts once with \(u=x^2\), \(dv=\cos(kx)\,dx\). Then \(du=2x\,dx\), \(v=\dfrac{\sin(kx)}{k}\), and the boundary terms vanish because \(\sin(k\pi)=\sin(0)=0\). Thus
+\[
+I_k = -\frac{2}{k}\int_{0}^{\pi} x\sin(kx)\,dx.
+\]
+Integrate the remaining integral by parts with \(u=x\), \(dv=\sin(kx)\,dx\). Then \(du=dx\), \(v=-\dfrac{\cos(kx)}{k}\), and we obtain
+\[
+\int_{0}^{\pi} x\sin(kx)\,dx
+= -\frac{x\cos(kx)}{k}\Big|_{0}^{\pi} + \frac{1}{k}\int_{0}^{\pi}\cos(kx)\,dx.
+\]
+The second integral equals \(\dfrac{\sin(kx)}{k}\Big|_{0}^{\pi}=0\). Evaluating the boundary term gives
+\[
+\int_{0}^{\pi} x\sin(kx)\,dx = -\frac{\pi\cos(k\pi)}{k} = -\frac{\pi(-1)^k}{k}.
+\]
+Hence
+\[
+I_k = -\frac{2}{k}\Bigl(-\frac{\pi(-1)^k}{k}\Bigr) = \frac{2\pi(-1)^k}{k^2}.
+\]
+Therefore
+\[
+a_k = \frac{2}{\pi} I_k = \frac{2}{\pi}\cdot\frac{2\pi(-1)^k}{k^2} = \frac{4(-1)^k}{k^2}.
+\]
+
+In particular,
+\[
+a_1 = \frac{4(-1)^1}{1^2} = -4,\qquad
+a_2 = \frac{4(-1)^2}{2^2} = \frac{4}{4}=1.
+\]
+
+\section*{Conclusion}
+All sine coefficients vanish and the cosine coefficients up to degree \(2\) are
+\[
+a_0=\frac{2\pi^2}{3},\quad a_1=-4,\quad a_2=1.
+\]
+Thus the continuous least squares trigonometric polynomial of degree \(2\) is
+\[
+\boxed{\,S_2(x)=\frac{a_0}{2}+a_1\cos x + a_2\cos 2x
+=\frac{\pi^2}{3}-4\cos x+\cos 2x.\,}
+\]
+
+This trigonometric polynomial is continuous (indeed smooth) and is the unique best approximation in the \(L^2([-\pi,\pi])\)-sense among trigonometric polynomials of degree \(\le2\) because the Fourier coefficients yield the orthogonal projection of \(f\) onto the finite-dimensional subspace spanned by \(\{1,\cos x,\cos2x,\sin x,\sin2x\}\).
+\end{document}
+	

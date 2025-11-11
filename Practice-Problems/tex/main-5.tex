@@ -1,0 +1,121 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}[section]
+
+\begin{document}
+
+\title{Properties of Chebyshev Polynomials}
+\author{}
+\date{}
+\maketitle
+
+We use the standard trigonometric definition of the Chebyshev polynomials of the first kind:
+\[
+T_n(\cos\theta)=\cos(n\theta),\qquad n=0,1,2,\dots,\ \theta\in\mathbb R.
+\]
+Equivalently \(T_n(x)\) is the unique polynomial of degree \(n\) satisfying the identity above for all \(\theta\) and \(x=\cos\theta\).
+
+\section*{(a) Norm identity}
+\begin{proposition}
+For every integer \(n\ge1\),
+\[
+\int_{-1}^{1} \frac{[T_n(x)]^{2}}{\sqrt{1-x^{2}}}\,dx=\frac{\pi}{2}.
+\]
+(For completeness: when \(n=0\), \(T_0(x)=1\) and the left-hand side equals \(\pi\).)
+\end{proposition}
+
+\begin{proof}
+Make the substitution \(x=\cos\theta\) with \(\theta\in[0,\pi]\). Then \(dx=-\sin\theta\,d\theta\) and \(\sqrt{1-x^{2}}=\sin\theta\) (we take the positive square root on \([0,\pi]\)). Hence
+\[
+\frac{dx}{\sqrt{1-x^{2}}} = \frac{-\sin\theta\,d\theta}{\sin\theta} = -\,d\theta.
+\]
+Since \(x=\cos\theta\) maps \(\theta\in[0,\pi]\) to \(x\in[1,-1]\), reversing limits gives
+\[
+\int_{-1}^{1}\frac{[T_n(x)]^{2}}{\sqrt{1-x^{2}}}\,dx
+= \int_{\pi}^{0} \bigl[T_n(\cos\theta)\bigr]^2 (-\,d\theta)
+= \int_{0}^{\pi} \bigl[\cos(n\theta)\bigr]^2\,d\theta.
+\]
+But \(\cos^2(n\theta)=\tfrac{1}{2}(1+\cos(2n\theta))\), and the integral of \(\cos(2n\theta)\) over a full period \(0\) to \(\pi\) vanishes:
+\[
+\int_{0}^{\pi} \cos(2n\theta)\,d\theta = \Big[\frac{\sin(2n\theta)}{2n}\Big]_{0}^{\pi}=0.
+\]
+Therefore
+\[
+\int_{0}^{\pi}\cos^2(n\theta)\,d\theta = \int_{0}^{\pi}\frac{1}{2}\,d\theta = \frac{\pi}{2},
+\]
+which proves the claim for \(n\ge1\). For \(n=0\) the same change of variables yields \(\int_{-1}^{1}1/\sqrt{1-x^2}\,dx=\int_0^\pi d\theta=\pi\).
+\end{proof}
+
+\section*{(b) Zeros of \(T_n\)}
+\begin{proposition}
+For each integer \(n\ge1\), the Chebyshev polynomial \(T_n(x)\) has exactly \(n\) distinct real zeros, all lying in the open interval \((-1,1)\). These zeros are
+\[
+x_k = \cos\!\bigl(\tfrac{(2k-1)\pi}{2n}\bigr),\qquad k=1,2,\dots,n.
+\]
+\end{proposition}
+
+\begin{proof}
+From the identity \(T_n(\cos\theta)=\cos(n\theta)\) we get zeros when \(\cos(n\theta)=0\). Solve
+\[
+\cos(n\theta)=0 \quad\Longleftrightarrow\quad n\theta = \frac{(2k-1)\pi}{2},\quad k\in\mathbb Z.
+\]
+Consequently a complete set of solutions in \(\theta\in(0,\pi)\) is
+\[
+\theta_k=\frac{(2k-1)\pi}{2n},\qquad k=1,2,\dots,n,
+\]
+and these are distinct and lie in \((0,\pi)\). Mapping back by \(x=\cos\theta\), we obtain \(n\) distinct real zeros
+\[
+x_k=\cos\theta_k=\cos\!\Bigl(\frac{(2k-1)\pi}{2n}\Bigr)\in(-1,1),\qquad k=1,\dots,n.
+\]
+Since \(T_n\) is a polynomial of degree \(n\), it cannot have more than \(n\) zeros, so these are all the zeros and they are simple (distinct).
+\end{proof}
+
+\section*{(c) Zeros of the derivative \(T_n'\)}
+\begin{proposition}
+For each integer \(n\ge1\) the derivative \(T_n'(x)\) has exactly \(n-1\) distinct real zeros, all lying in \((-1,1)\). A convenient description is
+\[
+T_n'\!\bigl(\cos\theta\bigr)=\frac{n\sin(n\theta)}{\sin\theta},
+\]
+so the zeros correspond to \(\theta_k=\dfrac{k\pi}{n}\) for \(k=1,2,\dots,n-1\), and therefore
+\[
+\text{zeros of }T_n' \;=\; x_k=\cos\!\Bigl(\frac{k\pi}{n}\Bigr),\qquad k=1,\dots,n-1.
+\]
+\end{proposition}
+
+\begin{proof}
+Differentiate the identity \(T_n(\cos\theta)=\cos(n\theta)\) with respect to \(\theta\). Using the chain rule,
+\[
+\frac{d}{d\theta}T_n(\cos\theta) = T_n'(\cos\theta)\cdot(-\sin\theta)
+\]
+and
+\[
+\frac{d}{d\theta}\cos(n\theta) = -n\sin(n\theta).
+\]
+Equating these two expressions gives
+\[
+T_n'(\cos\theta)\cdot(-\sin\theta) = -n\sin(n\theta),
+\]
+hence for \(\theta\not\in\{0,\pi\}\) (where \(\sin\theta\neq0\))
+\[
+T_n'(\cos\theta) = \frac{n\sin(n\theta)}{\sin\theta}.
+\]
+The right-hand side is a well-defined polynomial in \(x=\cos\theta\) (indeed it equals \(nU_{n-1}(x)\), where \(U_{n-1}\) is the Chebyshev polynomial of the second kind), so the identity extends by continuity to all \(x\in[-1,1]\) except that the formula as written uses \(\theta\)-variables.
+
+Now \(\sin(n\theta)=0\) exactly when \(n\theta=k\pi\) for integer \(k\). Restricting to \(\theta\in(0,\pi)\), the solutions with \(\sin\theta\neq0\) are
+\[
+\theta_k=\frac{k\pi}{n},\qquad k=1,2,\dots,n-1,
+\]
+which all lie in \((0,\pi)\). At these \(\theta_k\) the numerator \(\sin(n\theta_k)=0\) while the denominator \(\sin\theta_k\neq0\), so \(T_n'(\cos\theta_k)=0\). Mapping back to \(x\)-values gives the stated zeros
+\[
+x_k=\cos\!\Bigl(\frac{k\pi}{n}\Bigr)\in(-1,1),\qquad k=1,\dots,n-1.
+\]
+There are \(n-1\) of them and they are distinct because the \(\theta_k\) are distinct. Since \(T_n'\) is a polynomial of degree \(n-1\), it cannot have more than \(n-1\) zeros; therefore these are all the zeros and the result follows.
+\end{proof}
+
+\paragraph{Remark.} The formula \(T_n'(x)=nU_{n-1}(x)\) (where \(U_{n-1}\) is the Chebyshev polynomial of the second kind) provides an alternative polynomial-only viewpoint: \(U_{n-1}(\cos\theta)=\dfrac{\sin(n\theta)}{\sin\theta}\), and the zero-locations above follow immediately from the zeros of \(\sin(n\theta)\) (excluding the points where \(\sin\theta=0\)).
+
+\end{document}

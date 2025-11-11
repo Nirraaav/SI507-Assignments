@@ -1,0 +1,71 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+
+\begin{document}
+
+\title{Inequalities Relating Trace and Spectral Radius}
+\author{}
+\date{}
+\maketitle
+
+\begin{definition}
+For a square matrix \(A\in\mathbb{C}^{n\times n}\) let \(\sigma(A)\) denote the multiset of eigenvalues of \(A\) (counted with algebraic multiplicity). The \emph{spectral radius} of \(A\) is
+\[
+r_{\sigma}(A):=\max\{\,|\lambda|:\lambda\in\sigma(A)\,\}.
+\]
+\end{definition}
+
+\begin{theorem}\label{thm:trace-bound}
+Let \(A\in\mathbb{C}^{n\times n}\). Then
+\[
+\bigl|\operatorname{tr}(A)\bigr|\le n\,r_{\sigma}(A).
+\]
+Moreover, if \(A\) is symmetric (or Hermitian) and positive definite, then
+\[
+\operatorname{tr}(A)\ge r_{\sigma}(A).
+\]
+\end{theorem}
+
+\begin{proof}
+We first recall a standard fact: for any \(A\in\mathbb{C}^{n\times n}\) the trace equals the sum of the eigenvalues counted with algebraic multiplicity. A short justification is via the Schur decomposition: there exists a unitary matrix \(U\) and an upper triangular matrix \(T\) such that
+\[
+A=UTU^{*},
+\]
+and the diagonal entries of \(T\) are precisely the eigenvalues \(\lambda_1,\dots,\lambda_n\) of \(A\). Since trace is similarity-invariant and equals the sum of diagonal entries,
+\[
+\operatorname{tr}(A)=\operatorname{tr}(T)=\sum_{i=1}^n \lambda_i.
+\]
+
+Define \(r:=r_{\sigma}(A)=\max_{1\le i\le n}|\lambda_i|\). Using the triangle inequality and the bound \(|\lambda_i|\le r\) for each \(i\) we obtain
+\[
+\bigl|\operatorname{tr}(A)\bigr|
+= \Bigl|\sum_{i=1}^n \lambda_i\Bigr|
+\le \sum_{i=1}^n |\lambda_i|
+\le \sum_{i=1}^n r
+= n r,
+\]
+which proves the first inequality \(\bigl|\operatorname{tr}(A)\bigr|\le n\,r_{\sigma}(A)\).
+
+Now assume \(A\) is symmetric (real symmetric) or Hermitian and positive definite. Then all eigenvalues \(\lambda_1,\dots,\lambda_n\) are real and strictly positive. Let \(\lambda_{\max}=\max_{1\le i\le n}\lambda_i\). Since each term in the sum for the trace is at most \(\lambda_{\max}\) and at least \(0\), we have
+\[
+\operatorname{tr}(A)=\sum_{i=1}^n \lambda_i \ge \lambda_{\max}.
+\]
+But \(\lambda_{\max}=r_{\sigma}(A)\) because the spectral radius equals the maximum absolute value of the eigenvalues, and here all eigenvalues are positive so the maximum absolute value is the maximum eigenvalue. Hence
+\[
+\operatorname{tr}(A)\ge r_{\sigma}(A),
+\]
+as claimed.
+\end{proof}
+
+\paragraph{Remark.} If all eigenvalues are equal (for example \(A=\lambda I\) with \(\lambda\in\mathbb{R}\)), then \(\operatorname{tr}(A)=n\lambda\) and \(r_{\sigma}(A)=|\lambda|\), so the bound in the first inequality is sharp. In the positive definite Hermitian case the inequality \(\operatorname{tr}(A)\ge r_{\sigma}(A)\) becomes equality exactly when the largest eigenvalue has multiplicity \(n\), i.e. all eigenvalues are equal.
+
+\end{document}

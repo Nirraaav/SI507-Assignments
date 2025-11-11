@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}[section]
+
+\begin{document}
+
+\title{Orthogonality of the Rodrigues-type functions \(\varphi_n\)}
+\author{}
+\date{}
+\maketitle
+
+\medskip
+
+We are given, for each integer \(n\ge0\), the function
+\[
+\varphi_n(x)=\frac{(-1)^n}{n!}\,e^{x}\frac{d^{\,n}}{dx^{\,n}}\bigl(x^{n}e^{-x}\bigr),\qquad x\ge0,
+\]
+and the weight \(w(x)=e^{-x}\). We prove that the family \(\{\varphi_n\}_{n\ge0}\) is orthogonal on \([0,\infty)\) with respect to \(w\); that is, for \(m\neq n\),
+\[
+\int_{0}^{\infty}\varphi_n(x)\varphi_m(x)\,e^{-x}\,dx=0.
+\]
+
+\begin{proposition}
+For integers \(m,n\ge0\) with \(m<n\) we have
+\[
+\int_{0}^{\infty}\varphi_n(x)\,x^{m}\,e^{-x}\,dx=0.
+\]
+Consequently, if \(m<n\) then \(\varphi_n\) is orthogonal to every polynomial of degree at most \(m\). In particular, for \(m\neq n\),
+\[
+\int_{0}^{\infty}\varphi_n(x)\varphi_m(x)\,e^{-x}\,dx=0.
+\]
+\end{proposition}
+
+\begin{proof}
+Fix integers \(m,n\ge0\) with \(m<n\). By the Rodrigues-type representation,
+\[
+\varphi_n(x)=\frac{(-1)^n}{n!}\,e^{x}\frac{d^{\,n}}{dx^{\,n}}\bigl(x^{n}e^{-x}\bigr).
+\]
+Hence
+\begin{equation}\label{eq:integral-start}
+\int_{0}^{\infty}\varphi_n(x)\,x^{m}\,e^{-x}\,dx
+= \frac{(-1)^n}{n!}\int_{0}^{\infty}
+\Bigl(e^{x}\frac{d^{\,n}}{dx^{\,n}}\bigl(x^{n}e^{-x}\bigr)\Bigr)\,x^{m}\,e^{-x}\,dx.
+\end{equation}
+The factors \(e^{x}\) and \(e^{-x}\) cancel inside the integrand, so \eqref{eq:integral-start} simplifies to
+\[
+\int_{0}^{\infty}\varphi_n(x)\,x^{m}\,e^{-x}\,dx
+= \frac{(-1)^n}{n!}\int_{0}^{\infty}\frac{d^{\,n}}{dx^{\,n}}\bigl(x^{n}e^{-x}\bigr)\,x^{m}\,dx.
+\]
+
+We now integrate by parts \(n\) times, each time moving one derivative from the factor \(\dfrac{d^{\,n}}{dx^{\,n}}\bigl(x^{n}e^{-x}\bigr)\) onto the polynomial \(x^{m}\). To justify integration by parts and to check boundary terms, we note the following elementary facts:
+
+\medskip\noindent(1) For each \(k\in\{0,1,\dots,n\}\) the \(k\)-th derivative
+\[
+\frac{d^{\,k}}{dx^{\,k}}\bigl(x^{n}e^{-x}\bigr)
+\]
+has the form \(p_{n,k}(x)e^{-x}\) where \(p_{n,k}\) is a polynomial of degree at most \(n\). This follows by the Leibniz rule applied to the product \(x^n\cdot e^{-x}\).
+
+\medskip\noindent(2) For any polynomial \(q(x)\) and any integer \(r\ge0\) we have
+\[
+\lim_{x\to\infty} q(x)e^{-x}=0,
+\]
+so in particular for each \(k\) and each \(j\le n-1\),
+\[
+\lim_{x\to\infty} x^{m}\frac{d^{\,j}}{dx^{\,j}}\bigl(x^{n}e^{-x}\bigr)
+= \lim_{x\to\infty} x^{m} p_{n,j}(x)e^{-x}=0.
+\]
+At the left endpoint \(x=0\) all the derivatives \(\dfrac{d^{\,j}}{dx^{\,j}}(x^{n}e^{-x})\) are finite (indeed they are finite values obtained by evaluating a polynomial times \(e^{-x}\) at \(x=0\)). Hence all boundary terms that will appear in repeated integration by parts are finite; the limit at infinity of those boundary terms is zero by the previous remark.
+
+\medskip
+
+Proceeding with integration by parts \(n\) times we obtain
+\[
+\int_{0}^{\infty}\frac{d^{\,n}}{dx^{\,n}}\bigl(x^{n}e^{-x}\bigr)\,x^{m}\,dx
+= \Big[ \sum_{j=0}^{n-1} (-1)^{j}\Big(\frac{d^{\,n-1-j}}{dx^{\,n-1-j}}\bigl(x^{n}e^{-x}\bigr)\Big)\cdot\frac{d^{\,j}}{dx^{\,j}}(x^{m}) \Big]_{0}^{\infty}
++ (-1)^{n}\int_{0}^{\infty} \bigl(x^{n}e^{-x}\bigr)\,\frac{d^{\,n}}{dx^{\,n}}(x^{m})\,dx.
+\]
+(One may check this identity by induction on the number of integrations by parts; it is the standard repeated integration by parts formula.) By the remarks above the bracketed boundary expression evaluates to zero at the upper limit \(+\infty\) and is finite at \(0\), so the net contribution of all boundary terms is zero. Thus only the last integral remains:
+\[
+\int_{0}^{\infty}\frac{d^{\,n}}{dx^{\,n}}\bigl(x^{n}e^{-x}\bigr)\,x^{m}\,dx
+= (-1)^{n}\int_{0}^{\infty} x^{n}e^{-x}\,\frac{d^{\,n}}{dx^{\,n}}(x^{m})\,dx.
+\]
+
+But \(\dfrac{d^{\,n}}{dx^{\,n}}(x^{m})\equiv 0\) identically whenever \(n>m\) because differentiating a degree-\(m\) polynomial \(m+1\) or more times yields zero. Since we assumed \(m<n\), the integrand in the right-hand side is identically zero, so the integral vanishes. Combining with the prefactor from \eqref{eq:integral-start} we obtain
+\[
+\int_{0}^{\infty}\varphi_n(x)\,x^{m}\,e^{-x}\,dx=0.
+\]
+
+Finally, if \(m<n\) and \(\varphi_m\) is any polynomial of degree at most \(m\) (in particular each \(\varphi_m\) is such a polynomial), write \(\varphi_m(x)=\sum_{j=0}^{m}c_j x^{j}\). Linearity gives
+\[
+\int_{0}^{\infty}\varphi_n(x)\varphi_m(x)\,e^{-x}\,dx
+= \sum_{j=0}^{m} c_j \int_{0}^{\infty}\varphi_n(x)\,x^{j}\,e^{-x}\,dx=0,
+\]
+so \(\varphi_n\) is orthogonal to \(\varphi_m\). This proves orthogonality for every pair with \(m\ne n\).
+\end{proof}
+
+\paragraph{Remark.} The functions \(\varphi_n\) given above are (up to normalization) the classical Laguerre polynomials \(L_n(x)\). The argument we used is the standard one: Rodrigues' formula plus repeated integration by parts shows orthogonality against lower-degree polynomials, and hence mutual orthogonality of the family.
+
+\end{document}
